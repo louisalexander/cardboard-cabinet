@@ -2,164 +2,251 @@
 
 > **Your personal board game collection, beautifully organized and instantly searchable**
 
-[![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://python.org)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.68+-green.svg)](https://fastapi.tiangolo.com)
-[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.11+-blue.svg)](https://python.org)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.115-green.svg)](https://fastapi.tiangolo.com)
+[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](#-license)
 
-Cardboard Cabinet is a sleek, modern web application that transforms your BoardGameGeek collection into an interactive, filterable dashboard. Discover hidden gems in your collection, find the perfect game for any occasion, and explore your board game library like never before.
+Cardboard Cabinet turns your BoardGameGeek collection into an interactive, filterable dashboard. Browse your shelf, slice it by mechanics, player count, or complexity — and when nobody can decide, run a bracket showdown to crown tonight's game.
+
+## 🧭 How it works
+
+The project has two halves that share the same data model:
+
+| | Static site (what gets deployed) | FastAPI app (local / Docker) |
+|---|---|---|
+| **Data source** | `frontend/data/games.json`, fetched in the browser | SQLite at `data/games.db` |
+| **Filtering** | Client-side in `frontend/data.js` | SQL in `app/db_storage.py` |
+| **Refreshing** | `make export` locally, then commit + deploy | `POST /api/refresh` (button in the UI) |
+| **Hosting** | Cloudflare Pages — no backend | `uvicorn` on port 8000 |
+
+```
+BGG XML API ──> app/bgg.py ──┬──> SQLite (data/games.db) ──> FastAPI ──> frontend
+                             └──> frontend/data/games.json ──────────────> frontend (static)
+```
+
+The frontend is identical in both modes; only the data source differs. `tests/js/data.test.js` covers the client-side query and facet engine so it stays in step with the backend's filter semantics.
 
 ## ✨ Features
 
-### 🎯 **Smart Collection Management**
-- **Automatic Sync**: Pull your entire BGG collection with one click
-- **Real-time Updates**: Refresh data directly from BGG's XML API
-- **Local Caching**: Fast performance with intelligent local data storage
+### 🎯 **Collection management**
+- **Automatic sync**: Pull your entire BGG collection in one command
+- **Complexity hydration**: Weights are backfilled from BGG's dynamic info API
+- **Private ratings**: Optional BGG login to read ratings on private collections
 
-### 🔍 **Advanced Search & Filtering**
-- **Instant Search**: Find games by name in real-time
-- **Multi-dimensional Filters**: Filter by mechanics, categories, designers, artists, publishers
-- **Numeric Ranges**: Filter by year, player count, play time, complexity, and ratings
-- **Smart Combinations**: Mix and match any combination of filters
+### 🔍 **Search & filtering**
+- **Instant search**: Find games by name as you type
+- **Multi-dimensional filters**: Mechanics, categories, designers, artists, publishers
+- **Numeric ranges**: Year, player count, play time, complexity, and rating
+- **Smart combinations**: Mix and match any set of filters
 
-### 📊 **Dual View Modes**
-- **Tile View**: Beautiful card-based layout with game thumbnails
-- **List View**: Comprehensive table view with sortable columns
-- **Seamless Switching**: Toggle between views instantly
+### 🎲 **"What should we play?"**
+- **Set tonight's situation**: Players, time available, and brainpower in a few taps
+- **Single-elimination bracket**: Pick this-or-that until one game is left standing
+- **Crown a champion**: Ends with one game, not another long list
 
-### 🎨 **Interactive Elements**
-- **Clickable Game Names**: Direct links to BGG pages
-- **Interactive Mechanics**: Click mechanics to filter by them instantly
-- **Dynamic Categories**: Click categories to explore related games
-- **Sortable Columns**: Sort by any attribute in list view
+### 📊 **Dual view modes**
+- **Tile view**: Card-based layout with game thumbnails
+- **List view**: Table view with sortable columns
+- **Seamless switching**: Toggle between views instantly
+
+### 🎨 **Interactive elements**
+- **Clickable game names**: Direct links to BGG pages
+- **Clickable mechanics & categories**: Filter by them instantly
+- **Sortable columns**: Sort by any attribute in list view
 
 ### 🚀 **Performance & UX**
-- **Responsive Design**: Works perfectly on desktop and mobile
-- **Dark Theme**: Easy on the eyes during long gaming sessions
-- **Loading Indicators**: Rolling dice animation during BGG sync
-- **Real-time Updates**: See filter results instantly
+- **Responsive design**: Works on desktop and mobile (including iOS Safari)
+- **Dark theme**: Easy on the eyes during long gaming sessions
+- **Zero build step**: Plain HTML/CSS/JS, no bundler
 
-## 🖼️ Screenshots
-
-> *Beautiful, intuitive interface designed for board game enthusiasts*
-
-## 🚀 Quick Start
+## 🚀 Quick start
 
 ### Prerequisites
-- Python 3.8 or higher
-- BoardGameGeek account
-- Modern web browser
+- Python 3.11 or higher
+- A BoardGameGeek account
+- Node.js (only for the JS tests)
 
 ### Installation
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/cardboard-cabinet.git
+   git clone https://github.com/louisalexander/cardboard-cabinet.git
    cd cardboard-cabinet
    ```
 
-2. **Create virtual environment**
+2. **Install dependencies** (creates `.venv` and installs everything)
    ```bash
-   python -m venv .venv
-   source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+   make install
    ```
 
-3. **Install dependencies**
+   <details>
+   <summary>Without <code>make</code></summary>
+
    ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate   # Windows: .venv\Scripts\activate
    pip install -r requirements.txt
    ```
+   </details>
 
-4. **Configure your BGG username**
+3. **Configure your BGG username**
    ```bash
-   cp .env.sample .env
-   # Edit .env and set BGG_USERNAME=your_bgg_username
+   echo "BGG_USERNAME=your_bgg_username" > .env
    ```
 
-5. **Run the application**
+4. **Run the application**
    ```bash
-   uvicorn app.main:app --reload
+   make dev            # or: uvicorn app.main:app --reload
    ```
 
-6. **Open your browser**
+5. **Open your browser**
    Navigate to [http://127.0.0.1:8000](http://127.0.0.1:8000)
 
-## 🎮 How to Use
+### First sync
 
-### First Time Setup
-1. **Click "🔄 Refresh from BGG"** to sync your collection
-2. **Enter your BGG username** when prompted
-3. **Wait for the rolling dice** animation to complete
-4. **Explore your collection** with the interactive filters
+The app starts with an empty shelf. Populate it either way:
 
-### Discovering Games
-- **Browse by Mechanics**: Click mechanics in the tag cloud to see related games
-- **Filter by Categories**: Select categories to narrow down your search
-- **Search by Name**: Use the search bar for instant results
-- **Set Criteria**: Use numeric filters for year, players, time, complexity, and ratings
+```bash
+make export     # writes frontend/data/games.json (what the site reads)
+```
 
-### View Modes
-- **Tile View**: Perfect for browsing and discovering games visually
-- **List View**: Ideal for comparing games and sorting by specific attributes
-- **Toggle Views**: Use the "📋 List View" / "🎴 Tile View" button
+…or click **🔄 Refresh from BGG** in the running app, which calls `POST /api/refresh` and fills the SQLite database. Both read `BGG_USERNAME` from `.env`. Large collections take a minute or two on first sync.
 
-### Interactive Features
-- **Click Game Names**: Opens the game's BGG page in a new tab
-- **Click Mechanics**: Instantly filters to show games with that mechanic
-- **Click Categories**: Filters to show games in that category
-- **Sort Columns**: Click column headers in list view to sort
+> The refresh button is hidden in the deployed static build — there is no backend to call. Refresh there means `make export`, commit, redeploy.
+
+## 🎮 How to use
+
+### Discovering games
+- **Browse by mechanics**: Click mechanics in the tag cloud to filter by them
+- **Filter by categories**: Select categories to narrow the shelf
+- **Search by name**: Use the search bar for instant results
+- **Set criteria**: Numeric filters for year, players, time, complexity, and rating
+
+### Deciding what to play
+1. Click **🎲 What should we play?**
+2. Set the number of players, time available, and brainpower (light / medium / heavy)
+3. Pick a winner from each pair until a champion is crowned
+
+### View modes
+- **Tile view**: Good for browsing and discovering visually
+- **List view**: Good for comparing and sorting by a specific attribute
+- **Toggle**: Use the **List view** / **Tile view** button
 
 ## 🏗️ Architecture
 
-### Backend (FastAPI)
-- **Modern Python**: Built with FastAPI for high performance
-- **RESTful API**: Clean, documented API endpoints
-- **BGG Integration**: Polite XML API integration with rate limiting
-- **Local Caching**: JSON-based local storage for fast access
+### Backend (`app/`)
+- **`main.py`** — FastAPI routes, facet aggregation with bucketing for time/weight/player counts
+- **`bgg.py`** — BGG XML API integration; parallel chunk fetching (20 games/chunk, 5 concurrent), polls on 202 responses
+- **`db_storage.py`** — `init_db()`, `save_games()` (full replace), `load_games()`, `get_games_filtered()`
+- **`db_models.py`** — SQLAlchemy ORM: `GameDB` plus relationship tables for mechanics, categories, designers, artists, publishers
+- **`models.py`** — Pydantic models: `Game`, `Facets`, `RefreshResponse`
+- **`database.py`** — Engine/session setup; SQLite at `data/games.db`
+- **`storage.py`** — Legacy JSON cache, superseded by the database and kept for reference
 
-### Frontend (Vanilla JS)
-- **Zero Build**: Pure HTML/CSS/JavaScript for instant loading
-- **Responsive Design**: Mobile-first approach with CSS Grid
-- **Interactive UI**: Real-time filtering and dynamic updates
-- **Dark Theme**: Beautiful, gaming-focused aesthetic
+### Frontend (`frontend/`)
+- **`index.html` / `styles.css`** — Markup and the dark theme
+- **`app.js`** — UI state, rendering, filtering, view toggling
+- **`data.js`** — Client-side query + facet engine over `data/games.json`
+- **`showdown.js`** — Bracket seeding and the "What should we play?" flow
 
-### Data Flow
-```
-BGG XML API → FastAPI Backend → Local Cache → Frontend Display
-```
+### Scripts (`scripts/`)
+- **`export_collection.py`** — Fetches the collection and writes deterministic, name-sorted `frontend/data/games.json`
 
-## 📡 API Endpoints
+## 📡 API endpoints
 
-### Core Endpoints
-- `GET /api/games` - Retrieve games with optional filters
-- `GET /api/facets` - Get available filter options and counts
-- `POST /api/refresh` - Sync collection from BGG
+Available when running the FastAPI app. The deployed static site does not use them.
 
-### Filter Parameters
-All filter parameters are optional and can be combined:
+- `GET /api/games` — Retrieve games with optional filters
+- `GET /api/facets` — Available filter options and counts
+- `POST /api/refresh` — Sync the collection from BGG into SQLite
+
+### Filter parameters
+
+All parameters are optional and can be combined. List parameters are comma-separated.
 
 | Parameter | Type | Description | Example |
 |-----------|------|-------------|---------|
-| `mechanics` | Array | Game mechanics | `mechanics=Deck Building,Worker Placement` |
-| `categories` | Array | Game categories | `categories=Strategy,Fantasy` |
-| `designers` | Array | Game designers | `designers=Uwe Rosenberg` |
-| `year_min` | Number | Minimum year | `year_min=2010` |
-| `year_max` | Number | Maximum year | `year_max=2023` |
-| `players` | Number | Exact player count | `players=4` |
-| `time_max` | Number | Maximum play time (min) | `time_max=90` |
+| `mechanics` | List | Game mechanics | `mechanics=Deck Building,Worker Placement` |
+| `categories` | List | Game categories | `categories=Strategy,Fantasy` |
+| `designers` | List | Game designers | `designers=Uwe Rosenberg` |
+| `artists` | List | Game artists | `artists=Klemens Franz` |
+| `publishers` | List | Publishers | `publishers=Stonemaier Games` |
+| `year_min` | Number | Minimum year published | `year_min=2010` |
+| `year_max` | Number | Maximum year published | `year_max=2023` |
+| `players` | Number | Supports exactly this player count | `players=4` |
+| `players_min` | Number | Minimum supported players | `players_min=2` |
+| `players_max` | Number | Maximum supported players | `players_max=6` |
+| `time_max` | Number | Maximum play time (minutes) | `time_max=90` |
 | `weight_min` | Number | Minimum complexity | `weight_min=2.5` |
+| `weight_max` | Number | Maximum complexity | `weight_max=3.25` |
 | `rating_min` | Number | Minimum rating | `rating_min=7.5` |
 | `search` | String | Name search | `search=pandemic` |
 
-## 🐳 Docker Deployment
+## 🛠️ Make targets
 
-### Quick Docker Run
+`make` on its own prints the full list. The ones you'll use most:
+
+| Target | Does |
+|---|---|
+| `make install` | Create `.venv` and install runtime + dev dependencies |
+| `make dev` | Run uvicorn with `--reload` (override with `PORT=9000`) |
+| `make test` | Run the Python test suite |
+| `make test-js` | Run the frontend parity tests with Node's test runner |
+| `make check` | `black --check` + `flake8`, no writes |
+| `make format` | Auto-format `app/` and `tests/` with black |
+| `make export` | Refresh `frontend/data/games.json` from BGG |
+| `make db-reset` | Delete `data/games.db` and recreate an empty schema |
+| `make deploy` | Deploy `frontend/` to Cloudflare Pages via Wrangler |
+
+## 🧪 Testing
+
+```bash
+make test                # everything
+make test-unit           # tests marked 'unit'
+make test-integration    # tests marked 'integration'
+make test-js             # frontend tests (Node)
+make test-coverage       # HTML coverage report in htmlcov/
+
+# A single file or test node
+make test-file FILE=tests/unit/test_db_storage.py
+make test-file FILE=tests/unit/test_db_storage.py::TestGameFiltering::test_filter_by_mechanics
+```
+
+Markers: `unit`, `integration`, `slow`, and `live` (hits the real BGG API — needs network and credentials).
+
+## 🌐 Deployment
+
+### Cloudflare Pages (how this is actually deployed)
+
+The site is fully static: Cloudflare serves `frontend/` and the browser reads `frontend/data/games.json`. See **[DEPLOY.md](DEPLOY.md)** for the full walkthrough.
+
+```bash
+make export     # refresh the data, then commit it
+make deploy     # npx wrangler pages deploy frontend
+```
+
+Git integration works too — point a Pages project at this repo with an empty build command and `frontend` as the output directory, and every push to `main` deploys.
+
+### Docker (runs the full FastAPI app)
+
+```bash
+make docker-build
+make docker-run                        # reads .env
+make docker-run BGG_USERNAME=you BGG_PASSWORD=secret
+```
+
+<details>
+<summary>Without <code>make</code></summary>
+
 ```bash
 docker build -t cardboard-cabinet .
 docker run -p 8000:8000 -e BGG_USERNAME=your_username cardboard-cabinet
 ```
+</details>
 
-### Docker Compose
+Compose, if you want the database to persist:
+
 ```yaml
-version: '3.8'
 services:
   cardboard-cabinet:
     build: .
@@ -171,117 +258,74 @@ services:
       - ./data:/app/data
 ```
 
-## 🌐 Production Deployment
-
-### Render (Recommended)
-1. **Push to GitHub**
-2. **Create Web Service on Render**
-   - Environment: Python 3
-   - Build Command: `pip install -r requirements.txt`
-   - Start Command: `uvicorn app.main:app --host 0.0.0.0 --port 10000`
-   - Environment Variable: `BGG_USERNAME=your_username`
-3. **Enable Auto Deploy**
-
-### Other Platforms
-- **Heroku**: Add `Procfile` with `web: uvicorn app.main:app --host 0.0.0.0 --port $PORT`
-- **Railway**: Direct GitHub integration
-- **Fly.io**: Global edge deployment
-
 ## 🔧 Configuration
 
-### Environment Variables
-```bash
-BGG_USERNAME=your_bgg_username  # Required: Your BGG username
-```
+### Environment variables
+
+Read from `.env` (git-ignored) or the process environment.
+
+| Variable | Required | Purpose |
+|---|---|---|
+| `BGG_USERNAME` | Yes | The BGG account whose collection is fetched |
+| `BGG_PASSWORD` | No | Log in to BGG so private collections and personal ratings are visible |
 
 ### Customization
-- **Data Directory**: Modify `data/` path in `storage.py`
-- **Cache Settings**: Adjust caching behavior in `bgg.py`
-- **UI Theme**: Customize colors in `frontend/styles.css`
+- **Database location**: `app/database.py`
+- **Fetch concurrency and polling**: `app/bgg.py`
+- **Exported JSON path**: `scripts/export_collection.py`
+- **UI theme**: `frontend/styles.css`
+
+## 🐛 Troubleshooting
+
+**"BGG_USERNAME not configured"**
+`.env` is missing or has no `BGG_USERNAME`. Create it with `echo "BGG_USERNAME=you" > .env` and restart the server.
+
+**Refresh fails or hangs**
+BGG queues large collection requests and answers `202` until they're ready — `app/bgg.py` polls for this, but a busy BGG can still time out. Check the username is right and try again later.
+
+**Complexity (weight) is empty**
+Weights come from a second BGG endpoint. If they're missing, re-run the sync; a partial fetch leaves them null.
+
+**Deployed site shows an old collection**
+The static site only knows what was last exported. Run `make export`, commit `frontend/data/games.json`, and redeploy.
+
+**Filters return nothing**
+Clear all filters and confirm the collection loaded at all — the results line reads "X of Y games".
+
+## 📝 Roadmap
+
+- [ ] **Play tracking**: Log sessions, and surface "haven't played in a while"
+- [ ] **Collection analytics**: Insights and statistics over the shelf
+- [ ] **Wishlist integration**: Sync BGG wishlist items
+- [ ] **Export options**: CSV and PDF alongside JSON
+- [ ] **Automated exports**: Scheduled refresh of `games.json` instead of a manual `make export`
 
 ## 🤝 Contributing
-
-We welcome contributions! Here's how to get started:
 
 1. **Fork the repository**
 2. **Create a feature branch**: `git checkout -b feature/amazing-feature`
 3. **Make your changes**
-4. **Test thoroughly**
+4. **Verify**: `make check && make test && make test-js`
 5. **Submit a pull request**
-
-### Development Setup
-```bash
-# Install development dependencies
-pip install -r requirements.txt
-pip install pytest black flake8
-
-# Run tests
-pytest
-
-# Format code
-black .
-
-# Lint code
-flake8
-```
-
-## 📝 Roadmap
-
-### Upcoming Features
-- [ ] **Advanced Analytics**: Collection insights and statistics
-- [ ] **Play Tracking**: Log and analyze your game sessions
-- [ ] **Wishlist Integration**: Sync BGG wishlist items
-- [ ] **Export Options**: CSV, JSON, and PDF exports
-- [ ] **Mobile App**: Native mobile applications
-- [ ] **Social Features**: Share collections and recommendations
-
-### Known Issues
-- BGG API rate limiting (handled gracefully)
-- Large collections may take time to sync initially
-
-## 🐛 Troubleshooting
-
-### Common Issues
-
-**"Refresh failed" error**
-- Check your BGG username is correct
-- Ensure BGG website is accessible
-- Try again later (BGG may be experiencing issues)
-
-**Slow performance**
-- First sync takes longer (subsequent syncs are faster)
-- Large collections (>1000 games) may take several minutes
-- Check your internet connection
-
-**Filters not working**
-- Clear all filters and try again
-- Ensure you've synced from BGG first
-- Check browser console for errors
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+MIT.
 
 ## 🙏 Acknowledgments
 
-- **BoardGameGeek**: For providing the excellent XML API
-- **FastAPI**: For the amazing Python web framework
-- **Board Game Community**: For inspiration and feedback
+- **BoardGameGeek**: For providing the XML API
+- **FastAPI**: For the Python web framework
+- **Board game community**: For inspiration and feedback
 
 ## 📞 Support
 
-- **GitHub Issues**: [Report bugs or request features](https://github.com/yourusername/cardboard-cabinet/issues)
-- **Discussions**: [Join the community](https://github.com/yourusername/cardboard-cabinet/discussions)
-- **Email**: [your-email@example.com](mailto:your-email@example.com)
+- **GitHub Issues**: [Report bugs or request features](https://github.com/louisalexander/cardboard-cabinet/issues)
 
 ---
 
 <div align="center">
 
 **Made with ❤️ for board game enthusiasts everywhere**
-
-*Transform your board game collection into an interactive adventure*
-
-[⭐ Star this repo](https://github.com/yourusername/cardboard-cabinet) • [🐛 Report an issue](https://github.com/yourusername/cardboard-cabinet/issues) • [💡 Request a feature](https://github.com/yourusername/cardboard-cabinet/discussions)
 
 </div>
