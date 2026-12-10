@@ -56,3 +56,9 @@ test_db.py
 htmlcov/
 .coverage
 .pytest_cache/
+
+# Node / Wrangler
+node_modules/
+.dev.vars
+.wrangler/
+.superpowers/
