@@ -7,7 +7,7 @@
     {
       "binding": "DB",
       "database_name": "cardboard-cabinet-plays",
-      "database_id": "SET-AT-ROLLOUT",
+      "database_id": "a7eef819-c18c-47e1-86c6-151185455de5",
       "migrations_dir": "migrations"
     }
   ]
