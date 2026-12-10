@@ -164,3 +164,13 @@ test("gameRecord leaves out a regular who has been retired", () => {
   const withRetired = players.map((p) => (p.id === 2 ? { ...p, is_active: false } : p));
   assert.deepEqual(C.gameRecord(plays, 10, withRetired).wins, [{ player_id: 1, name: "Her", wins: 2 }]);
 });
+
+test("an expansion whose link lookup failed is still an expansion, offered under every base game", () => {
+  const broken = { id: 40, name: "Mystery Expansion", categories: ["Expansion for Base-game"], expands: [] };
+  const all = games.concat([broken]);
+  assert.equal(C.isExpansion(broken), true);
+  assert.deepEqual(C.expansionsFor(all, 10).map((g) => g.id), [40, 12, 11]);
+  assert.deepEqual(C.expansionsFor(all, 20).map((g) => g.id), [21, 40]);
+  // Linked expansions of other games are still not offered.
+  assert.ok(!C.expansionsFor(all, 20).some((g) => g.id === 11));
+});

@@ -11,7 +11,7 @@
 
   let view = null; // "log" | "history" | null
   let form = null; // the play being entered, while the log form is open
-  let hist = { gameId: null, playerId: null, a: null, b: null, message: "" };
+  let hist = { gameId: null, playerId: null, a: null, b: null, message: "", newName: "", newRegular: false };
   let opener = null; // element to give focus back to on close
 
   // ── Small helpers ────────────────────────────────────────────────────────
@@ -157,7 +157,7 @@
         notes: "",
       };
     }
-    Object.assign(form, { errors: {}, message: "", expired: false, saving: false, search: "", returnTo: opts.returnTo || null });
+    Object.assign(form, { errors: {}, message: "", expired: false, saving: false, search: "", newName: "", returnTo: opts.returnTo || null });
     view = "log";
     showOverlay();
     renderLog();
@@ -267,7 +267,7 @@
         ? '<select id="pl-add-existing" aria-label="Add a player"><option value="">+ add player</option>' +
           addable.map((p) => '<option value="' + esc(p.id) + '">' + esc(p.name) + "</option>").join("") + "</select>"
         : "") +
-      '<input id="pl-add-name" type="text" maxlength="40" placeholder="new player name" autocomplete="off" aria-label="New player name">' +
+      '<input id="pl-add-name" type="text" maxlength="40" placeholder="new player name" autocomplete="off" aria-label="New player name" value="' + esc(f.newName) + '">' +
       '<button type="button" data-act="add-new">Add</button></div>' + fieldError("new_player") + "</div>" +
       '<div class="pl-field"><label for="pl-notes">Notes</label>' +
       '<textarea id="pl-notes" rows="3" maxlength="2000" placeholder="House rules, variants, anything unusual">' + esc(f.notes) + "</textarea>" +
@@ -289,6 +289,8 @@
     if (notes) form.notes = notes.value;
     const search = root.querySelector("#pl-game-search");
     if (search) form.search = search.value;
+    const newName = root.querySelector("#pl-add-name");
+    if (newName) form.newName = newName.value;
     root.querySelectorAll(".pl-line").forEach((el) => {
       const line = form.lines.find((l) => String(l.player_id) === el.getAttribute("data-player-id"));
       const input = el.querySelector(".pl-score");
@@ -334,8 +336,7 @@
 
   async function addNewPlayer() {
     syncFromDom();
-    const input = screen().querySelector("#pl-add-name");
-    const name = input ? input.value.trim() : "";
+    const name = form.newName.trim();
     form.errors = {};
     if (!name) {
       form.errors.new_player = "Type a name, or pick someone from the list.";
@@ -346,16 +347,21 @@
     if (existing) {
       if (!existing.is_active) {
         form.errors.new_player = existing.name + " is retired. Restore them from the play log's Players list.";
-      } else addLine(existing.id);
+      } else {
+        addLine(existing.id);
+        form.newName = "";
+      }
       renderLog();
       return;
     }
     const res = await Api.savePlayer({ name: name });
     if (!form) return;
+    syncFromDom(); // keep anything typed while the request was in flight
     if (res.ok) {
       state.players.push(res.data.player);
       sortPlayers();
       addLine(res.data.player.id);
+      form.newName = "";
     } else if (res.status === 401) {
       form.expired = true;
     } else {
@@ -398,6 +404,7 @@
     renderLog();
     const res = await Api.savePlay(body, form.playId);
     if (!form) return; // closed while the request was in flight
+    syncFromDom(); // keep anything typed while the request was in flight
     form.saving = false;
     if (res.ok) {
       const saved = res.data.play;
@@ -424,6 +431,7 @@
     const id = form.playId;
     const res = await Api.deletePlay(id);
     if (!form) return;
+    syncFromDom();
     form.saving = false;
     if (res.ok || res.status === 404) {
       state.plays = state.plays.filter((p) => p.id !== id);
@@ -450,7 +458,7 @@
 
   function openHistory(gameId) {
     if (state.status !== "ok") return;
-    hist = { gameId: gameId == null ? null : gameId, playerId: null, a: hist.a, b: hist.b, message: "" };
+    hist = { gameId: gameId == null ? null : gameId, playerId: null, a: hist.a, b: hist.b, message: "", newName: "", newRegular: false };
     form = null;
     view = "history";
     showOverlay();
@@ -525,14 +533,22 @@
       '<section class="pl-section"><h3>Players</h3>' +
       '<p class="pl-hint">Regulars are filled in automatically when you log a play. Retired players stay in old results.</p>' +
       (rows || '<p class="pl-hint">No players yet. Add the people who play.</p>') +
-      '<div class="pl-add"><input id="pl-new-player" type="text" maxlength="40" placeholder="New player name" autocomplete="off" aria-label="New player name">' +
-      '<label class="pl-check"><input type="checkbox" id="pl-new-regular"> regular</label>' +
+      '<div class="pl-add"><input id="pl-new-player" type="text" maxlength="40" placeholder="New player name" autocomplete="off" aria-label="New player name" value="' + esc(hist.newName) + '">' +
+      '<label class="pl-check"><input type="checkbox" id="pl-new-regular"' + (hist.newRegular ? " checked" : "") + "> regular</label>" +
       '<button type="button" data-act="p-add">Add player</button></div>' +
       '<p class="pl-msg" role="alert">' + hist.message + "</p></section>"
     );
   }
 
   function renderHistory() {
+    // Carry the half-typed new player across the re-render.
+    const nameBox = screen().querySelector("#pl-new-player");
+    if (nameBox) {
+      hist.newName = nameBox.value;
+      const box = screen().querySelector("#pl-new-regular");
+      hist.newRegular = !!(box && box.checked);
+    }
+    if (hist.clearNew) Object.assign(hist, { newName: "", newRegular: false, clearNew: false });
     const table = Core.standings(state.plays, state.players);
     let body;
     if (!state.plays.length) {
@@ -600,7 +616,10 @@
         renderHistory();
         return;
       }
-      playerChange(Api.savePlayer({ name: name, is_regular: !!(regular && regular.checked) }), (data) => state.players.push(data.player));
+      playerChange(Api.savePlayer({ name: name, is_regular: !!(regular && regular.checked) }), (data) => {
+        state.players.push(data.player);
+        hist.clearNew = true;
+      });
       return;
     }
     if (!p) return;

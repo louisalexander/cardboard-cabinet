@@ -8,6 +8,10 @@ The deployed site has two parts:
   one Cloudflare D1 database. Anyone can read it; changing it requires
   signing in through Cloudflare Access.
 
+> **Before the first deploy from this version:** do the one-time play-log
+> setup below. `wrangler.jsonc` ships with a placeholder database id
+> (`SET-AT-ROLLOUT`), and `make deploy` will not work until step 1 replaces it.
+
 ## Update the collection data
 
 ```bash

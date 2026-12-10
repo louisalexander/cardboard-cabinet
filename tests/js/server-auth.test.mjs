@@ -122,3 +122,20 @@ test("signin redirects to a local path and refuses //evil.example and https://ev
   assert.equal(await go("/\\evil.example"), "/");
   assert.equal(await go("javascript:alert(1)"), "/");
 });
+
+test("signin refuses paths that browsers would read as another site", async () => {
+  const go = async (ret) => {
+    const res = await signin(ctx(req("/api/edit/signin?return=" + encodeURIComponent(ret))));
+    assert.equal(res.status, 302);
+    return new URL(res.headers.get("Location"), "https://cardboard-cabinet.pages.dev").origin;
+  };
+  // Browsers strip tabs and newlines from URLs, turning "/\t/evil" into "//evil".
+  for (const ret of ["/\t/evil.example", "/\t\\evil.example", "/\n/evil.example", "/\r/evil.example", "/ /evil.example"]) {
+    assert.equal(await go(ret), "https://cardboard-cabinet.pages.dev", JSON.stringify(ret));
+  }
+});
+
+test("signin keeps the path and query of a same-site return", async () => {
+  const res = await signin(ctx(req("/api/edit/signin?return=" + encodeURIComponent("/index.html?view=list&x=1"))));
+  assert.equal(res.headers.get("Location"), "/index.html?view=list&x=1");
+});

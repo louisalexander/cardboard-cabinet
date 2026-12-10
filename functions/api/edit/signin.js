@@ -1,6 +1,19 @@
 // Visiting this path forces the Access login; once through, go back to the page.
+//
+// `return` is only honoured when it resolves to this same site. It is parsed
+// the way a browser would parse it (tabs and newlines stripped, backslashes
+// treated as slashes), so "/\t/evil.example" cannot slip through as a path.
 export function onRequestGet(context) {
-  const wanted = new URL(context.request.url).searchParams.get("return") || "/";
-  const safe = /^\/(?![/\\])/.test(wanted) ? wanted : "/";
-  return new Response(null, { status: 302, headers: { Location: safe, "Cache-Control": "no-store" } });
+  const here = new URL(context.request.url);
+  let target = "/";
+  try {
+    const wanted = here.searchParams.get("return") || "/";
+    const resolved = new URL(wanted, here.origin);
+    if (wanted.startsWith("/") && resolved.origin === here.origin) {
+      target = resolved.pathname + resolved.search;
+    }
+  } catch {
+    target = "/";
+  }
+  return new Response(null, { status: 302, headers: { Location: target, "Cache-Control": "no-store" } });
 }

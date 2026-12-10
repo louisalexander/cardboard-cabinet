@@ -6,21 +6,22 @@
 
   // ── Expansions ───────────────────────────────────────────────────────────
 
+  const hasLinks = (game) => Array.isArray(game.expands) && game.expands.length > 0;
+
+  // BGG's category marks an expansion even when its link lookup failed at
+  // export time and `expands` came back empty.
   function isExpansion(game) {
     if (!game) return false;
-    if (Array.isArray(game.expands)) return game.expands.length > 0;
-    return (game.categories || []).includes(EXPANSION_CATEGORY);
+    return hasLinks(game) || (game.categories || []).includes(EXPANSION_CATEGORY);
   }
 
-  // Owned expansions for a base game. If the collection carries no link data
-  // at all (an old export), offer every expansion rather than none.
+  // Owned expansions to offer for a base game: those linked to it, plus any
+  // expansion with no link data at all (we cannot tell what it belongs to, so
+  // it is offered everywhere rather than nowhere).
   function expansionsFor(games, baseId) {
-    const all = games || [];
-    const hasLinks = all.some((g) => Array.isArray(g.expands) && g.expands.length > 0);
-    const list = hasLinks
-      ? all.filter((g) => Array.isArray(g.expands) && g.expands.includes(baseId))
-      : all.filter(isExpansion);
-    return list.slice().sort(byName);
+    return (games || [])
+      .filter((g) => g.id !== baseId && isExpansion(g) && (hasLinks(g) ? g.expands.includes(baseId) : true))
+      .sort(byName);
   }
 
   function baseGamesFor(games, expansion) {
