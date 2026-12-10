@@ -30,3 +30,17 @@ export async function readJson(request) {
 export function parseId(raw) {
   return /^[1-9]\d{0,14}$/.test(String(raw)) ? Number(raw) : null;
 }
+
+// Wraps a handler so that a thrown { status, message } (see readJson) becomes
+// an error response, and anything unexpected becomes a plain 500.
+export function handler(fn) {
+  return async (context) => {
+    try {
+      return await fn(context);
+    } catch (err) {
+      if (err && Number.isInteger(err.status)) return error(err.status, err.message || "Request failed");
+      console.error(err);
+      return error(500, "Something went wrong");
+    }
+  };
+}
