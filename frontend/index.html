@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles.css?v=11" />
 </head>
 <body>
   <header class="container">
@@ -17,6 +17,10 @@
       <button id="refresh" hidden>🔄 Refresh from BGG</button>
       <button id="view-toggle" class="view-toggle" aria-label="Switch to list view">List view</button>
       <button id="play-picker" class="view-toggle">🎲 What should we play?</button>
+      <button id="plays-history" class="view-toggle" hidden>📒 Play log</button>
+      <button id="plays-log" class="view-toggle" hidden>＋ Log a play</button>
+      <a id="plays-signin" class="plays-signin" href="/api/edit/signin" hidden>Sign in to log plays</a>
+      <span id="plays-status" class="plays-status" role="status" hidden></span>
     </div>
   </header>
 
@@ -103,8 +107,15 @@
     <div class="showdown-inner" id="showdown-screen"></div>
   </div>
 
-  <script src="data.js?v=10" defer></script>
-  <script src="app.js?v=10" defer></script>
-  <script src="showdown.js?v=10" defer></script>
+  <div id="plays-overlay" hidden>
+    <div class="plays-inner" id="plays-screen"></div>
+  </div>
+
+  <script src="data.js?v=11" defer></script>
+  <script src="plays-core.js?v=11" defer></script>
+  <script src="plays-api.js?v=11" defer></script>
+  <script src="plays-ui.js?v=11" defer></script>
+  <script src="app.js?v=11" defer></script>
+  <script src="showdown.js?v=11" defer></script>
 </body>
 </html>

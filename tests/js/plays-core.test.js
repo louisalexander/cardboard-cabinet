@@ -159,3 +159,8 @@ test("formatScore drops a trailing .0 and shows a dash for no score", () => {
   assert.equal(C.formatScore(12.5), "12.5");
   assert.equal(C.formatScore(null), "–");
 });
+
+test("gameRecord leaves out a regular who has been retired", () => {
+  const withRetired = players.map((p) => (p.id === 2 ? { ...p, is_active: false } : p));
+  assert.deepEqual(C.gameRecord(plays, 10, withRetired).wins, [{ player_id: 1, name: "Her", wins: 2 }]);
+});

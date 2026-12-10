@@ -341,6 +341,14 @@ function renderResults(games, total, filtered) {
   }
 }
 
+// Play-log additions for one game: its record line and a "Log play" button.
+// Empty when the play log is not available (see plays-ui.js).
+function playExtras(g) {
+  if (!window.PlaysUI) return "";
+  const html = window.PlaysUI.recordHtml(g) + window.PlaysUI.logButtonHtml(g);
+  return html ? `<div class="play-extras">${html}</div>` : "";
+}
+
 function renderTileView(games, container) {
   for (const g of games) {
     const el = document.createElement("div");
@@ -367,6 +375,7 @@ function renderTileView(games, container) {
               aria-label="Filter by mechanic: ${escapeHtml(m)}">${escapeHtml(m)}</button>`
           ).join("")}
         </div>
+        ${playExtras(g)}
       </div>
     `;
     el.querySelectorAll(".badge").forEach(badge => {
@@ -426,6 +435,7 @@ function renderListView(games, container) {
       <td class="game-name">
         <a href="https://boardgamegeek.com/boardgame/${escapeHtml(String(g.id))}"
            target="_blank" rel="noopener noreferrer">${escapeHtml(g.name)}</a>
+        ${playExtras(g)}
       </td>
       <td>${escapeHtml(String(g.year || "—"))}</td>
       <td>${escapeHtml(String(g.min_players || "?"))}–${escapeHtml(String(g.max_players || "?"))}</td>
@@ -710,4 +720,14 @@ window.addEventListener("DOMContentLoaded", async () => {
 
   await loadFacets();
   await applyFilters();
+
+  // The play log loads after the collection and never blocks it.
+  if (window.PlaysUI) {
+    window.PlaysUI.init({
+      games: state.allGames || [],
+      rerender: () => {
+        if (state.lastGames) renderResults(state.lastGames, state.totalGames, state.lastGames.length);
+      },
+    });
+  }
 });

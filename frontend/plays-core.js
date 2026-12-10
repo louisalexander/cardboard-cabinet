@@ -65,7 +65,7 @@
     const mine = filterPlays(plays, { gameId });
     if (!mine.length) return null;
     const wins = (players || [])
-      .filter((p) => p.is_regular)
+      .filter((p) => p.is_regular && p.is_active !== false)
       .map((p) => ({
         player_id: p.id,
         name: p.name,

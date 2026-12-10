@@ -1253,3 +1253,162 @@ html {
   .sd-matchup { flex-direction: column; }
   .sd-vs { padding: 0.25rem 0; }
 }
+/* ── Play log ──────────────────────────────────────────────────────────── */
+
+.plays-signin { color: var(--accent); font-weight: 600; font-size: 14px; text-decoration: none; }
+.plays-signin:hover { text-decoration: underline; }
+.plays-status { color: var(--muted); font-size: 13px; }
+.plays-signin[hidden], .plays-status[hidden] { display: none; }
+
+/* On a game tile or list row */
+.play-extras { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+.play-record, .play-log-btn {
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+.play-record { background: transparent; border: 1px solid var(--border); color: var(--text-secondary); text-align: left; }
+.play-log-btn { background: transparent; border: 1px solid var(--accent); color: var(--accent); }
+.play-record:hover, .play-log-btn:hover { transform: none; box-shadow: none; }
+.list-table .play-extras { margin-top: 6px; }
+
+/* Full-screen overlay. Same approach as the showdown: a solid scrim and
+   no backdrop-filter, which stops child content painting on iOS Safari in
+   portrait. No images and no clipped rounded containers in here either. */
+#plays-overlay {
+  position: fixed;
+  inset: 0;
+  background: #0a0c12;
+  z-index: 1000;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 1.5rem 1rem 4rem;
+}
+#plays-overlay[hidden] { display: none; }
+.plays-inner { width: 100%; max-width: 640px; display: flex; flex-direction: column; gap: 1.1rem; }
+.plays-inner form { display: flex; flex-direction: column; gap: 1.1rem; }
+
+/* The site's global button style is heavy (blur, sweep animation, lift on
+   hover); reset it inside the overlay. */
+#plays-overlay button {
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.06);
+  color: inherit;
+  font: inherit;
+  font-size: 0.95rem;
+  box-shadow: none;
+  backdrop-filter: none;
+  transform: none;
+  overflow: visible;
+}
+#plays-overlay button::before { display: none; }
+#plays-overlay button:hover { border-color: var(--accent); transform: none; box-shadow: none; }
+#plays-overlay button:disabled { opacity: 0.5; cursor: default; }
+#plays-overlay button.pl-primary { background: var(--accent); border-color: var(--accent); color: #0b1220; font-weight: 700; }
+#plays-overlay button.pl-danger { border-color: rgba(239, 68, 68, 0.6); color: #fca5a5; }
+#plays-overlay button.pl-link, #plays-overlay button.pl-x {
+  background: transparent;
+  border: none;
+  padding: 0.25rem 0.4rem;
+  color: var(--accent);
+}
+#plays-overlay button.pl-x { color: var(--muted); font-size: 1.4rem; line-height: 1; margin-left: auto; }
+
+#plays-overlay input[type="text"],
+#plays-overlay input[type="search"],
+#plays-overlay input[type="number"],
+#plays-overlay input[type="datetime-local"],
+#plays-overlay select,
+#plays-overlay textarea {
+  width: 100%;
+  padding: 0.6rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  font-size: 16px; /* below 16px, iOS Safari zooms the page on focus */
+  color-scheme: dark;
+}
+#plays-overlay input:focus, #plays-overlay select:focus, #plays-overlay textarea:focus, #plays-overlay button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+#plays-overlay [aria-invalid="true"] { border-color: var(--accent-4); }
+
+.pl-head { display: flex; align-items: center; gap: 0.75rem; }
+.pl-head h2 { margin: 0; font-size: 1.4rem; }
+.pl-head .pl-primary { margin-left: auto; }
+.pl-head .pl-primary + .pl-x { margin-left: 0; }
+.pl-field { display: flex; flex-direction: column; gap: 0.4rem; border: 0; padding: 0; margin: 0; min-width: 0; }
+.pl-field > label, .pl-field > legend, .pl-section h3 {
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0;
+  margin: 0;
+}
+.pl-hint { color: var(--muted); font-size: 0.85rem; font-weight: 400; text-transform: none; letter-spacing: 0; margin: 0; }
+.pl-error { color: #fca5a5; font-size: 0.85rem; margin: 0; flex-basis: 100%; }
+.pl-msg { color: #fcd34d; margin: 0; min-height: 1.2rem; }
+.pl-msg a { color: var(--accent); }
+.pl-empty { color: var(--text-secondary); margin: 0.5rem 0; }
+.pl-game { font-size: 1.15rem; }
+.pl-picks { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.pl-checks { display: flex; flex-direction: column; gap: 0.35rem; }
+.pl-check { display: flex; align-items: center; gap: 0.5rem; font-size: 0.95rem; color: var(--text); text-transform: none; letter-spacing: 0; font-weight: 400; }
+.pl-check input { width: 1.15rem; height: 1.15rem; flex: none; }
+
+.pl-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 0.3rem 0; }
+.pl-line .pl-name { flex: 1 1 6rem; min-width: 0; overflow-wrap: anywhere; font-weight: 600; }
+#plays-overlay .pl-line .pl-score { flex: 0 0 6.5rem; width: 6.5rem; text-align: right; font-family: 'JetBrains Mono', monospace; }
+#plays-overlay button.pl-star { flex: none; width: 2.5rem; padding: 0.45rem 0; color: rgba(255, 255, 255, 0.25); font-size: 1.1rem; }
+#plays-overlay button.pl-star.on { color: #fbbf24; border-color: #fbbf24; background: rgba(251, 191, 36, 0.12); }
+#plays-overlay button.pl-remove { flex: none; border: none; background: transparent; color: var(--muted); padding: 0.4rem 0.5rem; }
+.pl-add { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.4rem; }
+#plays-overlay .pl-add select, #plays-overlay .pl-add input[type="text"] { flex: 1 1 9rem; width: auto; }
+.pl-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: flex-end; }
+.pl-actions .pl-danger { margin-right: auto; }
+
+.pl-section { display: flex; flex-direction: column; gap: 0.6rem; padding-top: 0.9rem; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+.pl-table { width: 100%; border-collapse: collapse; }
+.pl-table th, .pl-table td { text-align: left; padding: 0.35rem 0.5rem 0.35rem 0; }
+.pl-table th { color: var(--muted); font-size: 0.8rem; font-weight: 600; }
+.pl-table th:not(:first-child), .pl-table td:not(:first-child) { text-align: right; font-family: 'JetBrains Mono', monospace; width: 4.5rem; }
+.pl-h2h, .pl-filters { display: flex; align-items: center; gap: 0.5rem; }
+.pl-h2h span { color: var(--muted); flex: none; }
+#plays-overlay .pl-h2h select, #plays-overlay .pl-filters select { flex: 1 1 0; min-width: 0; width: auto; }
+.pl-h2h-result { margin: 0; }
+.pl-play { border: 1px solid rgba(255, 255, 255, 0.12); padding: 0.8rem 0.9rem; background: rgba(255, 255, 255, 0.03); }
+.pl-play-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.75rem; }
+.pl-play h4 { margin: 0; font-size: 1.05rem; }
+.pl-play .pl-when { color: var(--muted); font-size: 0.85rem; }
+.pl-play-head .pl-link { margin-left: auto; }
+.pl-play-exp, .pl-notes { color: var(--text-secondary); font-size: 0.9rem; margin: 0.4rem 0 0; overflow-wrap: anywhere; }
+.pl-lines-ro { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+.pl-lines-ro li { display: flex; gap: 0.5rem; padding: 0.15rem 0; }
+.pl-lines-ro li.won { font-weight: 700; }
+.pl-star-cell { width: 1.2rem; color: #fbbf24; flex: none; }
+.pl-lines-ro .pl-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.pl-score-cell { font-family: 'JetBrains Mono', monospace; }
+.pl-player { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 0.35rem 0; }
+.pl-player .pl-name { font-weight: 600; overflow-wrap: anywhere; }
+.pl-tag { font-size: 0.75rem; padding: 0.1rem 0.5rem; border: 1px solid var(--accent-2); color: var(--accent-2); border-radius: 999px; }
+.pl-tag.muted { border-color: var(--muted); color: var(--muted); }
+.pl-player-actions { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-left: auto; }
+#plays-overlay .pl-player-actions button { padding: 0.35rem 0.6rem; font-size: 0.8rem; }
+
+@media (max-width: 480px) {
+  #plays-overlay { padding: 1rem 0.75rem 4rem; }
+  .pl-actions button { flex: 1 1 auto; }
+  .pl-player-actions { margin-left: 0; width: 100%; }
+}

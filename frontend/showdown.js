@@ -167,8 +167,13 @@
       + (img ? '<img src="' + esc(img) + '" alt="">' : "")
       + '<div class="sd-stats">' + statsLine(g) + "</div>"
       + '<div class="sd-actions"><button class="sd-primary" data-act="again">↺ Run it again</button>'
+      + (canLogPlay() ? '<button data-act="log">＋ Log a play</button>' : "")
       + '<button data-act="done">Done</button></div></div>';
     forceRepaint();
+  }
+
+  function canLogPlay() {
+    return typeof window !== "undefined" && !!window.PlaysUI && window.PlaysUI.canLog();
   }
 
   function deal(candidates) {
@@ -202,6 +207,7 @@
     else if (act === "deal") { deal(queryGames(ctrl.allGames, setupToFilters(ctrl.setup))); }
     else if (act === "surprise") { deal(ctrl.allGames.slice()); }
     else if (act === "redeal" || act === "again") { deal(ctrl.candidates); }
+    else if (act === "log") { const g = champion(ctrl.state); close(); window.PlaysUI.openLog(g, null); }
   }
 
   function onKeydown(e) {
