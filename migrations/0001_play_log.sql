@@ -26,6 +26,7 @@ CREATE TABLE play_players (
   player_id INTEGER NOT NULL REFERENCES players(id) ON DELETE RESTRICT,
   score REAL,
   is_winner INTEGER NOT NULL DEFAULT 0,
+  position INTEGER NOT NULL DEFAULT 0, -- order the lines were entered in
   PRIMARY KEY (play_id, player_id)
 );
 
