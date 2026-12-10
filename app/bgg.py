@@ -178,6 +178,17 @@ async def fetch_weight(client: httpx.AsyncClient, game_id: int) -> Optional[floa
         return None
 
 
+def _parse_expands(links: dict) -> List[int]:
+    """BGG ids of the base games an expansion belongs to, from geekitems links."""
+    ids: List[int] = []
+    for entry in (links or {}).get("expandsboardgame") or []:
+        try:
+            ids.append(int(entry["objectid"]))
+        except (KeyError, TypeError, ValueError):
+            continue
+    return ids
+
+
 async def fetch_game_links(
     client: httpx.AsyncClient,
     game: Game,
@@ -218,6 +229,7 @@ async def fetch_game_links(
             designers=names("boardgamedesigner"),
             artists=names("boardgameartist"),
             publishers=names("boardgamepublisher"),
+            expands=_parse_expands(links),
         )
     except Exception as e:
         print(f"Error fetching geekitems for game {game.id}: {e}")
