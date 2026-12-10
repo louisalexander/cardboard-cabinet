@@ -17,7 +17,8 @@ The project has two halves that share the same data model:
 | **Data source** | `frontend/data/games.json`, fetched in the browser | SQLite at `data/games.db` |
 | **Filtering** | Client-side in `frontend/data.js` | SQL in `app/db_storage.py` |
 | **Refreshing** | `make export` locally, then commit + deploy | `POST /api/refresh` (button in the UI) |
-| **Hosting** | Cloudflare Pages — no backend | `uvicorn` on port 8000 |
+| **Hosting** | Cloudflare Pages | `uvicorn` on port 8000 |
+| **Play log** | Pages Functions + Cloudflare D1 | not available |
 
 ```
 BGG XML API ──> app/bgg.py ──┬──> SQLite (data/games.db) ──> FastAPI ──> frontend
@@ -148,6 +149,14 @@ make export     # writes frontend/data/games.json (what the site reads)
 - **`app.js`** — UI state, rendering, filtering, view toggling
 - **`data.js`** — Client-side query + facet engine over `data/games.json`
 - **`showdown.js`** — Bracket seeding and the "What should we play?" flow
+- **`plays-core.js`** — Play-log logic with no DOM: winners, standings, head-to-head, expansions
+- **`plays-api.js`** — Calls to the play-log API
+- **`plays-ui.js`** — Records on game tiles, the log form, history and player management
+
+### Play log (`functions/`, `server/`, `migrations/`)
+- **`functions/api/`** — Cloudflare Pages Functions. `GET /api/players` and `GET /api/plays` are public; everything under `/api/edit/` requires sign-in
+- **`server/`** — Shared code for the Functions: `auth.js` (Cloudflare Access token check), `validate.js`, `db.js` (all SQL), `http.js`
+- **`migrations/`** — D1 schema: players, plays, per-player score lines, expansions used
 
 ### Scripts (`scripts/`)
 - **`export_collection.py`** — Fetches the collection and writes deterministic, name-sorted `frontend/data/games.json`
@@ -191,12 +200,13 @@ All parameters are optional and can be combined. List parameters are comma-separ
 | `make install` | Create `.venv` and install runtime + dev dependencies |
 | `make dev` | Run uvicorn with `--reload` (override with `PORT=9000`) |
 | `make test` | Run the Python test suite |
-| `make test-js` | Run the frontend parity tests with Node's test runner |
+| `make test-js` | Run the JavaScript tests (frontend logic and the play-log API) with Node's test runner |
+| `make dev-pages` | Serve the site as Cloudflare does: static files, Functions and a local D1 database |
 | `make check` | `black --check` + `flake8`, no writes |
 | `make format` | Auto-format `app/` and `tests/` with black |
 | `make export` | Refresh `frontend/data/games.json` from BGG |
 | `make db-reset` | Delete `data/games.db` and recreate an empty schema |
-| `make deploy` | Deploy `frontend/` to Cloudflare Pages via Wrangler |
+| `make deploy` | Deploy `frontend/` and `functions/` to Cloudflare Pages via Wrangler |
 
 ## 🧪 Testing
 
@@ -204,7 +214,7 @@ All parameters are optional and can be combined. List parameters are comma-separ
 make test                # everything
 make test-unit           # tests marked 'unit'
 make test-integration    # tests marked 'integration'
-make test-js             # frontend tests (Node)
+make test-js             # JavaScript tests (Node 22.13+)
 make test-coverage       # HTML coverage report in htmlcov/
 
 # A single file or test node
@@ -218,11 +228,11 @@ Markers: `unit`, `integration`, `slow`, and `live` (hits the real BGG API — ne
 
 ### Cloudflare Pages (how this is actually deployed)
 
-The site is fully static: Cloudflare serves `frontend/` and the browser reads `frontend/data/games.json`. See **[DEPLOY.md](DEPLOY.md)** for the full walkthrough.
+The collection is static: Cloudflare serves `frontend/` and the browser reads `frontend/data/games.json`. The play log is a small API (Pages Functions in `functions/`) backed by a Cloudflare D1 database, with changes restricted by Cloudflare Access. See **[DEPLOY.md](DEPLOY.md)** for the full walkthrough, including the one-time database and sign-in setup.
 
 ```bash
 make export     # refresh the data, then commit it
-make deploy     # npx wrangler pages deploy frontend
+make deploy     # npx wrangler pages deploy
 ```
 
 Git integration works too — point a Pages project at this repo with an empty build command and `frontend` as the output directory, and every push to `main` deploys.
