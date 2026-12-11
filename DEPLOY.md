@@ -5,8 +5,8 @@ The deployed site has two parts:
 - **The collection** is static. Cloudflare serves `frontend/`, and the browser
   reads `frontend/data/games.json`.
 - **The play log** is a small API: Pages Functions in `functions/`, backed by
-  one Cloudflare D1 database. Anyone can read it; changing it requires
-  signing in through Cloudflare Access.
+  one Cloudflare D1 database. The whole site sits behind a Cloudflare Access
+  sign-in, and the Functions check that sign-in again before any change.
 
 > **Before the first deploy from this version:** do the one-time play-log
 > setup below. `wrangler.jsonc` ships with a placeholder database id
@@ -55,12 +55,22 @@ Run that same command after any future change under `migrations/`.
 In the Cloudflare dashboard, go to **Zero Trust → Access → Applications**
 and add a **Self-hosted** application:
 
-- **Public hostname:** `cardboard-cabinet.pages.dev`, **path:** `api/edit`
+- **Public hostname:** `cardboard-cabinet.pages.dev`, with no path, so the
+  whole site asks for sign-in
 - **Identity providers:** Google only
 - **Policy:** action *Allow*, include *Emails*, listing each Google address
-  that may log plays
+  that may use the site
 
-Only `/api/edit/*` is protected. The rest of the site stays public.
+This is how the site is set up today: nobody sees the collection or the play
+log without signing in. To let anyone browse and only require sign-in for
+changes, set the application's **path** to `api/edit` instead (not yet tried
+on a `pages.dev` address).
+
+Access covers only the main address. Each deployment also gets its own
+`<hash>.cardboard-cabinet.pages.dev` address that Access does not cover; the
+collection and play log can be read there by anyone who has the link, though
+changes are still refused. Set `PUBLIC_READS` to `false` in
+`server/config.js` to close the play log there too.
 
 After saving, open the application's overview and copy its **Application
 Audience (AUD) tag**.
@@ -91,9 +101,6 @@ Open **📒 Play log**, add the people who play under **Players**, and tick
 
 - **Let someone else log plays:** add their Google address to the Access
   policy. Remove it to take access away.
-- **Make the play log private:** set `PUBLIC_READS` to `false` in
-  `server/config.js`, widen the Access application's path to cover the
-  whole hostname, and deploy.
 - **Recover from a mistake:** D1 keeps point-in-time history. See
   `npx wrangler d1 time-travel --help`.
 
