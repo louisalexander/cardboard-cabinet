@@ -11,7 +11,7 @@
 
   let view = null; // "log" | "history" | null
   let form = null; // the play being entered, while the log form is open
-  let hist = { gameId: null, playerId: null, a: null, b: null, message: "", newName: "", newRegular: false };
+  let hist = { gameId: null, playerId: null, a: null, b: null, message: "", newName: "", newRegular: false, renaming: null, renameText: "", deleting: null };
   let opener = null; // element to give focus back to on close
 
   // ── Small helpers ────────────────────────────────────────────────────────
@@ -76,6 +76,34 @@
     }
   }
 
+  // A short confirmation at the bottom of the screen. gameId adds a
+  // "View log" button that opens that game's history.
+  let toastTimer = null;
+  function toast(text, gameId) {
+    const el = $("toast");
+    if (!el) return;
+    el.innerHTML =
+      "<span>" + esc(text) + "</span>" +
+      (gameId == null ? "" : '<button type="button" data-toast-game-id="' + esc(gameId) + '">View log</button>');
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideToast, 6000);
+  }
+  function hideToast() {
+    const el = $("toast");
+    if (!el) return;
+    el.hidden = true;
+    el.innerHTML = "";
+  }
+
+  // "Ark Nova · Her 92 – You 87"
+  function playSummary(play) {
+    const lines = play.players
+      .map((l) => playerName(l.player_id) + (l.score === null || l.score === undefined ? (l.is_winner ? " ★" : "") : " " + Core.formatScore(l.score)))
+      .join(" – ");
+    return play.game_name + (lines ? " · " + lines : "");
+  }
+
   // One line under a game: "6 plays · Her 4 – You 2 · last Nov 28".
   function recordHtml(game) {
     if (state.status !== "ok" || !game || Core.isExpansion(game)) return "";
@@ -83,7 +111,7 @@
     if (!record) return "";
     return (
       '<button type="button" class="play-record" data-history-game-id="' + esc(game.id) + '"' +
-      ' aria-label="Show plays of ' + esc(game.name) + '">' + esc(Core.formatRecord(record, shortDate)) + "</button>"
+      ' aria-label="Show plays of ' + esc(game.name) + '"><span aria-hidden="true">📒 </span>' + esc(Core.formatRecord(record, shortDate)) + "</button>"
     );
   }
 
@@ -103,6 +131,8 @@
     if (ov.hidden) opener = document.activeElement;
     ov.hidden = false;
     ov.scrollTop = 0;
+    hideToast();
+    if (window.syncModalState) window.syncModalState();
   }
 
   function close() {
@@ -111,8 +141,48 @@
     const ov = overlay();
     if (ov) ov.hidden = true;
     if (screen()) screen().innerHTML = "";
-    if (opener && document.contains(opener) && opener.focus) opener.focus();
+    if (window.syncModalState) window.syncModalState();
+    if (opener && document.contains(opener) && opener.focus) opener.focus({ preventScroll: true });
     opener = null;
+  }
+
+  const focusTitle = () => {
+    const h = screen().querySelector("#pl-title");
+    if (h) h.focus({ preventScroll: true });
+  };
+
+  // What the person has entered, to tell an untouched form from a changed one.
+  function snapshot() {
+    return JSON.stringify([
+      form.when, form.notes, form.newName,
+      form.lines.map((l) => [l.player_id, l.scoreText, l.bad, l.is_winner]),
+      Array.from(form.expansions.keys()).sort(),
+    ]);
+  }
+
+  // Leave the log form: back to history if it was opened from there.
+  function leaveLog() {
+    if (form && form.returnTo === "history") {
+      form = null;
+      view = "history";
+      renderHistory();
+      focusTitle();
+    } else {
+      close();
+    }
+  }
+
+  // Cancel, the corner X and Escape all come here. A form with changes asks
+  // before it throws them away.
+  function requestClose() {
+    if (view !== "log" || !form) return close();
+    if (form.saving) return;
+    syncFromDom();
+    if (snapshot() === form.initial) return leaveLog();
+    form.confirm = "discard";
+    renderLog();
+    const keep = screen().querySelector("[data-act='confirm-no']");
+    if (keep) keep.focus();
   }
 
   // ── The log form ─────────────────────────────────────────────────────────
@@ -157,12 +227,15 @@
         notes: "",
       };
     }
-    Object.assign(form, { errors: {}, message: "", expired: false, saving: false, search: "", newName: "", returnTo: opts.returnTo || null });
+    Object.assign(form, { errors: {}, message: "", expired: false, saving: false, search: "", newName: "", confirm: null, returnTo: opts.returnTo || null });
+    form.initial = snapshot();
     view = "log";
     showOverlay();
     renderLog();
+    overlay().scrollTop = 0;
     const first = screen().querySelector(form.game ? ".pl-score" : "#pl-game-search");
     if (first) first.focus();
+    else focusTitle();
   }
 
   function expansionChoices() {
@@ -198,13 +271,18 @@
         if (picks.length >= 6) break;
       }
     }
-    if (!picks.length) return q ? '<p class="pl-hint">No games match.</p>' : "";
+    if (!picks.length) {
+      if (q) return '<p class="pl-hint">No games match.</p>';
+      const n = state.games.filter((g) => !Core.isExpansion(g)).length;
+      return '<p class="pl-hint">Type to search your ' + n + (n === 1 ? " game." : " games.") + "</p>";
+    }
     return picks
       .map((g) => '<button type="button" class="pl-pick" data-act="pick-game" data-game-id="' + esc(g.id) + '">' + esc(g.name) + "</button>")
       .join("");
   }
 
-  const fieldError = (key) => (form.errors[key] ? '<p class="pl-error">' + esc(form.errors[key]) + "</p>" : "");
+  const fieldError = (key, id) =>
+    form.errors[key] ? '<p class="pl-error"' + (id ? ' id="' + id + '"' : "") + ">" + esc(form.errors[key]) + "</p>" : "";
 
   function lineHtml(line, i) {
     const name = playerName(line.player_id);
@@ -214,11 +292,11 @@
       '<div class="pl-line" data-player-id="' + esc(line.player_id) + '">' +
       '<button type="button" class="pl-star' + (line.is_winner ? " on" : "") + '" data-act="winner" aria-pressed="' +
       (line.is_winner ? "true" : "false") + '" aria-label="' + esc(name) + ' won">★</button>' +
-      '<span class="pl-name">' + esc(name) + "</span>" +
+      '<span class="pl-name" title="' + esc(name) + '">' + esc(name) + "</span>" +
       '<input class="pl-score" type="number" step="any" placeholder="score" value="' + esc(line.scoreText) + '"' +
-      ' aria-label="Score for ' + esc(name) + '"' + (err ? ' aria-invalid="true"' : "") + ">" +
+      ' aria-label="Score for ' + esc(name) + '"' + (err ? ' aria-invalid="true" aria-describedby="pl-err-' + i + '"' : "") + ">" +
       '<button type="button" class="pl-remove" data-act="remove-line" aria-label="Remove ' + esc(name) + '">✕</button>' +
-      (err ? '<p class="pl-error">' + esc(err) + "</p>" : "") +
+      (err ? '<p class="pl-error" id="pl-err-' + i + '">' + esc(err) + "</p>" : "") +
       "</div>"
     );
   }
@@ -232,7 +310,8 @@
     const gameField = f.game
       ? '<div class="pl-game"><strong>' + esc(f.game.name) + "</strong>" +
         (f.playId ? "" : ' <button type="button" class="pl-link" data-act="change-game">change</button>') + "</div>"
-      : '<input id="pl-game-search" type="search" placeholder="Search your games…" autocomplete="off" value="' + esc(f.search) + '">' +
+      : '<input id="pl-game-search" type="search" placeholder="Search your games…" autocomplete="off" value="' + esc(f.search) + '"' +
+        (f.errors.game ? ' aria-invalid="true" aria-describedby="pl-err-game"' : "") + ">" +
         '<div id="pl-game-results" class="pl-picks">' + gameResultsHtml(f.search) + "</div>";
 
     const expField = exps.length
@@ -251,17 +330,42 @@
       ? 'Your sign-in expired. <a href="' + esc(signinUrl()) + '" target="_blank" rel="noopener">Sign in again</a>, then press Save.'
       : esc(f.message);
 
+    // A score the browser rejects ("1e") has no readable value, so a rebuilt
+    // input would come back empty. Keep those input elements as they are.
+    const kept = new Map();
+    screen().querySelectorAll(".pl-line").forEach((el) => {
+      const input = el.querySelector(".pl-score");
+      if (input && input.validity && input.validity.badInput) kept.set(el.getAttribute("data-player-id"), input);
+    });
+
+    let foot;
+    if (f.confirm) {
+      const del = f.confirm === "delete";
+      foot =
+        '<div class="pl-confirm"><span>' + (del ? "Delete this " + esc(f.game.name) + " play? This cannot be undone." : "Discard this play?") + "</span>" +
+        '<button type="button" class="pl-danger" data-act="confirm-yes">' + (del ? "Delete" : "Discard") + "</button>" +
+        '<button type="button" class="pl-primary" data-act="confirm-no">' + (del ? "Keep" : "Keep editing") + "</button></div>";
+    } else {
+      foot =
+        '<div class="pl-actions">' +
+        (f.playId ? '<button type="button" class="pl-danger" data-act="delete-play"' + (f.saving ? " disabled" : "") + ">Delete</button>" : "") +
+        '<button type="button" data-act="close">Cancel</button>' +
+        '<button type="submit" class="pl-primary"' + (f.saving ? " disabled" : "") + ">" + (f.saving ? "Saving…" : "Save") + "</button>" +
+        "</div>";
+    }
+
     screen().innerHTML =
-      '<div class="pl-head"><h2>' + (f.playId ? "Edit play" : "Log a play") + "</h2>" +
+      '<div class="pl-head"><h2 id="pl-title" tabindex="-1">' + (f.playId ? "Edit play" : "Log a play") + "</h2>" +
       '<button type="button" class="pl-x" data-act="close" aria-label="Close">✕</button></div>' +
       '<form id="pl-form" novalidate>' +
-      '<div class="pl-field"><label' + (f.game ? "" : ' for="pl-game-search"') + ">Game</label>" + gameField +
-      fieldError("game") + fieldError("game_id") + fieldError("game_name") + "</div>" +
+      '<div class="pl-field">' + (f.game ? '<span class="pl-label">Game</span>' : '<label for="pl-game-search">Game</label>') + gameField +
+      fieldError("game", "pl-err-game") + fieldError("game_id") + fieldError("game_name") + "</div>" +
       '<div class="pl-field"><label for="pl-when">When</label>' +
       '<input id="pl-when" type="datetime-local" value="' + esc(f.when) + '">' + fieldError("played_at") + "</div>" +
       expField +
-      '<div class="pl-field"><label>Players <span class="pl-hint">★ marks who won</span></label>' +
-      '<div id="pl-lines">' + f.lines.map(lineHtml).join("") + "</div>" + fieldError("players") +
+      '<div class="pl-field"><span class="pl-label" id="pl-players-label">Players <span class="pl-hint">★ marks who won</span></span>' +
+      '<div id="pl-lines" role="group" aria-labelledby="pl-players-label">' + f.lines.map(lineHtml).join("") + "</div>" +
+      (f.lines.length ? "" : '<p class="pl-hint">Add who played.</p>') + fieldError("players") +
       '<div class="pl-add">' +
       (addable.length
         ? '<select id="pl-add-existing" aria-label="Add a player"><option value="">+ add player</option>' +
@@ -272,13 +376,23 @@
       '<div class="pl-field"><label for="pl-notes">Notes</label>' +
       '<textarea id="pl-notes" rows="3" maxlength="2000" placeholder="House rules, variants, anything unusual">' + esc(f.notes) + "</textarea>" +
       fieldError("notes") + "</div>" +
-      '<p class="pl-msg" role="alert">' + message + "</p>" +
-      '<div class="pl-actions">' +
-      (f.playId ? '<button type="button" class="pl-danger" data-act="delete-play"' + (f.saving ? " disabled" : "") + ">Delete</button>" : "") +
-      '<button type="button" data-act="close">Cancel</button>' +
-      '<button type="submit" class="pl-primary"' + (f.saving ? " disabled" : "") + ">" + (f.saving ? "Saving…" : "Save") + "</button>" +
-      "</div></form>";
+      '<div class="pl-foot"><p class="pl-msg" role="alert">' + message + "</p>" + foot + "</div></form>";
+
+    kept.forEach((input, playerId) => {
+      const fresh = screen().querySelector('.pl-line[data-player-id="' + playerId + '"] .pl-score');
+      if (!fresh) return;
+      ["aria-invalid", "aria-describedby"].forEach((a) => {
+        if (fresh.hasAttribute(a)) input.setAttribute(a, fresh.getAttribute(a));
+        else input.removeAttribute(a);
+      });
+      fresh.replaceWith(input);
+    });
   }
+
+  const focusFirstInvalid = () => {
+    const bad = screen().querySelector('[aria-invalid="true"]');
+    if (bad) bad.focus();
+  };
 
   // Copy what is typed in the form back into `form` before any re-render.
   function syncFromDom() {
@@ -385,11 +499,14 @@
       if (!parsed.ok) errors["players[" + i + "].score"] = "Enter a number, or leave it empty";
       return { player_id: l.player_id, score: parsed.ok ? parsed.value : null, is_winner: l.is_winner };
     });
-    if (Object.keys(errors).length) {
+    const count = Object.keys(errors).length;
+    if (count) {
       form.errors = errors;
-      form.message = "Check the highlighted fields.";
+      form.message = count === 1 ? "1 thing to fix above." : count + " things to fix above.";
       form.expired = false;
+      form.confirm = null;
       renderLog();
+      focusFirstInvalid();
       return;
     }
     const body = {
@@ -400,7 +517,7 @@
       expansions: Array.from(form.expansions, (pair) => ({ game_id: pair[0], game_name: pair[1] })),
       players: lines,
     };
-    Object.assign(form, { saving: true, errors: {}, message: "", expired: false });
+    Object.assign(form, { saving: true, errors: {}, message: "", expired: false, confirm: null });
     renderLog();
     const res = await Api.savePlay(body, form.playId);
     if (!form) return; // closed while the request was in flight
@@ -410,7 +527,7 @@
       const saved = res.data.play;
       state.plays = state.plays.filter((p) => p.id !== saved.id).concat([saved]);
       sortPlays();
-      afterChange(form.returnTo);
+      afterChange(form.returnTo, "Saved: " + playSummary(saved), saved.game_id);
       return;
     }
     // Keep everything typed; say what went wrong.
@@ -420,22 +537,24 @@
       form.message = res.error;
     }
     renderLog();
+    focusFirstInvalid();
   }
 
   async function removePlay() {
     if (!form || !form.playId || form.saving) return;
-    if (!window.confirm("Delete this play? This cannot be undone.")) return;
     syncFromDom();
     form.saving = true;
+    form.confirm = null;
     renderLog();
     const id = form.playId;
+    const name = form.game.name;
     const res = await Api.deletePlay(id);
     if (!form) return;
     syncFromDom();
     form.saving = false;
     if (res.ok || res.status === 404) {
       state.plays = state.plays.filter((p) => p.id !== id);
-      afterChange(form.returnTo);
+      afterChange(form.returnTo, "Deleted the " + name + " play.", null);
       return;
     }
     if (res.status === 401) form.expired = true;
@@ -443,26 +562,31 @@
     renderLog();
   }
 
-  function afterChange(returnTo) {
+  function afterChange(returnTo, message, gameId) {
     if (returnTo === "history") {
       form = null;
       view = "history";
       renderHistory();
+      overlay().scrollTop = 0;
+      focusTitle();
     } else {
       close();
     }
     state.rerender();
+    // From history the result is already on screen; no "View log" needed.
+    if (message) toast(message, returnTo === "history" ? null : gameId);
   }
 
   // ── History, standings, players ──────────────────────────────────────────
 
   function openHistory(gameId) {
     if (state.status !== "ok") return;
-    hist = { gameId: gameId == null ? null : gameId, playerId: null, a: hist.a, b: hist.b, message: "", newName: "", newRegular: false };
+    hist = { gameId: gameId == null ? null : gameId, playerId: null, a: hist.a, b: hist.b, message: "", newName: "", newRegular: false, renaming: null, renameText: "", deleting: null };
     form = null;
     view = "history";
     showOverlay();
     renderHistory();
+    focusTitle();
   }
 
   function playHtml(play) {
@@ -490,14 +614,14 @@
     return '<option value="' + esc(value) + '"' + (selected ? " selected" : "") + ">" + esc(label) + "</option>";
   }
 
-  function headToHeadHtml(table) {
+  function headToHeadHtml(table, plays) {
     if (table.length < 2) return "";
     const ids = table.map((r) => r.player_id);
     const regulars = state.players.filter((p) => p.is_regular && ids.includes(p.id)).map((p) => p.id);
     const order = regulars.concat(ids.filter((id) => !regulars.includes(id)));
     if (!ids.includes(hist.a)) hist.a = order[0];
     if (!ids.includes(hist.b) || hist.b === hist.a) hist.b = order.find((id) => id !== hist.a);
-    const r = Core.headToHead(state.plays, hist.a, hist.b);
+    const r = Core.headToHead(plays, hist.a, hist.b);
     const select = (which, current) =>
       '<select data-h2h="' + which + '" aria-label="Player ' + which.toUpperCase() + '">' +
       table.map((row) => option(row.player_id, row.name, row.player_id === current)).join("") + "</select>";
@@ -516,9 +640,24 @@
     const used = new Set();
     state.plays.forEach((p) => p.players.forEach((l) => used.add(l.player_id)));
     const rows = state.players
-      .map(
-        (p) =>
-          '<div class="pl-player" data-player-id="' + esc(p.id) + '"><span class="pl-name">' + esc(p.name) + "</span>" +
+      .map((p) => {
+        const open = '<div class="pl-player" data-player-id="' + esc(p.id) + '">';
+        if (hist.renaming === p.id) {
+          return (
+            open + '<input id="pl-rename" type="text" maxlength="40" autocomplete="off" aria-label="New name for ' + esc(p.name) + '" value="' + esc(hist.renameText) + '">' +
+            '<span class="pl-player-actions"><button type="button" class="pl-primary" data-act="p-rename-save">Save</button>' +
+            '<button type="button" data-act="p-rename-cancel">Cancel</button></span></div>'
+          );
+        }
+        if (hist.deleting === p.id) {
+          return (
+            open + '<span class="pl-name">Delete ' + esc(p.name) + "?</span>" +
+            '<span class="pl-player-actions"><button type="button" class="pl-danger" data-act="p-delete-yes">Delete</button>' +
+            '<button type="button" data-act="p-delete-no">Keep</button></span></div>'
+          );
+        }
+        return (
+          open + '<span class="pl-name">' + esc(p.name) + "</span>" +
           (p.is_regular ? '<span class="pl-tag">regular</span>' : "") +
           (p.is_active ? "" : '<span class="pl-tag muted">retired</span>') +
           '<span class="pl-player-actions">' +
@@ -527,7 +666,8 @@
           '<button type="button" data-act="p-active">' + (p.is_active ? "Retire" : "Restore") + "</button>" +
           (used.has(p.id) ? "" : '<button type="button" class="pl-danger" data-act="p-delete">Delete</button>') +
           "</span></div>"
-      )
+        );
+      })
       .join("");
     return (
       '<section class="pl-section"><h3>Players</h3>' +
@@ -549,7 +689,20 @@
       hist.newRegular = !!(box && box.checked);
     }
     if (hist.clearNew) Object.assign(hist, { newName: "", newRegular: false, clearNew: false });
-    const table = Core.standings(state.plays, state.players);
+    const renameBox = screen().querySelector("#pl-rename");
+    if (renameBox) hist.renameText = renameBox.value;
+    // Put focus back where it was once the screen is rebuilt.
+    const active = document.activeElement;
+    const hadFocus = !!active && screen().contains(active);
+    let focusKey = null;
+    if (hadFocus) {
+      const row = active.closest(".pl-player");
+      if (active.id) focusKey = "#" + active.id;
+      else if (active.getAttribute("data-h2h")) focusKey = '[data-h2h="' + active.getAttribute("data-h2h") + '"]';
+      else if (row && active.getAttribute("data-act"))
+        focusKey = '.pl-player[data-player-id="' + row.getAttribute("data-player-id") + '"] [data-act="' + active.getAttribute("data-act") + '"]';
+    }
+    const allTable = Core.standings(state.plays, state.players);
     let body;
     if (!state.plays.length) {
       body =
@@ -562,26 +715,44 @@
         a.name.localeCompare(b.name, undefined, { sensitivity: "base" })
       );
       if (hist.gameId != null && !gameNames.has(hist.gameId)) hist.gameId = null;
-      if (hist.playerId != null && !table.some((r) => r.player_id === hist.playerId)) hist.playerId = null;
+      if (hist.playerId != null && !allTable.some((r) => r.player_id === hist.playerId)) hist.playerId = null;
       const shown = Core.filterPlays(state.plays, { gameId: hist.gameId, playerId: hist.playerId });
+      // With a game chosen, standings and head-to-head are for that game.
+      const scoped = hist.gameId == null ? state.plays : Core.filterPlays(state.plays, { gameId: hist.gameId });
+      const table = hist.gameId == null ? allTable : Core.standings(scoped, state.players);
+      const scope =
+        hist.gameId == null
+          ? ""
+          : '<p class="pl-scope">' + esc(gameNames.get(hist.gameId)) + ' only <button type="button" class="pl-link" data-act="all-games">Show all games</button></p>';
+      const anyTie = scoped.some((p) => p.players.filter((l) => l.is_winner).length > 1);
       body =
-        '<section class="pl-section"><h3>Standings</h3><table class="pl-table"><thead><tr><th>Player</th><th>Wins</th><th>Plays</th></tr></thead><tbody>' +
+        '<section class="pl-section"><h3>Standings</h3>' + scope +
+        '<table class="pl-table"><thead><tr><th scope="col">Player</th><th scope="col">Wins</th><th scope="col">Plays</th></tr></thead><tbody>' +
         table.map((r) => "<tr><td>" + esc(r.name) + "</td><td>" + r.wins + "</td><td>" + r.plays + "</td></tr>").join("") +
-        "</tbody></table></section>" +
-        headToHeadHtml(table) +
+        "</tbody></table>" +
+        (anyTie ? '<p class="pl-hint">A tied game counts as a win for each tied player.</p>' : "") +
+        "</section>" +
+        headToHeadHtml(table, scoped) +
         '<section class="pl-section"><h3>Plays</h3><div class="pl-filters">' +
         '<select id="pl-filter-game" aria-label="Filter by game">' + option("", "All games", hist.gameId == null) +
         gameOptions.map((g) => option(g.id, g.name, g.id === hist.gameId)).join("") + "</select>" +
         '<select id="pl-filter-player" aria-label="Filter by player">' + option("", "All players", hist.playerId == null) +
-        table.map((r) => option(r.player_id, r.name, r.player_id === hist.playerId)).join("") + "</select></div>" +
-        (shown.length ? shown.map(playHtml).join("") : '<p class="pl-empty">No plays match.</p>') +
+        allTable.map((r) => option(r.player_id, r.name, r.player_id === hist.playerId)).join("") + "</select></div>" +
+        (shown.length
+          ? '<ul class="pl-plays">' + shown.map((p) => "<li>" + playHtml(p) + "</li>").join("") + "</ul>"
+          : '<p class="pl-empty">No plays match.</p>') +
         "</section>";
     }
     screen().innerHTML =
-      '<div class="pl-head"><h2>Play log</h2>' +
+      '<div class="pl-head"><h2 id="pl-title" tabindex="-1">Play log</h2>' +
       (canLog() ? '<button type="button" class="pl-primary" data-act="log-from-history">＋ Log a play</button>' : "") +
       '<button type="button" class="pl-x" data-act="close" aria-label="Close">✕</button></div>' +
       body + (canLog() ? playersSectionHtml() : "");
+    if (hadFocus) {
+      const again = focusKey ? screen().querySelector(focusKey) : null;
+      if (again) again.focus({ preventScroll: true });
+      else focusTitle();
+    }
   }
 
   // Runs a player change, then refreshes the Players list and the page.
@@ -623,17 +794,47 @@
       return;
     }
     if (!p) return;
+    const focusIn = (sel) => {
+      const el = screen().querySelector(sel);
+      if (el) el.focus();
+      return el;
+    };
+    const row = '.pl-player[data-player-id="' + id + '"] ';
     if (act === "p-rename") {
-      const name = window.prompt("New name for " + p.name, p.name);
-      if (name === null || !name.trim() || name.trim() === p.name) return;
-      playerChange(Api.savePlayer({ name: name.trim() }, id), replacePlayer);
+      Object.assign(hist, { renaming: id, renameText: p.name, deleting: null, message: "" });
+      renderHistory();
+      const box = focusIn("#pl-rename");
+      if (box) box.select();
+    } else if (act === "p-rename-cancel") {
+      hist.renaming = null;
+      hist.message = "";
+      renderHistory();
+      focusIn(row + "[data-act='p-rename']");
+    } else if (act === "p-rename-save") {
+      const box = screen().querySelector("#pl-rename");
+      const name = box ? box.value.trim() : "";
+      if (!name || name === p.name) return onPlayerAction("p-rename-cancel", id);
+      playerChange(Api.savePlayer({ name: name }, id), (data) => {
+        replacePlayer(data);
+        hist.renaming = null;
+      });
+    } else if (act === "p-delete") {
+      Object.assign(hist, { deleting: id, renaming: null, message: "" });
+      renderHistory();
+      focusIn(row + "[data-act='p-delete-no']");
+    } else if (act === "p-delete-no") {
+      hist.deleting = null;
+      renderHistory();
+      focusIn(row + "[data-act='p-delete']");
+    } else if (act === "p-delete-yes") {
+      playerChange(Api.deletePlayer(id), () => {
+        state.players = state.players.filter((x) => x.id !== id);
+        hist.deleting = null;
+      });
     } else if (act === "p-regular") {
       playerChange(Api.savePlayer({ is_regular: !p.is_regular }, id), replacePlayer);
     } else if (act === "p-active") {
       playerChange(Api.savePlayer({ is_active: !p.is_active }, id), replacePlayer);
-    } else if (act === "p-delete") {
-      if (!window.confirm("Delete " + p.name + "?")) return;
-      playerChange(Api.deletePlayer(id), () => { state.players = state.players.filter((x) => x.id !== id); });
     }
   }
 
@@ -643,9 +844,19 @@
     const t = e.target.closest("[data-act]");
     if (!t) return;
     const act = t.getAttribute("data-act");
-    if (act === "close") return close();
+    if (act === "close") return requestClose();
 
     if (view === "log") {
+      if (act === "confirm-no") {
+        const was = form.confirm;
+        syncFromDom();
+        form.confirm = null;
+        renderLog();
+        const back = screen().querySelector(was === "delete" ? "[data-act='delete-play']" : "#pl-form button[type=submit]");
+        if (back) back.focus();
+        return;
+      }
+      if (act === "confirm-yes") return form.confirm === "delete" ? removePlay() : leaveLog();
       const lineEl = t.closest(".pl-line");
       const line = lineEl ? form.lines.find((l) => String(l.player_id) === lineEl.getAttribute("data-player-id")) : null;
       if (act === "winner" && line) {
@@ -679,7 +890,11 @@
         const search = screen().querySelector("#pl-game-search");
         if (search) search.focus();
       } else if (act === "delete-play") {
-        removePlay();
+        syncFromDom();
+        form.confirm = "delete";
+        renderLog();
+        const keep = screen().querySelector("[data-act='confirm-no']");
+        if (keep) keep.focus();
       }
       return;
     }
@@ -690,10 +905,31 @@
         if (play) openLog(null, play, { returnTo: "history" });
       } else if (act === "log-from-history") {
         openLog(hist.gameId != null ? gameById(hist.gameId) : null, null, { returnTo: "history" });
+      } else if (act === "all-games") {
+        hist.gameId = null;
+        renderHistory();
+        focusTitle();
       } else if (act.indexOf("p-") === 0) {
         const row = t.closest(".pl-player");
         onPlayerAction(act, row ? Number(row.getAttribute("data-player-id")) : null);
       }
+    }
+  }
+
+  // Typing in a score that was flagged clears its error straight away.
+  function clearScoreError(input) {
+    if (input.getAttribute("aria-invalid") !== "true" || (input.validity && input.validity.badInput)) return;
+    const lineEl = input.closest(".pl-line");
+    const i = Array.prototype.indexOf.call(lineEl.parentNode.children, lineEl);
+    delete form.errors["players[" + i + "].score"];
+    input.removeAttribute("aria-invalid");
+    input.removeAttribute("aria-describedby");
+    const note = lineEl.querySelector(".pl-error");
+    if (note) note.remove();
+    if (!Object.keys(form.errors).length) {
+      form.message = "";
+      const msg = screen().querySelector(".pl-msg");
+      if (msg) msg.textContent = "";
     }
   }
 
@@ -702,6 +938,7 @@
     if (e.target.classList.contains("pl-score")) {
       syncFromDom();
       autoWinners();
+      clearScoreError(e.target);
     } else if (e.target.id === "pl-game-search") {
       form.search = e.target.value;
       const box = screen().querySelector("#pl-game-results");
@@ -742,6 +979,9 @@
     } else if (e.target.id === "pl-new-player") {
       e.preventDefault();
       onPlayerAction("p-add", null);
+    } else if (e.target.id === "pl-rename") {
+      e.preventDefault();
+      onPlayerAction("p-rename-save", hist.renaming);
     } else if (e.target.id === "pl-game-search") {
       e.preventDefault();
       const first = screen().querySelector("#pl-game-results [data-act='pick-game']");
@@ -749,7 +989,29 @@
     }
   }
 
+  // Escape steps back one level: out of a question, out of a rename, then
+  // out of the screen (asking first if the form has changes).
+  function onEscape() {
+    if (view === "log" && form && form.confirm) {
+      const no = screen().querySelector("[data-act='confirm-no']");
+      if (no) no.click();
+    } else if (view === "history" && hist.renaming != null) {
+      onPlayerAction("p-rename-cancel", hist.renaming);
+    } else if (view === "history" && hist.deleting != null) {
+      onPlayerAction("p-delete-no", hist.deleting);
+    } else {
+      requestClose();
+    }
+  }
+
   function onDocumentClick(e) {
+    const view_ = e.target.closest("[data-toast-game-id]");
+    if (view_) {
+      const id = Number(view_.getAttribute("data-toast-game-id"));
+      hideToast();
+      openHistory(id);
+      return;
+    }
     const logBtn = e.target.closest("[data-log-game-id]");
     if (logBtn) {
       const g = gameById(Number(logBtn.getAttribute("data-log-game-id")));
@@ -775,7 +1037,7 @@
     });
     document.addEventListener("click", onDocumentClick);
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && view) close();
+      if (e.key === "Escape" && view) onEscape();
     });
     const history = $("plays-history");
     if (history) history.addEventListener("click", () => openHistory(null));
