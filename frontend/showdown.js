@@ -103,7 +103,7 @@
     // A <div role="button"> rather than a <button>: Safari does not lay out the
     // flex children of a <button> (image + text), so the card box renders but its
     // contents stay blank. Taps still work via the data-id click delegation.
-    return '<div class="sd-card" role="button" data-id="' + esc(g.id) + '">'
+    return '<div class="sd-card" role="button" tabindex="0" aria-label="' + esc(g.name) + '" data-id="' + esc(g.id) + '">'
       + (img ? '<img src="' + esc(img) + '" alt="">' : "")
       + '<div class="sd-card-body"><h3>' + esc(g.name) + "</h3>"
       + '<div class="sd-stats">' + statsLine(g) + "</div></div></div>";
@@ -138,9 +138,9 @@
     if (!m) { renderChampion(); return; }
     const size = ctrl.state.round.length;
     screen().innerHTML =
-      '<div class="sd-head"><button class="sd-x" data-act="close" aria-label="Close">✕</button>'
-      + '<p class="sd-progress">' + esc(roundLabel(size)) + " · "
-      + (ctrl.state.matchupIndex + 1) + " of " + size / 2 + "</p></div>"
+      '<div class="sd-head"><p class="sd-progress">' + esc(roundLabel(size)) + " · "
+      + (ctrl.state.matchupIndex + 1) + " of " + size / 2 + "</p>"
+      + '<button class="sd-x" data-act="close" aria-label="Close">✕</button></div>'
       + '<h2 class="sd-q">Which sounds better tonight?</h2>'
       + '<div class="sd-matchup">' + gameCard(m[0]) + '<span class="sd-vs">VS</span>' + gameCard(m[1]) + "</div>"
       + '<button class="sd-redeal" data-act="redeal">↺ Redeal</button>';
@@ -166,9 +166,15 @@
       + "<h2>" + esc(g.name) + "</h2>"
       + (img ? '<img src="' + esc(img) + '" alt="">' : "")
       + '<div class="sd-stats">' + statsLine(g) + "</div>"
-      + '<div class="sd-actions"><button class="sd-primary" data-act="again">↺ Run it again</button>'
+      + '<div class="sd-actions">'
+      + (canLogPlay() ? '<button class="sd-primary" data-act="log">＋ Log a play</button>' : "")
+      + '<button' + (canLogPlay() ? "" : ' class="sd-primary"') + ' data-act="again">↺ Run it again</button>'
       + '<button data-act="done">Done</button></div></div>';
     forceRepaint();
+  }
+
+  function canLogPlay() {
+    return typeof window !== "undefined" && !!window.PlaysUI && window.PlaysUI.canLog();
   }
 
   function deal(candidates) {
@@ -202,10 +208,21 @@
     else if (act === "deal") { deal(queryGames(ctrl.allGames, setupToFilters(ctrl.setup))); }
     else if (act === "surprise") { deal(ctrl.allGames.slice()); }
     else if (act === "redeal" || act === "again") { deal(ctrl.candidates); }
+    else if (act === "log") { const g = champion(ctrl.state); close(); window.PlaysUI.openLog(g, null); }
   }
 
   function onKeydown(e) {
-    if (e.key === "Escape") close();
+    if (e.key === "Escape") { close(); return; }
+    // The cards are <div role="button">, so give them a button's keys.
+    if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("sd-card")) {
+      e.preventDefault();
+      e.target.click();
+    }
+  }
+
+  let opener = null;
+  function syncModal() {
+    if (typeof window !== "undefined" && window.syncModalState) window.syncModalState();
   }
 
   function open(allGames) {
@@ -214,10 +231,13 @@
     ctrl.candidates = [];
     ctrl.state = null;
     const ov = overlay();
+    opener = document.activeElement;
     ov.hidden = false;
     ov.addEventListener("click", onClick);
     document.addEventListener("keydown", onKeydown);
     renderSetup("");
+    syncModal();
+    ov.focus({ preventScroll: true });
   }
 
   function close() {
@@ -225,6 +245,9 @@
     ov.hidden = true;
     ov.removeEventListener("click", onClick);
     document.removeEventListener("keydown", onKeydown);
+    syncModal();
+    if (opener && document.contains(opener) && opener.focus) opener.focus({ preventScroll: true });
+    opener = null;
   }
 
   const api = { setupToFilters, dealBracket, currentMatchup, chooseWinner, champion, roundLabel, open };

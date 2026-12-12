@@ -6,6 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **Cardboard Cabinet** is a web app for managing and browsing board game collections from BoardGameGeek (BGG). It consists of a FastAPI backend (Python) and a vanilla JS frontend.
 
+The deployed site is Cloudflare Pages: the collection is a static export (`frontend/data/games.json`, made by `make export`), and the play log (who scored what) is Pages Functions in `functions/` backed by a Cloudflare D1 database. The FastAPI app is for local use and has no play log. See `DEPLOY.md`.
+
 ## Commands
 
 ### Running the app
@@ -37,6 +39,14 @@ pytest -m unit
 pytest -m integration
 ```
 
+### Play log (Cloudflare Pages Functions + D1)
+```bash
+npm install                      # Wrangler and jose
+cp .dev.vars.example .dev.vars   # local stand-in for sign-in
+make dev-pages                   # static site + Functions + local D1 on :8788
+make test-js                     # frontend logic and API tests (node --test)
+```
+
 ### Docker
 ```bash
 docker build -t cardboard-cabinet .
@@ -63,7 +73,16 @@ docker run -p 8000:8000 -e BGG_USERNAME=yourusername cardboard-cabinet
 ### Frontend (`frontend/`)
 Vanilla JS, no build step. `app.js` calls the REST API, handles filtering/search client-side state, and toggles between tile and list views.
 
+### Play log
+- **`functions/api/`** — Pages Functions (file-based routes). Reads are public; `functions/api/edit/_middleware.js` requires a verified Cloudflare Access identity for everything under `/api/edit/`
+- **`server/`** — Code shared by the Functions, kept outside `functions/` so it is not routed: `auth.js`, `validate.js` (pure), `db.js` (all SQL), `http.js`, `config.js` (`PUBLIC_READS`)
+- **`migrations/`** — D1 schema. Apply with `npx wrangler d1 migrations apply DB --local` or `--remote`
+- **`frontend/plays-core.js`** (pure logic), **`plays-api.js`** (fetch), **`plays-ui.js`** (screens)
+- Writes must fail closed: never return data or accept a change under `/api/edit/` without `context.data.user`
+- Public endpoints never return `logged_by` or any email address
+
 ### Tests (`tests/`)
+- `tests/js/` — `node --test`. `*.test.js` cover frontend logic; `*.test.mjs` cover the Functions against `tests/js/helpers/fake-d1.mjs`, a D1 stand-in over `node:sqlite` that applies the real migrations
 - `tests/unit/` — Uses in-memory SQLite; tests models and storage operations in isolation
 - `tests/integration/` — Uses FastAPI `TestClient` with dependency overrides to inject a test database
 

@@ -300,6 +300,7 @@ function renderResults(games, total, filtered) {
     } else {
       stats.textContent = `${total} ${gameWord}`;
     }
+    updateFilterBar(hasFilters ? `${filtered} of ${total} ${gameWord}` : `${total} ${gameWord}`, hasFilters, filtered);
   }
 
   const container = qs("results");
@@ -341,6 +342,59 @@ function renderResults(games, total, filtered) {
   }
 }
 
+// ── Filter bar (phones and tablets) ─────────────────────────────────────────
+// The sidebar is collapsed on narrow screens; this bar stays in view with the
+// result count, a Clear button and the toggle that opens the filters.
+
+const narrowScreen = () => window.matchMedia("(max-width: 1024px)").matches;
+
+function updateFilterBar(countText, hasFilters, shown) {
+  const count = qs("filter-bar-count");
+  if (count) count.textContent = countText;
+  const clear = qs("filter-bar-clear");
+  if (clear) clear.hidden = !hasFilters;
+  state.shownCount = shown;
+  paintFiltersToggle();
+}
+
+function paintFiltersToggle() {
+  const toggle = qs("filters-toggle");
+  if (!toggle) return;
+  const open = document.body.classList.contains("filters-open");
+  toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  const n = state.shownCount;
+  toggle.textContent = open ? `Show ${n == null ? "" : n + " "}${n === 1 ? "game" : "games"}` : "Filters";
+  toggle.classList.toggle("primary", open);
+}
+
+function toggleFilters() {
+  const open = document.body.classList.toggle("filters-open");
+  paintFiltersToggle();
+  const target = open ? qs("sidebar") : qs("filter-bar");
+  if (target && narrowScreen()) target.scrollIntoView({ block: "start" });
+}
+
+// ── Overlays ────────────────────────────────────────────────────────────────
+// While the showdown or the play log is open, the page behind is inert (no
+// focus, no screen-reader access) and does not scroll.
+function syncModalState() {
+  const open = ["showdown-overlay", "plays-overlay"].some(id => {
+    const el = qs(id);
+    return el && !el.hidden;
+  });
+  document.body.classList.toggle("modal-open", open);
+  document.querySelectorAll("body > header, body > main, body > footer").forEach(el => { el.inert = open; });
+}
+window.syncModalState = syncModalState;
+
+// Play-log additions for one game: its record line and a "Log play" button.
+// Empty when the play log is not available (see plays-ui.js).
+function playExtras(g) {
+  if (!window.PlaysUI) return "";
+  const html = window.PlaysUI.recordHtml(g) + window.PlaysUI.logButtonHtml(g);
+  return html ? `<div class="play-extras">${html}</div>` : "";
+}
+
 function renderTileView(games, container) {
   for (const g of games) {
     const el = document.createElement("div");
@@ -367,6 +421,7 @@ function renderTileView(games, container) {
               aria-label="Filter by mechanic: ${escapeHtml(m)}">${escapeHtml(m)}</button>`
           ).join("")}
         </div>
+        ${playExtras(g)}
       </div>
     `;
     el.querySelectorAll(".badge").forEach(badge => {
@@ -374,6 +429,12 @@ function renderTileView(games, container) {
     });
     container.appendChild(el);
   }
+}
+
+// List rows show three badges; the rest are counted ("+7 more").
+function moreCount(list) {
+  const extra = (list?.length || 0) - 3;
+  return extra > 0 ? ` <span class="more" title="${escapeHtml(list.slice(3).join(", "))}">+${extra} more</span>` : "";
 }
 
 function renderListView(games, container) {
@@ -426,6 +487,7 @@ function renderListView(games, container) {
       <td class="game-name">
         <a href="https://boardgamegeek.com/boardgame/${escapeHtml(String(g.id))}"
            target="_blank" rel="noopener noreferrer">${escapeHtml(g.name)}</a>
+        ${playExtras(g)}
       </td>
       <td>${escapeHtml(String(g.year || "—"))}</td>
       <td>${escapeHtml(String(g.min_players || "?"))}–${escapeHtml(String(g.max_players || "?"))}</td>
@@ -434,14 +496,14 @@ function renderListView(games, container) {
       <td>${escapeHtml(String(g.avg_rating?.toFixed ? g.avg_rating.toFixed(2) : (g.avg_rating ?? "—")))}</td>
       <td>${escapeHtml(String(g.bayes_rating?.toFixed ? g.bayes_rating.toFixed(2) : (g.bayes_rating ?? "—")))}</td>
       <td>${escapeHtml(String(g.my_rating ?? "—"))}</td>
-      <td>${g.mechanics?.map(m =>
+      <td>${g.mechanics?.slice(0, 3).map(m =>
         `<button type="button" class="badge" data-type="mechanics" data-value="${escapeHtml(m)}"
           aria-label="Filter by mechanic: ${escapeHtml(m)}">${escapeHtml(m)}</button>`
-      ).join(" ") || "—"}</td>
-      <td>${g.categories?.map(c =>
+      ).join(" ") || "—"}${moreCount(g.mechanics)}</td>
+      <td>${g.categories?.slice(0, 3).map(c =>
         `<button type="button" class="badge" data-type="categories" data-value="${escapeHtml(c)}"
           aria-label="Filter by category: ${escapeHtml(c)}">${escapeHtml(c)}</button>`
-      ).join(" ") || "—"}</td>
+      ).join(" ") || "—"}${moreCount(g.categories)}</td>
     `;
     row.querySelectorAll(".badge").forEach(badge => {
       badge.addEventListener("click", () => filterByValue(badge.dataset.type, badge.dataset.value));
@@ -507,7 +569,7 @@ function toggleView() {
   state.viewMode = state.viewMode === "tile" ? "list" : "tile";
   const button = qs("view-toggle");
   if (state.viewMode === "list") {
-    button.textContent = "List view";
+    button.textContent = "Tile view";
     button.setAttribute("aria-label", "Switch to tile view");
     button.classList.add("active");
     // Apply default sort on first entry to list view
@@ -516,7 +578,7 @@ function toggleView() {
       state.sortDirection = "desc";
     }
   } else {
-    button.textContent = "Tile view";
+    button.textContent = "List view";
     button.setAttribute("aria-label", "Switch to list view");
     button.classList.remove("active");
   }
@@ -543,7 +605,8 @@ function clearAll() {
   if (search) search.value = "";
   updateSummary();
   applyFilters();
-  if (search) search.focus();
+  // On a phone, focusing search would jump to the top and open the keyboard.
+  if (search && !narrowScreen()) search.focus();
 }
 
 // ── Refresh ────────────────────────────────────────────────────────────────
@@ -680,6 +743,8 @@ window.addEventListener("DOMContentLoaded", async () => {
 
   qs("refresh").addEventListener("click", doRefresh);
   qs("view-toggle").addEventListener("click", toggleView);
+  qs("filters-toggle")?.addEventListener("click", toggleFilters);
+  qs("filter-bar-clear")?.addEventListener("click", clearAll);
   qs("play-picker").addEventListener("click", () => window.Showdown.open(state.allGames || []));
 
   // Debounced search (M5.3)
@@ -710,4 +775,14 @@ window.addEventListener("DOMContentLoaded", async () => {
 
   await loadFacets();
   await applyFilters();
+
+  // The play log loads after the collection and never blocks it.
+  if (window.PlaysUI) {
+    window.PlaysUI.init({
+      games: state.allGames || [],
+      rerender: () => {
+        if (state.lastGames) renderResults(state.lastGames, state.totalGames, state.lastGames.length);
+      },
+    });
+  }
 });

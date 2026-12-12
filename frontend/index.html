@@ -7,78 +7,87 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles.css?v=12" />
 </head>
 <body>
   <header class="container">
     <h1>🎲 Cardboard Cabinet</h1>
     <div class="toolbar">
-      <input id="search" type="search" placeholder="Search by name..." />
+      <input id="search" type="search" placeholder="Search by name..." aria-label="Search games by name" />
       <button id="refresh" hidden>🔄 Refresh from BGG</button>
       <button id="view-toggle" class="view-toggle" aria-label="Switch to list view">List view</button>
       <button id="play-picker" class="view-toggle">🎲 What should we play?</button>
+      <button id="plays-history" class="view-toggle" hidden>📒 Play log</button>
+      <button id="plays-log" class="view-toggle" hidden>＋ Log a play</button>
+      <a id="plays-signin" class="plays-signin" href="/api/edit/signin" title="Only needed to add or change plays" hidden>Sign in to log plays</a>
+      <span id="plays-status" class="plays-status" role="status" hidden></span>
     </div>
   </header>
 
   <main class="container grid">
-    <section class="panel" id="sidebar">
+    <div id="filter-bar" class="filter-bar">
+      <span id="filter-bar-count" class="filter-bar-count" aria-hidden="true"></span>
+      <button type="button" id="filter-bar-clear" class="filter-bar-btn" hidden>Clear</button>
+      <button type="button" id="filters-toggle" class="filter-bar-btn" aria-expanded="false" aria-controls="sidebar">Filters</button>
+    </div>
+    <section class="panel" id="sidebar" aria-label="Filters">
       <h2>Mechanics</h2>
       <div id="mechanics-cloud" class="tag-cloud"></div>
       <div id="filter-summary"></div>
 
       <h2>Filters</h2>
       <div class="filters" id="filters-panel">
-        <label>Categories</label>
+        <label for="categories">Categories</label>
         <select id="categories" multiple></select>
         <p class="filter-hint">Hold Ctrl (or Cmd on Mac) to select multiple</p>
 
-        <label>Designers</label>
+        <label for="designers">Designers</label>
         <select id="designers" multiple></select>
         <p class="filter-hint">Hold Ctrl (or Cmd on Mac) to select multiple</p>
 
-        <label>Artists</label>
+        <label for="artists">Artists</label>
         <select id="artists" multiple></select>
         <p class="filter-hint">Hold Ctrl (or Cmd on Mac) to select multiple</p>
 
-        <label>Publishers</label>
+        <label for="publishers">Publishers</label>
         <select id="publishers" multiple></select>
         <p class="filter-hint">Hold Ctrl (or Cmd on Mac) to select multiple</p>
 
         <div class="row">
           <div>
-            <label>Year Min</label>
+            <label for="year_min">Year Min</label>
             <input id="year_min" type="number" placeholder="e.g. 2000" />
           </div>
           <div>
-            <label>Year Max</label>
+            <label for="year_max">Year Max</label>
             <input id="year_max" type="number" placeholder="e.g. 2025" />
           </div>
         </div>
 
         <div class="row">
           <div>
-            <label>Players supported</label>
+            <label for="players">Players supported</label>
             <input id="players" type="number" placeholder="e.g. 4" />
           </div>
           <div>
-            <label>Time ≤ (min)</label>
+            <label for="time_max">Time ≤ (min)</label>
             <input id="time_max" type="number" placeholder="e.g. 90" />
           </div>
         </div>
 
         <div class="row">
           <div>
-            <label>Weight min</label>
+            <label for="weight_min">Weight min</label>
             <input id="weight_min" type="number" step="0.01" placeholder="e.g. 2.0" />
           </div>
           <div>
-            <label>Weight max</label>
+            <label for="weight_max">Weight max</label>
             <input id="weight_max" type="number" step="0.01" placeholder="e.g. 3.5" />
           </div>
         </div>
 
         <div>
-          <label>Avg rating ≥</label>
+          <label for="rating_min">Avg rating ≥</label>
           <input id="rating_min" type="number" step="0.1" placeholder="e.g. 7.0" />
         </div>
 
@@ -90,7 +99,7 @@
 
     <section>
       <h2>Results</h2>
-      <div id="stats"></div>
+      <div id="stats" role="status"></div>
       <div id="results" class="cards"></div>
     </section>
   </main>
@@ -99,12 +108,21 @@
     <small>Powered by BGG XML API2</small>
   </footer>
 
-  <div id="showdown-overlay" hidden>
+  <div id="showdown-overlay" role="dialog" aria-modal="true" aria-label="What should we play?" tabindex="-1" hidden>
     <div class="showdown-inner" id="showdown-screen"></div>
   </div>
 
-  <script src="data.js?v=10" defer></script>
-  <script src="app.js?v=10" defer></script>
-  <script src="showdown.js?v=10" defer></script>
+  <div id="plays-overlay" role="dialog" aria-modal="true" aria-label="Play log" tabindex="-1" hidden>
+    <div class="plays-inner" id="plays-screen"></div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data.js?v=12" defer></script>
+  <script src="plays-core.js?v=12" defer></script>
+  <script src="plays-api.js?v=12" defer></script>
+  <script src="plays-ui.js?v=12" defer></script>
+  <script src="app.js?v=12" defer></script>
+  <script src="showdown.js?v=12" defer></script>
 </body>
 </html>

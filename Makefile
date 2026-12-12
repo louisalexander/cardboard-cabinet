@@ -1,6 +1,6 @@
 .PHONY: help install dev dev-verbose test test-unit test-integration test-slow test-file test-coverage \
         lint format check \
-        test-js db-reset export deploy \
+        test-js db-reset export deploy dev-pages \
         ci-install ci-check ci-test \
         docker-build docker-run \
         clean clean-all
@@ -97,7 +97,7 @@ test: install
 # Client-side parity tests for frontend/data.js (Node's built-in test runner).
 # Uses an explicit glob — the bare directory form fails on Node 23+.
 test-js:
-	node --test tests/js/*.test.js
+	node --no-warnings=ExperimentalWarning --test tests/js/*.test.js tests/js/*.test.mjs
 
 test-unit: install
 	$(PYTEST) -m unit
@@ -156,11 +156,20 @@ export: install
 
 # ── Deploy ────────────────────────────────────────────────────────────────────
 
-# Deploy the static frontend to Cloudflare Pages via Wrangler.
-# Requires: npx wrangler login (one-time). PROJECT defaults to cardboard-cabinet.
+# Deploy the site (frontend/ + functions/) to Cloudflare Pages via Wrangler.
+# Requires: npm install, npx wrangler login (one-time). Reads wrangler.jsonc.
 PROJECT ?= cardboard-cabinet
-deploy:
-	npx wrangler@latest pages deploy frontend --project-name=$(PROJECT)
+deploy: node_modules
+	npx wrangler pages deploy --project-name=$(PROJECT)
+
+# Serve the site locally the way Pages does: static files, Functions, local D1.
+dev-pages: node_modules
+	npx wrangler d1 migrations apply DB --local
+	npx wrangler pages dev
+
+node_modules: package.json
+	npm install --no-fund --no-audit
+	@touch node_modules
 
 # ── CI (tools on PATH — no .venv assumed) ────────────────────────────────────
 

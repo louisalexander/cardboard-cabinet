@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cardboard-cabinet",
+  "pages_build_output_dir": "frontend",
+  "compatibility_date": "2026-12-10",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "cardboard-cabinet-plays",
+      "database_id": "a7eef819-c18c-47e1-86c6-151185455de5",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

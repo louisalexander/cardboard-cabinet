@@ -450,7 +450,7 @@ h2::after {
 /* Modern List Table */
 .list-table {
   width: 100%;
-  min-width: 800px;
+  min-width: 1150px; /* the fixed columns need this much; .table-scroll scrolls sideways below it */
   table-layout: fixed;
   border-collapse: separate;
   border-spacing: 0;
@@ -467,7 +467,7 @@ h2::after {
 .list-table td:nth-child(1) { width: 80px; }   /* Image */
 
 .list-table th:nth-child(2),
-.list-table td:nth-child(2) { width: auto; }    /* Name — absorbs remaining space */
+.list-table td:nth-child(2) { width: 240px; }   /* Name */
 
 .list-table th:nth-child(3),
 .list-table td:nth-child(3) { width: 64px; }    /* Year */
@@ -1010,6 +1010,10 @@ html {
 
 /* ── Filter hint ───────────────────────────────────────────────────────── */
 
+@media (hover: none), (pointer: coarse) {
+  .filter-hint { display: none; }
+}
+
 .filter-hint {
   margin: 4px 0 12px;
   font-size: 12px;
@@ -1111,6 +1115,7 @@ html {
 /* ── Table scroll wrapper ─────────────────────────────────────────────── */
 
 .table-scroll {
+  grid-column: 1 / -1; /* #results is a card grid; the table takes the full row */
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   border-radius: 20px;
@@ -1165,16 +1170,17 @@ html {
 #showdown-overlay {
   position: fixed;
   inset: 0;
-  /* Near-solid scrim instead of backdrop-filter: a backdrop-filter on a
+  /* Solid scrim instead of backdrop-filter: a backdrop-filter on a
      position:fixed full-screen element triggers an iOS Safari bug where the
      overlay's child content does not paint (in portrait) until a repaint is
      forced by rotating the device. */
-  background: rgba(10, 12, 18, 0.97);
+  background: #0a0c12;
   z-index: 1000;
   display: flex;
   align-items: flex-start;
   justify-content: center;
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 2rem 1rem;
 }
 #showdown-overlay[hidden] { display: none; }
@@ -1194,9 +1200,16 @@ html {
   font-size: 1.4rem;
   cursor: pointer;
   line-height: 1;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  box-shadow: none;
+  backdrop-filter: none;
 }
+.sd-x::before { display: none; }
 .sd-progress { color: var(--muted, #9aa); font-size: 0.9rem; margin: 0; }
 .sd-q { text-align: center; margin: 0; }
+.sd-q::after { display: none; }
 .sd-group { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
 .sd-group > label { width: 100%; font-weight: 600; color: var(--muted, #9aa); font-size: 0.85rem; }
 .sd-chip {
@@ -1219,7 +1232,8 @@ html {
   cursor: pointer;
   font: inherit;
 }
-.sd-primary { background: var(--accent, #6c8cff); border-color: var(--accent, #6c8cff); color: #fff; font-weight: 600; }
+.sd-actions button, .sd-redeal, .sd-chip { min-height: 44px; }
+.sd-actions button.sd-primary { background: var(--accent, #6c8cff); border-color: var(--accent, #6c8cff); color: #0b1220; font-weight: 700; }
 .sd-redeal { align-self: center; }
 .sd-msg { text-align: center; color: var(--accent, #6c8cff); min-height: 1.2rem; margin: 0; }
 .sd-matchup { display: flex; align-items: stretch; gap: 0.75rem; }
@@ -1241,6 +1255,7 @@ html {
 }
 .sd-card:hover { transform: translateY(-2px); border-color: var(--accent, #6c8cff); }
 .sd-card:focus { outline: none; }
+.sd-card:focus-visible { outline: 2px solid var(--accent, #6c8cff); outline-offset: 2px; }
 .sd-card img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; }
 .sd-card-body { padding: 0.75rem; }
 .sd-card-body h3 { margin: 0 0 0.35rem; font-size: 1rem; }
@@ -1250,6 +1265,309 @@ html {
 .sd-champion h2 { font-size: 1.8rem; margin: 0; }
 .sd-tonight { color: var(--muted, #9aa); margin: 0; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; }
 @media (max-width: 560px) {
-  .sd-matchup { flex-direction: column; }
-  .sd-vs { padding: 0.25rem 0; }
+  #showdown-overlay { padding: 1rem 0.75rem; }
+  .showdown-inner { gap: 0.75rem; }
+  .sd-matchup { flex-direction: column; gap: 0.4rem; }
+  .sd-vs { padding: 0; }
+  /* Short images so both options fit on one phone screen. */
+  .sd-card img { aspect-ratio: auto; height: 22vh; }
+  .sd-actions button { flex: 1 1 100%; }
+}
+/* ── Play log ──────────────────────────────────────────────────────────── */
+
+.plays-signin {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 14px 22px; border-radius: 16px; border: 2px solid var(--accent);
+  color: var(--accent); font-weight: 600; font-size: 14px; text-decoration: none;
+}
+.plays-signin:hover { background: rgba(96, 165, 250, 0.12); }
+.toolbar #plays-log { background: var(--accent); border-color: var(--accent); color: #0b1220; font-weight: 700; }
+.toolbar #plays-log::before { display: none; }
+.plays-status { color: var(--muted); font-size: 13px; }
+.plays-signin[hidden], .plays-status[hidden] { display: none; }
+
+/* On a game tile or list row */
+.play-extras { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+.play-extras:empty { display: none; }
+.play-record, .play-log-btn {
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+.play-record::before, .play-log-btn::before { display: none; }
+.play-record { background: transparent; border: 1px solid transparent; padding-left: 0; color: var(--text-secondary); text-align: left; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
+.play-log-btn { background: var(--accent); border: 1px solid var(--accent); color: #0b1220; font-weight: 700; margin-left: auto; }
+.play-record:hover, .play-log-btn:hover { transform: none; box-shadow: none; }
+.list-table .play-extras { margin-top: 6px; padding-top: 6px; }
+.list-table .play-log-btn { margin-left: 0; background: transparent; color: var(--accent); font-weight: 600; }
+.list-table .more { color: var(--muted); font-size: 12px; white-space: nowrap; }
+
+/* Full-screen overlay. Same approach as the showdown: a solid scrim and
+   no backdrop-filter, which stops child content painting on iOS Safari in
+   portrait. No images and no clipped rounded containers in here either. */
+#plays-overlay {
+  position: fixed;
+  inset: 0;
+  background: #0a0c12;
+  z-index: 1000;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 1.5rem 1rem 0;
+}
+#plays-overlay:focus, #showdown-overlay:focus { outline: none; }
+.plays-inner { padding-bottom: 2rem; }
+#plays-overlay[hidden] { display: none; }
+.plays-inner { width: 100%; max-width: 640px; min-height: 100%; display: flex; flex-direction: column; gap: 1.1rem; }
+.plays-inner form { display: flex; flex-direction: column; gap: 1.1rem; }
+
+/* The site's global button style is heavy (blur, sweep animation, lift on
+   hover); reset it inside the overlay. */
+#plays-overlay button {
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.06);
+  color: inherit;
+  font: inherit;
+  font-size: 0.95rem;
+  box-shadow: none;
+  backdrop-filter: none;
+  transform: none;
+  overflow: visible;
+}
+#plays-overlay button::before { display: none; }
+#plays-overlay button:hover { border-color: var(--accent); transform: none; box-shadow: none; }
+#plays-overlay button:disabled { opacity: 0.5; cursor: default; }
+#plays-overlay button.pl-primary { background: var(--accent); border-color: var(--accent); color: #0b1220; font-weight: 700; }
+#plays-overlay button.pl-danger { border-color: rgba(239, 68, 68, 0.6); color: #fca5a5; }
+#plays-overlay button.pl-link, #plays-overlay button.pl-x {
+  background: transparent;
+  border: none;
+  padding: 0.25rem 0.6rem;
+  min-height: 44px;
+  min-width: 44px;
+  color: var(--accent);
+}
+#plays-overlay button.pl-x { color: var(--muted); font-size: 1.4rem; line-height: 1; margin-left: auto; }
+#plays-overlay button { min-height: 44px; }
+
+#plays-overlay input[type="text"],
+#plays-overlay input[type="search"],
+#plays-overlay input[type="number"],
+#plays-overlay input[type="datetime-local"],
+#plays-overlay select,
+#plays-overlay textarea {
+  width: 100%;
+  padding: 0.6rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  font-size: 16px; /* below 16px, iOS Safari zooms the page on focus */
+  color-scheme: dark;
+}
+#plays-overlay input:focus, #plays-overlay select:focus, #plays-overlay textarea:focus, #plays-overlay button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+#plays-overlay input[aria-invalid="true"],
+#plays-overlay select[aria-invalid="true"],
+#plays-overlay textarea[aria-invalid="true"] { border-color: var(--accent-4); box-shadow: 0 0 0 1px var(--accent-4); }
+#plays-overlay ::placeholder { color: #8b95a7; opacity: 1; }
+#plays-overlay input[type="checkbox"] { accent-color: var(--accent); color-scheme: dark; }
+
+.pl-head { display: flex; align-items: center; gap: 0.75rem; }
+.pl-head h2 { margin: 0; font-size: 1.4rem; }
+.pl-head h2:focus { outline: none; }
+.pl-head .pl-primary { margin-left: auto; }
+.pl-head .pl-primary + .pl-x { margin-left: 0; }
+.pl-field { display: flex; flex-direction: column; gap: 0.4rem; border: 0; padding: 0; margin: 0; min-width: 0; }
+.pl-field > label, .pl-field > legend, .pl-field > .pl-label, .pl-section h3 {
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0;
+  margin: 0;
+}
+.pl-hint { color: var(--muted); font-size: 0.85rem; font-weight: 400; text-transform: none; letter-spacing: 0; margin: 0; }
+.pl-error { color: #fca5a5; font-size: 0.85rem; margin: 0; flex-basis: 100%; }
+.pl-msg { color: #fcd34d; margin: 0; min-height: 1.2rem; }
+.pl-msg a { color: var(--accent); }
+.pl-empty { color: var(--text-secondary); margin: 0.5rem 0; }
+.pl-game { font-size: 1.15rem; }
+.pl-picks { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.pl-checks { display: flex; flex-direction: column; }
+.pl-check { display: flex; align-items: center; gap: 0.6rem; min-height: 44px; font-size: 0.95rem; color: var(--text); text-transform: none; letter-spacing: 0; font-weight: 400; }
+.pl-check input { width: 1.35rem; height: 1.35rem; flex: none; }
+
+.pl-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 0.3rem 0; }
+#pl-lines { max-width: 34rem; }
+.pl-line .pl-name { flex: 1 1 6rem; min-width: 0; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#plays-overlay .pl-line .pl-score { flex: 0 0 6.5rem; width: 6.5rem; min-height: 44px; text-align: right; font-family: 'JetBrains Mono', monospace; }
+#plays-overlay button.pl-star { flex: none; width: 2.75rem; padding: 0; color: rgba(255, 255, 255, 0.6); border-color: rgba(255, 255, 255, 0.3); font-size: 1.3rem; }
+#plays-overlay button.pl-star.on { color: #fbbf24; border-color: #fbbf24; background: rgba(251, 191, 36, 0.12); }
+#plays-overlay button.pl-remove { flex: none; border: none; background: transparent; color: var(--muted); padding: 0; width: 44px; }
+.pl-add { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.4rem; }
+#plays-overlay .pl-add select, #plays-overlay .pl-add input[type="text"] { flex: 1 1 9rem; width: auto; }
+.pl-actions, .pl-confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; justify-content: flex-end; }
+.pl-actions .pl-danger { margin-right: auto; }
+.pl-confirm span { margin-right: auto; font-weight: 600; }
+/* Save and Cancel stay in reach however long the form gets. */
+.pl-foot {
+  position: sticky;
+  bottom: 0;
+  margin: auto -1rem 0;
+  padding: 0.6rem 1rem calc(0.8rem + env(safe-area-inset-bottom));
+  background: #0a0c12;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.pl-foot .pl-msg:empty { display: none; }
+.plays-inner:has(.pl-foot) { padding-bottom: 0; }
+.plays-inner form { flex: 1; }
+.pl-scope { margin: 0; color: var(--text-secondary); display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem; }
+.pl-plays { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+
+.pl-section { display: flex; flex-direction: column; gap: 0.6rem; padding-top: 0.9rem; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+.pl-table { width: 100%; border-collapse: collapse; }
+.pl-table th, .pl-table td { text-align: left; padding: 0.35rem 0.5rem 0.35rem 0; }
+.pl-table th { color: var(--muted); font-size: 0.8rem; font-weight: 600; }
+.pl-table th:not(:first-child), .pl-table td:not(:first-child) { text-align: right; font-family: 'JetBrains Mono', monospace; width: 4.5rem; }
+.pl-h2h, .pl-filters { display: flex; align-items: center; gap: 0.5rem; }
+.pl-h2h span { color: var(--muted); flex: none; }
+#plays-overlay .pl-h2h select, #plays-overlay .pl-filters select { flex: 1 1 0; min-width: 0; width: auto; }
+.pl-h2h-result { margin: 0; }
+.pl-play { border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 12px; padding: 0.5rem 0.9rem 0.8rem; background: rgba(255, 255, 255, 0.03); }
+.pl-play-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.75rem; min-height: 44px; }
+.pl-play h4 { margin: 0; font-size: 1.05rem; }
+.pl-play .pl-when { color: var(--muted); font-size: 0.85rem; order: 3; flex-basis: 100%; }
+.pl-play h4 { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.pl-play-head .pl-link { margin-left: auto; }
+.pl-play-exp, .pl-notes { color: var(--text-secondary); font-size: 0.9rem; margin: 0.4rem 0 0; overflow-wrap: anywhere; }
+.pl-lines-ro { list-style: none; margin: 0.2rem 0 0; padding: 0; }
+.pl-lines-ro li { display: flex; gap: 0.5rem; padding: 0.15rem 0; }
+.pl-lines-ro li.won { font-weight: 700; }
+.pl-star-cell { width: 1.2rem; color: #fbbf24; flex: none; }
+.pl-lines-ro .pl-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.pl-score-cell { font-family: 'JetBrains Mono', monospace; }
+.pl-player { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 0.35rem 0; }
+.pl-player .pl-name { font-weight: 600; overflow-wrap: anywhere; }
+#plays-overlay .pl-player #pl-rename { flex: 1 1 10rem; width: auto; }
+.pl-tag { font-size: 0.75rem; padding: 0.1rem 0.5rem; border: 1px solid var(--accent-2); color: var(--accent-2); border-radius: 999px; }
+.pl-tag.muted { border-color: var(--muted); color: var(--muted); }
+.pl-player-actions { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-left: auto; }
+#plays-overlay .pl-player-actions button { padding: 0.35rem 0.75rem; font-size: 0.85rem; }
+
+@media (max-width: 480px) {
+  #plays-overlay { padding: 1rem 0.75rem 0; }
+  .pl-foot { margin-left: -0.75rem; margin-right: -0.75rem; padding-left: 0.75rem; padding-right: 0.75rem; }
+  .pl-actions button, .pl-confirm button { flex: 1 1 auto; }
+  .pl-confirm span { flex-basis: 100%; }
+  .pl-player-actions { margin-left: 0; width: 100%; }
+}
+
+/* ── Layout fixes from the 2026-12 UX audit ────────────────────────────── */
+
+/* The mechanics cloud lists every mechanic; cap it and let it scroll. */
+.tag-cloud { max-height: 21rem; overflow-y: auto; overscroll-behavior: contain; padding: 4px; }
+.filters input[type="checkbox"], .filters select { color-scheme: dark; accent-color: var(--accent); }
+
+body.modal-open { overflow: hidden; }
+#sidebar { align-self: start; } /* do not stretch to the height of the results */
+
+/* Result count, Clear and the Filters toggle. Only on narrow screens, where
+   the sidebar is collapsed and would otherwise sit above every result. */
+.filter-bar { display: none; }
+
+.toast {
+  position: fixed;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: max-content;
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  z-index: 1100;
+  max-width: min(92vw, 34rem);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  background: #0f2a1f;
+  border: 1px solid var(--accent-2);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+.toast[hidden] { display: none; }
+.toast span { min-width: 0; overflow-wrap: anywhere; }
+.toast button {
+  flex: none; min-height: 44px; padding: 0.4rem 0.8rem; border-radius: 8px;
+  border: 1px solid var(--accent-2); background: transparent; color: var(--accent-2);
+  font-size: 0.9rem; box-shadow: none; backdrop-filter: none;
+}
+.toast button::before { display: none; }
+
+@media (max-width: 1024px) {
+  .filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    margin: 0 -16px;
+    padding: 8px 16px;
+    background: #12132a;
+    border-bottom: 1px solid var(--border);
+  }
+  .filter-bar-count { flex: 1; min-width: 0; font-weight: 600; color: var(--text-secondary); }
+  .filter-bar-btn { flex: none; min-height: 44px; padding: 8px 16px; border-radius: 12px; font-size: 14px; backdrop-filter: none; }
+  .filter-bar-btn::before { display: none; }
+  .filter-bar-btn.primary { background: var(--accent); border-color: var(--accent); color: #0b1220; font-weight: 700; }
+  .filter-bar-btn[hidden] { display: none; }
+
+  #sidebar { display: none; }
+  body.filters-open #sidebar { display: block; scroll-margin-top: 68px; }
+  #stats { display: none; } /* the bar above carries the count */
+
+  /* Header: search, the one primary action, then the rest two to a row. */
+  header h1 { margin-bottom: 12px; }
+  .toolbar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .toolbar input[type="search"] { padding: 12px 16px; }
+  .toolbar > button, .toolbar > .plays-signin { min-height: 44px; padding: 10px 12px; font-size: 14px; }
+  .toolbar > #plays-log { grid-column: 1 / -1; order: -1; }
+  .toolbar > input[type="search"] { grid-column: 1 / -1; order: -2; }
+  .toolbar > .plays-status { grid-column: 1 / -1; }
+  .toolbar > [hidden] { display: none; }
+
+  /* Touch targets on the game tiles. */
+  .play-record, .play-log-btn { min-height: 44px; }
+  .card .badge, .list-table .badge { min-height: 36px; padding: 8px 12px; }
+  .card .name { display: inline-block; padding: 6px 0; }
+}
+
+@media (max-width: 768px) {
+  /* List view on a phone: picture, name, players and time. */
+  .list-table { min-width: 0; }
+  .list-table th:nth-child(2), .list-table td:nth-child(2) { width: auto; }
+  .list-table th:nth-child(3), .list-table td:nth-child(3),
+  .list-table th:nth-child(n + 6), .list-table td:nth-child(n + 6) { display: none; }
+  .list-table th:nth-child(1), .list-table td:nth-child(1) { width: 60px; }
+  .list-table th:nth-child(4), .list-table td:nth-child(4) { width: 62px; }
+  .list-table th:nth-child(5), .list-table td:nth-child(5) { width: 58px; }
+  .list-table th, .list-table td { padding: 8px 6px; }
+  .list-thumbnail { height: 48px; max-width: 48px; }
+  .list-table tr:hover { transform: none; }
 }
