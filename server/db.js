@@ -182,3 +182,89 @@ export async function deletePlay(db, id) {
   const res = await db.prepare("DELETE FROM plays WHERE id = ?").bind(id).run();
   return res.meta.changes > 0;
 }
+
+// ── Collection ─────────────────────────────────────────────────────────────
+// Games live in 'live'; a refresh builds 'draft' and then swaps it in.
+
+const now = () => new Date().toISOString();
+
+// { games, refreshed_at } sorted by name, or null before the first refresh.
+export async function getCollection(db) {
+  const { results } = await db.prepare("SELECT data FROM collection_games WHERE slot = 'live'").all();
+  if (!results.length) return null;
+  const games = results.map((r) => JSON.parse(r.data));
+  games.sort((a, b) => String(a.name).toLowerCase().localeCompare(String(b.name).toLowerCase()) || a.id - b.id);
+  const meta = await db.prepare("SELECT refreshed_at FROM collection_meta WHERE slot = 'live'").first();
+  return { games, refreshed_at: meta ? meta.refreshed_at : null };
+}
+
+// Starts a refresh: throws away any old draft and stores these games.
+export async function replaceDraft(db, games) {
+  const insert = db.prepare("INSERT INTO collection_games (slot, id, data, enriched) VALUES ('draft', ?, ?, 0)");
+  await db.batch([
+    db.prepare("DELETE FROM collection_games WHERE slot = 'draft'"),
+    ...games.map((g) => insert.bind(g.id, JSON.stringify(g))),
+  ]);
+}
+
+// The draft games with these ids that exist.
+export async function getDraftGames(db, ids) {
+  if (!ids.length) return [];
+  const marks = ids.map(() => "?").join(",");
+  const { results } = await db
+    .prepare("SELECT id, data FROM collection_games WHERE slot = 'draft' AND id IN (" + marks + ")")
+    .bind(...ids)
+    .all();
+  const byId = new Map(results.map((r) => [r.id, JSON.parse(r.data)]));
+  return ids.filter((id) => byId.has(id)).map((id) => byId.get(id));
+}
+
+export async function saveDraftDetails(db, games) {
+  if (!games.length) return;
+  const update = db.prepare("UPDATE collection_games SET data = ?, enriched = 1 WHERE slot = 'draft' AND id = ?");
+  await db.batch(games.map((g) => update.bind(JSON.stringify(g), g.id)));
+}
+
+const CARRIED = ["mechanics", "categories", "designers", "artists", "publishers", "expands", "weight"];
+
+// Swaps the draft in as the live collection. A game whose details never
+// arrived keeps what the previous refresh knew about it.
+// Resolves { total, added, removed, incomplete }, or null if there is no draft.
+export async function publishDraft(db) {
+  const draft = (await db.prepare("SELECT id, data, enriched FROM collection_games WHERE slot = 'draft'").all()).results;
+  if (!draft.length) return null;
+  const live = (await db.prepare("SELECT id, data FROM collection_games WHERE slot = 'live'").all()).results;
+  const liveById = new Map(live.map((r) => [r.id, r.data]));
+  const draftIds = new Set(draft.map((r) => r.id));
+
+  const patch = db.prepare("UPDATE collection_games SET data = ? WHERE slot = 'draft' AND id = ?");
+  const patches = [];
+  let incomplete = 0;
+  for (const row of draft) {
+    if (row.enriched) continue;
+    incomplete++;
+    if (!liveById.has(row.id)) continue;
+    const game = JSON.parse(row.data);
+    const old = JSON.parse(liveById.get(row.id));
+    for (const key of CARRIED) if (old[key] !== undefined) game[key] = old[key];
+    game.image = game.image || old.image || null;
+    game.thumbnail = game.thumbnail || old.thumbnail || null;
+    patches.push(patch.bind(JSON.stringify(game), row.id));
+  }
+
+  await db.batch([
+    ...patches,
+    db.prepare("DELETE FROM collection_games WHERE slot = 'live'"),
+    db.prepare("UPDATE collection_games SET slot = 'live' WHERE slot = 'draft'"),
+    db
+      .prepare("INSERT INTO collection_meta (slot, refreshed_at) VALUES ('live', ?) ON CONFLICT (slot) DO UPDATE SET refreshed_at = excluded.refreshed_at")
+      .bind(now()),
+  ]);
+
+  return {
+    total: draft.length,
+    added: draft.filter((r) => !liveById.has(r.id)).length,
+    removed: live.filter((r) => !draftIds.has(r.id)).length,
+    incomplete,
+  };
+}

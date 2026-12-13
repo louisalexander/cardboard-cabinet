@@ -16,7 +16,7 @@ The project has two halves that share the same data model:
 |---|---|---|
 | **Data source** | `frontend/data/games.json`, fetched in the browser | SQLite at `data/games.db` |
 | **Filtering** | Client-side in `frontend/data.js` | SQL in `app/db_storage.py` |
-| **Refreshing** | `make export` locally, then commit + deploy | `POST /api/refresh` (button in the UI) |
+| **Refreshing** | **🔄 Refresh from BGG** when signed in (saved to D1), or `make export` + deploy before the first refresh | `POST /api/refresh` (button in the UI) |
 | **Hosting** | Cloudflare Pages | `uvicorn` on port 8000 |
 | **Play log** | Pages Functions + Cloudflare D1 | not available |
 
@@ -113,7 +113,7 @@ make export     # writes frontend/data/games.json (what the site reads)
 
 …or click **🔄 Refresh from BGG** in the running app, which calls `POST /api/refresh` and fills the SQLite database. Both read `BGG_USERNAME` from `.env`. Large collections take a minute or two on first sync.
 
-> The refresh button is hidden in the deployed static build — there is no backend to call. Refresh there means `make export`, commit, redeploy.
+> On the deployed site, **🔄 Refresh from BGG** appears once you sign in. It reads the collection from BoardGameGeek into the D1 database; see `DEPLOY.md`.
 
 ## 🎮 How to use
 
@@ -154,9 +154,9 @@ make export     # writes frontend/data/games.json (what the site reads)
 - **`plays-ui.js`** — Records on game tiles, the log form, history and player management
 
 ### Play log (`functions/`, `server/`, `migrations/`)
-- **`functions/api/`** — Cloudflare Pages Functions. `GET /api/players` and `GET /api/plays` are public; everything under `/api/edit/` requires sign-in
-- **`server/`** — Shared code for the Functions: `auth.js` (Cloudflare Access token check), `validate.js`, `db.js` (all SQL), `http.js`
-- **`migrations/`** — D1 schema: players, plays, per-player score lines, expansions used
+- **`functions/api/`** — Cloudflare Pages Functions. `GET /api/players`, `GET /api/plays` and `GET /api/collection` are public; everything under `/api/edit/` requires sign-in
+- **`server/`** — Shared code for the Functions: `auth.js` (Cloudflare Access token check), `validate.js`, `db.js` (all SQL), `http.js`, `bgg.js` (reads a collection from BoardGameGeek)
+- **`migrations/`** — D1 schema: players, plays, per-player score lines, expansions used, and the refreshed collection
 
 ### Scripts (`scripts/`)
 - **`export_collection.py`** — Fetches the collection and writes deterministic, name-sorted `frontend/data/games.json`
