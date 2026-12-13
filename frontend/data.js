@@ -105,12 +105,32 @@
     };
   }
 
+  // The collection: the copy last refreshed from BoardGameGeek if the server
+  // has one, otherwise the games.json this site was deployed with.
   async function loadCollection() {
     if (loadCollection._cache) return loadCollection._cache;
-    const r = await fetch("data/games.json");
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    loadCollection._cache = await r.json();
-    return loadCollection._cache;
+    let games = null;
+    loadCollection.refreshedAt = null;
+    try {
+      const r = await fetch("/api/collection", { headers: { Accept: "application/json" } });
+      const isJson = (r.headers.get("Content-Type") || "").toLowerCase().includes("application/json");
+      if (r.ok && isJson) {
+        const body = await r.json();
+        if (body && Array.isArray(body.games) && body.games.length) {
+          games = body.games;
+          loadCollection.refreshedAt = body.refreshed_at || null;
+        }
+      }
+    } catch (_) {
+      games = null;
+    }
+    if (!games) {
+      const r = await fetch("data/games.json");
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      games = await r.json();
+    }
+    loadCollection._cache = games;
+    return games;
   }
 
   const api = { bucketizeMinutes, weightBucket, queryGames, computeFacets, loadCollection };

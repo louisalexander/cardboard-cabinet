@@ -71,6 +71,10 @@
     deletePlayer: (id) => write("DELETE", "/api/edit/players/" + id),
     savePlay: (body, id) => (id ? write("PUT", "/api/edit/plays/" + id, body) : write("POST", "/api/edit/plays", body)),
     deletePlay: (id) => write("DELETE", "/api/edit/plays/" + id),
+    // Refreshing the collection from BoardGameGeek, in three steps.
+    refreshStart: () => write("POST", "/api/edit/refresh/start", {}),
+    refreshDetails: (ids) => write("POST", "/api/edit/refresh/details", { ids }),
+    refreshFinish: () => write("POST", "/api/edit/refresh/finish", {}),
   };
   if (typeof window !== "undefined") window.PlaysApi = api;
 })();

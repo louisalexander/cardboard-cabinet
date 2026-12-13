@@ -2,8 +2,10 @@
 
 The deployed site has two parts:
 
-- **The collection** is static. Cloudflare serves `frontend/`, and the browser
-  reads `frontend/data/games.json`.
+- **The collection** starts as a static file: Cloudflare serves `frontend/`,
+  and the browser reads `frontend/data/games.json`. Once someone presses
+  **🔄 Refresh from BGG**, the site reads the refreshed copy from the database
+  instead.
 - **The play log** is a small API: Pages Functions in `functions/`, backed by
   one Cloudflare D1 database. The whole site sits behind a Cloudflare Access
   sign-in, and the Functions check that sign-in again before any change.
@@ -14,12 +16,18 @@ The deployed site has two parts:
 
 ## Update the collection data
 
-```bash
-make export      # fetches your BGG collection -> frontend/data/games.json
-```
+Sign in on the site and press **🔄 Refresh from BGG**. It takes about a
+minute. The site reads your collection from BoardGameGeek, saves it in the
+D1 database, and shows it to everyone from then on. If the refresh fails
+part-way, the collection stays as it was.
 
-Commit the regenerated file. Data is only as fresh as your last export.
-Re-exporting never touches the play log; plays live in D1, not in this file.
+This needs the one-time setup in step 4 below.
+
+`make export` still works and rewrites `frontend/data/games.json`, but that
+file is only used until the first refresh. After that the database copy
+wins, so a new export changes nothing on the site.
+
+Refreshing never touches the play log.
 
 ## Deploy
 
@@ -91,7 +99,22 @@ Then `make deploy`.
 If either secret is missing or wrong, changes are refused with "Sign in
 required". Nothing is ever opened up by a misconfiguration.
 
-### 4. First use
+### 4. Let the site refresh the collection
+
+**🔄 Refresh from BGG** reads the collection of one BoardGameGeek account.
+Store that account as secrets, then deploy:
+
+```bash
+npx wrangler d1 migrations apply DB --remote   # adds the collection tables
+npx wrangler pages secret put BGG_USERNAME
+npx wrangler pages secret put BGG_PASSWORD     # only needed for a private collection
+make deploy
+```
+
+Without `BGG_USERNAME` the button reports that no BoardGameGeek account is
+set up, and the site keeps showing the shipped file.
+
+### 5. First use
 
 Open the site, choose **Sign in to log plays**, and sign in with Google.
 Open **📒 Play log**, add the people who play under **Players**, and tick
@@ -108,6 +131,7 @@ Open **📒 Play log**, add the people who play under **Players**, and tick
 
 ```bash
 cp .dev.vars.example .dev.vars     # a stand-in identity; only honoured on localhost
+npx wrangler d1 migrations apply DB --local
 make dev-pages                     # static files + Functions + a local D1, on :8788
 ```
 
@@ -120,4 +144,6 @@ play log; the play controls simply do not appear there.
 
 ## Notes
 
-- The "🔄 Refresh from BGG" button is hidden — refresh is `make export` + redeploy.
+- "🔄 Refresh from BGG" appears only when you are signed in. One refresh makes
+  about 260 requests to BoardGameGeek for 130 games, in groups of 15 games.
+- To go back to the shipped `games.json`, empty the `collection_games` table.

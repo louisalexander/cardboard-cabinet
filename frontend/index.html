@@ -7,18 +7,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=12" />
+  <link rel="stylesheet" href="styles.css?v=13" />
 </head>
 <body>
   <header class="container">
     <h1>🎲 Cardboard Cabinet</h1>
     <div class="toolbar">
       <input id="search" type="search" placeholder="Search by name..." aria-label="Search games by name" />
-      <button id="refresh" hidden>🔄 Refresh from BGG</button>
       <button id="view-toggle" class="view-toggle" aria-label="Switch to list view">List view</button>
       <button id="play-picker" class="view-toggle">🎲 What should we play?</button>
       <button id="plays-history" class="view-toggle" hidden>📒 Play log</button>
       <button id="plays-log" class="view-toggle" hidden>＋ Log a play</button>
+      <button id="refresh" class="view-toggle" title="Read your collection again from BoardGameGeek" hidden>🔄 Refresh from BGG</button>
       <a id="plays-signin" class="plays-signin" href="/api/edit/signin" title="Only needed to add or change plays" hidden>Sign in to log plays</a>
       <span id="plays-status" class="plays-status" role="status" hidden></span>
     </div>
@@ -118,11 +118,11 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="data.js?v=12" defer></script>
-  <script src="plays-core.js?v=12" defer></script>
-  <script src="plays-api.js?v=12" defer></script>
-  <script src="plays-ui.js?v=12" defer></script>
-  <script src="app.js?v=12" defer></script>
-  <script src="showdown.js?v=12" defer></script>
+  <script src="data.js?v=13" defer></script>
+  <script src="plays-core.js?v=13" defer></script>
+  <script src="plays-api.js?v=13" defer></script>
+  <script src="plays-ui.js?v=13" defer></script>
+  <script src="app.js?v=13" defer></script>
+  <script src="showdown.js?v=13" defer></script>
 </body>
 </html>

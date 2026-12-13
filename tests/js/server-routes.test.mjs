@@ -35,5 +35,5 @@ test("/api/edit/ has a middleware that handles every method", async () => {
 
 test("every write handler exists under /api/edit/", () => {
   const files = jsFiles(EDIT).map((f) => path.relative(EDIT, f)).sort();
-  assert.deepEqual(files, ["_middleware.js", "me.js", "players/[id].js", "players/index.js", "plays/[id].js", "plays/index.js", "signin.js"]);
+  assert.deepEqual(files, ["_middleware.js", "me.js", "players/[id].js", "players/index.js", "plays/[id].js", "plays/index.js", "refresh/details.js", "refresh/finish.js", "refresh/start.js", "signin.js"]);
 });
