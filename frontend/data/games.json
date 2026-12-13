@@ -8,9 +8,9 @@
     "min_players": 2,
     "max_players": 4,
     "playing_time": 15,
-    "weight": 1.0383,
-    "avg_rating": 6.76155,
-    "bayes_rating": 6.48191,
+    "weight": 1.0427,
+    "avg_rating": 6.76206,
+    "bayes_rating": 6.47882,
     "my_rating": null,
     "mechanics": [
       "Dice Rolling",
@@ -35,7 +35,8 @@
       "Conclave Editora",
       "Hobby World",
       "Swan Panasia Co., Ltd."
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 342942,
@@ -46,14 +47,16 @@
     "min_players": 1,
     "max_players": 4,
     "playing_time": 150,
-    "weight": 3.7966,
-    "avg_rating": 8.53922,
-    "bayes_rating": 8.35324,
+    "weight": 3.799,
+    "avg_rating": 8.53888,
+    "bayes_rating": 8.35666,
     "my_rating": null,
     "mechanics": [
+      "Auction: Dutch",
       "Contracts",
       "End Game Bonuses",
       "Events",
+      "Expiring Actions",
       "Grid Coverage",
       "Hand Management",
       "Hexagon Grid",
@@ -71,7 +74,6 @@
     ],
     "categories": [
       "Animals",
-      "Card Game",
       "Environmental"
     ],
     "designers": [
@@ -103,7 +105,8 @@
       "テンデイズゲームズ (TendaysGames)",
       "Tower Tactic Games",
       "White Goblin Games"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 368966,
@@ -114,9 +117,9 @@
     "min_players": 1,
     "max_players": 4,
     "playing_time": 150,
-    "weight": 3.8601,
-    "avg_rating": 8.91286,
-    "bayes_rating": 8.03695,
+    "weight": 3.8487,
+    "avg_rating": 8.91801,
+    "bayes_rating": 8.0748,
     "my_rating": null,
     "mechanics": [
       "End Game Bonuses",
@@ -158,7 +161,11 @@
       "Portal Games",
       "Regatul Jocurilor",
       "Super Meeple",
+      "テンデイズゲームズ (TendaysGames)",
       "White Goblin Games"
+    ],
+    "expands": [
+      342942
     ]
   },
   {
@@ -170,12 +177,11 @@
     "min_players": 2,
     "max_players": 4,
     "playing_time": 45,
-    "weight": 1.7717,
-    "avg_rating": 7.71413,
-    "bayes_rating": 7.60508,
+    "weight": 1.7743,
+    "avg_rating": 7.70774,
+    "bayes_rating": 7.59883,
     "my_rating": 6.0,
     "mechanics": [
-      "Chaining",
       "End Game Bonuses",
       "Grid Coverage",
       "Open Drafting",
@@ -201,6 +207,7 @@
       "Plan B Games",
       "Belleville (Бельвіль)",
       "Broadway Toys LTD",
+      "Da Vinci Board Game",
       "Divercentro",
       "Galápagos Jogos",
       "Gémklub",
@@ -220,7 +227,8 @@
       "Tower Tactic Games",
       "TWOPLUS Games",
       "Zvezda"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 256226,
@@ -231,9 +239,9 @@
     "min_players": 2,
     "max_players": 4,
     "playing_time": 45,
-    "weight": 2.0129,
-    "avg_rating": 7.28197,
-    "bayes_rating": 6.99256,
+    "weight": 2.0127,
+    "avg_rating": 7.27793,
+    "bayes_rating": 6.9896,
     "my_rating": 8.0,
     "mechanics": [
       "End Game Bonuses",
@@ -270,7 +278,8 @@
       "Plan B Games",
       "Rebel Sp. z o.o.",
       "Zvezda"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 165283,
@@ -282,8 +291,8 @@
     "max_players": 2,
     "playing_time": 15,
     "weight": 1.0,
-    "avg_rating": 5.36942,
-    "bayes_rating": 5.47289,
+    "avg_rating": 5.36403,
+    "bayes_rating": 5.47193,
     "my_rating": null,
     "mechanics": [
       "Hand Management"
@@ -301,7 +310,8 @@
       "Cartamundi",
       "Hasbro",
       "Shuffle"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 2453,
@@ -312,9 +322,9 @@
     "min_players": 2,
     "max_players": 4,
     "playing_time": 30,
-    "weight": 1.7298,
-    "avg_rating": 6.86017,
-    "bayes_rating": 6.70794,
+    "weight": 1.7296,
+    "avg_rating": 6.86004,
+    "bayes_rating": 6.70668,
     "my_rating": 5.0,
     "mechanics": [
       "Chaining",
@@ -359,7 +369,8 @@
       "Super Impulse",
       "Winning Moves France",
       "Winning Moves Germany"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 224517,
@@ -370,11 +381,12 @@
     "min_players": 2,
     "max_players": 4,
     "playing_time": 120,
-    "weight": 3.861,
-    "avg_rating": 8.56298,
-    "bayes_rating": 8.39314,
+    "weight": 3.8578,
+    "avg_rating": 8.55718,
+    "bayes_rating": 8.38892,
     "my_rating": null,
     "mechanics": [
+      "Action Points",
       "Chaining",
       "End Game Bonuses",
       "Hand Management",
@@ -433,7 +445,8 @@
       "Rebel Sp. z o.o.",
       "TLAMA games",
       "White Goblin Games"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 172081,
@@ -444,9 +457,9 @@
     "min_players": 1,
     "max_players": 4,
     "playing_time": 90,
-    "weight": 2.3116,
-    "avg_rating": 7.39847,
-    "bayes_rating": 7.06996,
+    "weight": 2.312,
+    "avg_rating": 7.39598,
+    "bayes_rating": 7.06449,
     "my_rating": null,
     "mechanics": [
       "Action Points",
@@ -480,7 +493,8 @@
       "Choo Choo Games",
       "Niza Gams",
       "Reflexshop"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 50381,
@@ -491,9 +505,9 @@
     "min_players": 4,
     "max_players": 30,
     "playing_time": 30,
-    "weight": 1.1721,
-    "avg_rating": 5.7024,
-    "bayes_rating": 5.53259,
+    "weight": 1.1692,
+    "avg_rating": 5.69103,
+    "bayes_rating": 5.52083,
     "my_rating": 5.0,
     "mechanics": [
       "Hand Management",
@@ -523,7 +537,8 @@
       "(Web published)",
       "Cards Against Humanity  LLC",
       "Estrela"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 317367,
@@ -535,8 +550,8 @@
     "max_players": 30,
     "playing_time": 30,
     "weight": 1.0,
-    "avg_rating": 6.11238,
-    "bayes_rating": 5.56904,
+    "avg_rating": 6.09647,
+    "bayes_rating": 5.57005,
     "my_rating": null,
     "mechanics": [
       "Hand Management",
@@ -554,7 +569,8 @@
     "artists": [],
     "publishers": [
       "Cards Against Humanity  LLC"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 344347,
@@ -566,8 +582,8 @@
     "max_players": 30,
     "playing_time": 30,
     "weight": null,
-    "avg_rating": 6.42857,
-    "bayes_rating": 5.51697,
+    "avg_rating": 6.46296,
+    "bayes_rating": 5.51931,
     "my_rating": null,
     "mechanics": [
       "Hand Management",
@@ -581,6 +597,10 @@
     "artists": [],
     "publishers": [
       "Cards Against Humanity  LLC"
+    ],
+    "expands": [
+      50381,
+      317367
     ]
   },
   {
@@ -593,8 +613,8 @@
     "max_players": 6,
     "playing_time": 60,
     "weight": 1.6574,
-    "avg_rating": 6.65288,
-    "bayes_rating": 6.46272,
+    "avg_rating": 6.65658,
+    "bayes_rating": 6.46312,
     "my_rating": null,
     "mechanics": [
       "Campaign / Battle Card Driven",
@@ -623,7 +643,8 @@
       "Fun Supply",
       "Hobby World",
       "Pegasus Spiele"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 13,
@@ -634,9 +655,9 @@
     "min_players": 3,
     "max_players": 4,
     "playing_time": 120,
-    "weight": 2.2816,
-    "avg_rating": 7.09037,
-    "bayes_rating": 6.90248,
+    "weight": 2.2791,
+    "avg_rating": 7.08944,
+    "bayes_rating": 6.90044,
     "my_rating": null,
     "mechanics": [
       "Chaining",
@@ -647,6 +668,7 @@
       "Income",
       "Market",
       "Modular Board",
+      "Negotiation",
       "Network and Route Building",
       "Race",
       "Random Production",
@@ -675,7 +697,7 @@
       "Quentin Regnes",
       "Andreas Resch",
       "Matt Schwabel",
-      "Franz Vohwinkel",
+      "Klaus Teuber",
       "Stephen Graham Walsh"
     ],
     "publishers": [
@@ -731,7 +753,8 @@
       "Top Toys",
       "TRY SOFT",
       "Vennerød Forlag AS"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 27710,
@@ -742,9 +765,9 @@
     "min_players": 1,
     "max_players": 4,
     "playing_time": 30,
-    "weight": 1.2295,
-    "avg_rating": 5.73364,
-    "bayes_rating": 5.64009,
+    "weight": 1.2258,
+    "avg_rating": 5.7333,
+    "bayes_rating": 5.63854,
     "my_rating": null,
     "mechanics": [
       "Dice Rolling",
@@ -784,7 +807,8 @@
       "Piatnik",
       "Smart Ltd",
       "Stupor Mundi"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 2807,
@@ -795,9 +819,9 @@
     "min_players": 5,
     "max_players": 6,
     "playing_time": 120,
-    "weight": 2.3105,
-    "avg_rating": 6.98064,
-    "bayes_rating": 6.69092,
+    "weight": 2.3099,
+    "avg_rating": 6.98156,
+    "bayes_rating": 6.68786,
     "my_rating": null,
     "mechanics": [
       "Dice Rolling",
@@ -834,6 +858,7 @@
       "Albi",
       "Brädspel.se",
       "Brain Games",
+      "Broadway Toys LTD",
       "Catan GmbH",
       "Catan Studio",
       "danspil",
@@ -862,6 +887,9 @@
       "SuperHeated Neurons",
       "Swan Panasia Co., Ltd.",
       "Tilsit"
+    ],
+    "expands": [
+      13
     ]
   },
   {
@@ -874,8 +902,8 @@
     "max_players": 4,
     "playing_time": 90,
     "weight": 2.25,
-    "avg_rating": 6.56626,
-    "bayes_rating": 5.63044,
+    "avg_rating": 6.56218,
+    "bayes_rating": 5.62753,
     "my_rating": 6.0,
     "mechanics": [
       "Dice Rolling",
@@ -898,7 +926,8 @@
       "Catan Studio",
       "FunFair",
       "Mayfair Games"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 815,
@@ -910,8 +939,8 @@
     "max_players": 6,
     "playing_time": 30,
     "weight": 1.8499,
-    "avg_rating": 6.18825,
-    "bayes_rating": 5.93135,
+    "avg_rating": 6.18903,
+    "bayes_rating": 5.92827,
     "my_rating": 6.0,
     "mechanics": [
       "Contracts",
@@ -938,7 +967,8 @@
     ],
     "publishers": [
       "Looney Labs"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 53708,
@@ -950,8 +980,8 @@
     "max_players": 6,
     "playing_time": 45,
     "weight": 1.8636,
-    "avg_rating": 6.52835,
-    "bayes_rating": 5.67138,
+    "avg_rating": 6.53896,
+    "bayes_rating": 5.66925,
     "my_rating": null,
     "mechanics": [
       "Modular Board"
@@ -972,6 +1002,10 @@
     ],
     "publishers": [
       "Looney Labs"
+    ],
+    "expands": [
+      815,
+      9825
     ]
   },
   {
@@ -984,8 +1018,8 @@
     "max_players": 6,
     "playing_time": 45,
     "weight": 1.3333,
-    "avg_rating": 5.82906,
-    "bayes_rating": 5.54329,
+    "avg_rating": 5.82812,
+    "bayes_rating": 5.54586,
     "my_rating": null,
     "mechanics": [
       "Roll / Spin and Move"
@@ -998,7 +1032,8 @@
     "artists": [],
     "publishers": [
       "Hasbro"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 178900,
@@ -1009,9 +1044,9 @@
     "min_players": 2,
     "max_players": 8,
     "playing_time": 15,
-    "weight": 1.2544,
-    "avg_rating": 7.52434,
-    "bayes_rating": 7.42797,
+    "weight": 1.2517,
+    "avg_rating": 7.52202,
+    "bayes_rating": 7.42574,
     "my_rating": 9.0,
     "mechanics": [
       "Communication Limits",
@@ -1076,7 +1111,8 @@
       "Rebel Sp. z o.o.",
       "TWOPLUS Games",
       "White Goblin Games"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 891,
@@ -1087,9 +1123,9 @@
     "min_players": 4,
     "max_players": 99,
     "playing_time": 60,
-    "weight": 1.4158,
-    "avg_rating": 5.68415,
-    "bayes_rating": 5.57354,
+    "weight": 1.4168,
+    "avg_rating": 5.68525,
+    "bayes_rating": 5.57451,
     "my_rating": null,
     "mechanics": [
       "Acting",
@@ -1119,7 +1155,8 @@
       "Giochi Preziosi",
       "Hasbro",
       "Jumbo"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 397931,
@@ -1130,12 +1167,11 @@
     "min_players": 1,
     "max_players": 5,
     "playing_time": 150,
-    "weight": 2.3333,
-    "avg_rating": 7.32218,
-    "bayes_rating": 6.51139,
+    "weight": 2.3453,
+    "avg_rating": 7.33629,
+    "bayes_rating": 6.63441,
     "my_rating": null,
     "mechanics": [
-      "Cooperative Game",
       "Dice Rolling",
       "Market",
       "Push Your Luck",
@@ -1166,7 +1202,8 @@
       "TLAMA games",
       "White Goblin Games",
       "Ігромаг"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 379699,
@@ -1178,8 +1215,8 @@
     "max_players": 6,
     "playing_time": 270,
     "weight": 1.6667,
-    "avg_rating": 7.09424,
-    "bayes_rating": 5.67486,
+    "avg_rating": 7.07292,
+    "bayes_rating": 5.67756,
     "my_rating": null,
     "mechanics": [
       "Cooperative Game",
@@ -1202,7 +1239,8 @@
     "publishers": [
       "Hasbro",
       "Wizards of the Coast"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 9825,
@@ -1214,8 +1252,8 @@
     "max_players": 6,
     "playing_time": 45,
     "weight": 1.8472,
-    "avg_rating": 6.58035,
-    "bayes_rating": 5.789,
+    "avg_rating": 6.57633,
+    "bayes_rating": 5.78513,
     "my_rating": null,
     "mechanics": [
       "Modular Board"
@@ -1234,7 +1272,8 @@
     ],
     "publishers": [
       "Looney Labs"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 426513,
@@ -1245,9 +1284,9 @@
     "min_players": 1,
     "max_players": 5,
     "playing_time": 120,
-    "weight": 3.1304,
-    "avg_rating": 7.69595,
-    "bayes_rating": 6.43106,
+    "weight": 3.13,
+    "avg_rating": 7.56865,
+    "bayes_rating": 6.52253,
     "my_rating": 8.0,
     "mechanics": [
       "Contracts",
@@ -1281,7 +1320,8 @@
       "Mosaico Jogos",
       "Portal Games",
       "Skellig Games"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 428455,
@@ -1293,8 +1333,8 @@
     "max_players": 5,
     "playing_time": 120,
     "weight": null,
-    "avg_rating": 7.81818,
-    "bayes_rating": 5.54242,
+    "avg_rating": 7.94338,
+    "bayes_rating": 5.56501,
     "my_rating": null,
     "mechanics": [
       "Contracts",
@@ -1322,7 +1362,11 @@
       "The City of Games",
       "Cranio Creations",
       "DSV Games",
+      "Portal Games",
       "Skellig Games"
+    ],
+    "expands": [
+      426513
     ]
   },
   {
@@ -1335,8 +1379,8 @@
     "max_players": 5,
     "playing_time": 120,
     "weight": null,
-    "avg_rating": 7.76531,
-    "bayes_rating": 5.54623,
+    "avg_rating": 7.81646,
+    "bayes_rating": 5.56058,
     "my_rating": null,
     "mechanics": [
       "Contracts",
@@ -1365,7 +1409,11 @@
       "Cranio Creations",
       "DSV Games",
       "MINDOK",
+      "Portal Games",
       "Skellig Games"
+    ],
+    "expands": [
+      426513
     ]
   },
   {
@@ -1378,8 +1426,8 @@
     "max_players": 5,
     "playing_time": 120,
     "weight": null,
-    "avg_rating": 7.75641,
-    "bayes_rating": 5.5364,
+    "avg_rating": 7.88741,
+    "bayes_rating": 5.55266,
     "my_rating": null,
     "mechanics": [
       "Contracts",
@@ -1407,7 +1455,11 @@
       "The City of Games",
       "Cranio Creations",
       "DSV Games",
+      "Portal Games",
       "Skellig Games"
+    ],
+    "expands": [
+      426513
     ]
   },
   {
@@ -1420,8 +1472,8 @@
     "max_players": 5,
     "playing_time": 120,
     "weight": null,
-    "avg_rating": 7.79211,
-    "bayes_rating": 5.57134,
+    "avg_rating": 7.8293,
+    "bayes_rating": 5.60033,
     "my_rating": null,
     "mechanics": [
       "Contracts",
@@ -1450,7 +1502,11 @@
       "The City of Games",
       "Cranio Creations",
       "DSV Games",
+      "Portal Games",
       "Skellig Games"
+    ],
+    "expands": [
+      426513
     ]
   },
   {
@@ -1462,9 +1518,9 @@
     "min_players": 1,
     "max_players": 5,
     "playing_time": 150,
-    "weight": 2.0,
-    "avg_rating": 8.20338,
-    "bayes_rating": 5.63538,
+    "weight": 2.3333,
+    "avg_rating": 8.12408,
+    "bayes_rating": 5.76951,
     "my_rating": null,
     "mechanics": [
       "Dice Rolling",
@@ -1488,6 +1544,9 @@
       "Tettix Games",
       "asmodee",
       "Board Game Circus"
+    ],
+    "expands": [
+      397931
     ]
   },
   {
@@ -1499,9 +1558,9 @@
     "min_players": 1,
     "max_players": 4,
     "playing_time": 80,
-    "weight": 2.8349,
-    "avg_rating": 7.97898,
-    "bayes_rating": 7.80482,
+    "weight": 2.8358,
+    "avg_rating": 7.96961,
+    "bayes_rating": 7.79485,
     "my_rating": 10.0,
     "mechanics": [
       "Contracts",
@@ -1534,6 +1593,7 @@
       "Starling Games (II)",
       "Abraxas",
       "Arclight Games",
+      "asmodee",
       "CMON Global Limited",
       "Fantasmagoria",
       "Galápagos Jogos",
@@ -1554,7 +1614,8 @@
       "White Goblin Games",
       "YOKA Games",
       "Ігромаг"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 455843,
@@ -1565,9 +1626,9 @@
     "min_players": 1,
     "max_players": 4,
     "playing_time": 120,
-    "weight": 3.1,
-    "avg_rating": 8.49015,
-    "bayes_rating": 5.78129,
+    "weight": 3.1795,
+    "avg_rating": 8.36377,
+    "bayes_rating": 6.22563,
     "my_rating": null,
     "mechanics": [
       "Hand Management",
@@ -1591,10 +1652,13 @@
     ],
     "publishers": [
       "Tycoon Games",
+      "Delight",
       "Gémklub",
       "Matagot",
+      "Pegasus Spiele",
       "White Goblin Games"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 436821,
@@ -1605,9 +1669,9 @@
     "min_players": 1,
     "max_players": 4,
     "playing_time": 120,
-    "weight": 3.2,
-    "avg_rating": 8.14441,
-    "bayes_rating": 6.337,
+    "weight": 3.2623,
+    "avg_rating": 8.13291,
+    "bayes_rating": 6.51467,
     "my_rating": null,
     "mechanics": [
       "Hand Management",
@@ -1635,13 +1699,16 @@
       "CMON Global Limited",
       "Delight",
       "Gémklub",
+      "Hobby World",
       "Maldito Games",
       "Matagot",
       "Pegasus Spiele",
       "Rebel Sp. z o.o.",
+      "Rexhry",
       "Tycoon Games",
       "White Goblin Games"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 172225,
@@ -1652,9 +1719,9 @@
     "min_players": 2,
     "max_players": 5,
     "playing_time": 15,
-    "weight": 1.08,
-    "avg_rating": 6.06929,
-    "bayes_rating": 5.8863,
+    "weight": 1.0782,
+    "avg_rating": 6.06743,
+    "bayes_rating": 5.88538,
     "my_rating": null,
     "mechanics": [
       "Hand Management",
@@ -1690,6 +1757,7 @@
       "Blackfire Games",
       "Boardgame Space",
       "CoolPlay",
+      "Da Vinci Board Game",
       "Galápagos Jogos",
       "Gémklub",
       "GoKids 玩樂小子",
@@ -1703,7 +1771,8 @@
       "Rozum",
       "Siam Board Games",
       "Super Impulse"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 325409,
@@ -1715,8 +1784,8 @@
     "max_players": 6,
     "playing_time": 40,
     "weight": 1.5,
-    "avg_rating": 6.85386,
-    "bayes_rating": 5.61091,
+    "avg_rating": 6.88537,
+    "bayes_rating": 5.61529,
     "my_rating": 7.0,
     "mechanics": [
       "Hand Management",
@@ -1732,7 +1801,8 @@
     "artists": [],
     "publishers": [
       "Looney Labs"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 216597,
@@ -1743,9 +1813,9 @@
     "min_players": 1,
     "max_players": 5,
     "playing_time": 45,
-    "weight": 2.3333,
-    "avg_rating": 7.05916,
-    "bayes_rating": 6.10985,
+    "weight": 2.3824,
+    "avg_rating": 7.05436,
+    "bayes_rating": 6.10223,
     "my_rating": null,
     "mechanics": [
       "Cooperative Game",
@@ -1768,7 +1838,8 @@
     ],
     "publishers": [
       "Renegade Game Studios"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 258,
@@ -1779,9 +1850,9 @@
     "min_players": 2,
     "max_players": 6,
     "playing_time": 30,
-    "weight": 1.3878,
-    "avg_rating": 5.6762,
-    "bayes_rating": 5.55953,
+    "weight": 1.3882,
+    "avg_rating": 5.67476,
+    "bayes_rating": 5.55903,
     "my_rating": 6.0,
     "mechanics": [
       "Hand Management",
@@ -1815,7 +1886,8 @@
       "PS-Games",
       "Raven Distribution",
       "Swan Panasia Co., Ltd."
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 177946,
@@ -1827,8 +1899,8 @@
     "max_players": 6,
     "playing_time": 30,
     "weight": 1.0,
-    "avg_rating": 6.42791,
-    "bayes_rating": 5.57027,
+    "avg_rating": 6.42363,
+    "bayes_rating": 5.57007,
     "my_rating": null,
     "mechanics": [
       "Dice Rolling"
@@ -1847,6 +1919,55 @@
     ],
     "publishers": [
       "Looney Labs"
+    ],
+    "expands": [
+      375295,
+      178209,
+      244738,
+      378278,
+      290025,
+      178210,
+      404982,
+      160814,
+      448903,
+      220193,
+      24158,
+      122159,
+      235365,
+      211996,
+      255013,
+      17816,
+      325409,
+      183896,
+      258,
+      280378,
+      162378,
+      425125,
+      24159,
+      272542,
+      35369,
+      272541,
+      219430,
+      149130,
+      36345,
+      439268,
+      18333,
+      356084,
+      117838,
+      73538,
+      156108,
+      302421,
+      102104,
+      246531,
+      268274,
+      246530,
+      318392,
+      246986,
+      8804,
+      328926,
+      334784,
+      438103,
+      29387
     ]
   },
   {
@@ -1858,9 +1979,9 @@
     "min_players": 2,
     "max_players": 6,
     "playing_time": 30,
-    "weight": 1.5,
-    "avg_rating": 6.88328,
-    "bayes_rating": 5.56465,
+    "weight": 2.0,
+    "avg_rating": 6.84578,
+    "bayes_rating": 5.56372,
     "my_rating": 7.0,
     "mechanics": [
       "Hand Management",
@@ -1875,7 +1996,8 @@
     "artists": [],
     "publishers": [
       "Looney Labs"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 65244,
@@ -1886,9 +2008,9 @@
     "min_players": 2,
     "max_players": 4,
     "playing_time": 30,
-    "weight": 1.7399,
-    "avg_rating": 6.74921,
-    "bayes_rating": 6.63997,
+    "weight": 1.7415,
+    "avg_rating": 6.74815,
+    "bayes_rating": 6.6376,
     "my_rating": 7.0,
     "mechanics": [
       "Action Points",
@@ -1922,6 +2044,7 @@
       "Arclight Games",
       "AURUM, Inc.",
       "Brädspel.se",
+      "Broadway Toys LTD",
       "Cocktail Games",
       "Competo / Marektoy",
       "Devir",
@@ -1937,7 +2060,8 @@
       "Spilbræt.dk",
       "uplay.it edizioni",
       "White Goblin Games"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 174430,
@@ -1948,15 +2072,13 @@
     "min_players": 1,
     "max_players": 4,
     "playing_time": 120,
-    "weight": 3.919,
-    "avg_rating": 8.53704,
-    "bayes_rating": 8.29512,
+    "weight": 3.921,
+    "avg_rating": 8.52701,
+    "bayes_rating": 8.28458,
     "my_rating": null,
     "mechanics": [
-      "Action Queue",
       "Action Retrieval",
       "Campaign / Battle Card Driven",
-      "Card Play Conflict Resolution",
       "Communication Limits",
       "Cooperative Game",
       "Critical Hits and Failures",
@@ -1967,15 +2089,15 @@
       "Legacy Game",
       "Line of Sight",
       "Modular Board",
+      "Movement Points",
       "Multi-Use Cards",
       "Narrative Choice / Paragraph",
       "Once-Per-Game Abilities",
+      "Player Elimination",
       "Role Playing",
       "Scenario / Mission / Campaign Game",
       "Simultaneous Action Selection",
       "Solo / Solitaire Game",
-      "Storytelling",
-      "Tags",
       "Variable Player Powers"
     ],
     "categories": [
@@ -2006,7 +2128,8 @@
       "Hobby World",
       "Korea Boardgames",
       "MYBG Co., Ltd."
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 154597,
@@ -2017,9 +2140,9 @@
     "min_players": 2,
     "max_players": 2,
     "playing_time": 20,
-    "weight": 2.2054,
-    "avg_rating": 7.68729,
-    "bayes_rating": 7.33831,
+    "weight": 2.2029,
+    "avg_rating": 7.68569,
+    "bayes_rating": 7.33733,
     "my_rating": 6.0,
     "mechanics": [
       "Enclosure",
@@ -2065,7 +2188,8 @@
       "Vendetta",
       "Zhiyanjia",
       "Ігромаг"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 162378,
@@ -2077,8 +2201,8 @@
     "max_players": 5,
     "playing_time": 20,
     "weight": 1.125,
-    "avg_rating": 6.32757,
-    "bayes_rating": 5.63733,
+    "avg_rating": 6.32309,
+    "bayes_rating": 5.6354,
     "my_rating": null,
     "mechanics": [
       "Hand Management"
@@ -2094,20 +2218,21 @@
     ],
     "publishers": [
       "Looney Labs"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 452858,
     "name": "Honor's End",
     "year": 2027,
-    "image": "https://cf.geekdo-images.com/6mH5EE_nfOLGf7EmFfmLLg__original/img/gun79b5Klb7vwnxm_YFeYPkseZo=/0x0/filters:format(png)/pic9065301.png",
-    "thumbnail": "https://cf.geekdo-images.com/6mH5EE_nfOLGf7EmFfmLLg__small/img/6VTNWyoArdBGNLg2kWfTzuPAVqY=/fit-in/200x150/filters:strip_icc()/pic9065301.png",
+    "image": "https://cf.geekdo-images.com/Yjk1zplHRFltCalb_B6qDw__original/img/6h7S-Wcwfb4snThULMFvsbX-4KM=/0x0/filters:format(png)/pic9835350.png",
+    "thumbnail": "https://cf.geekdo-images.com/Yjk1zplHRFltCalb_B6qDw__small/img/A9KKF9Yduy3J-qayyrc796t-cQA=/fit-in/200x150/filters:strip_icc()/pic9835350.png",
     "min_players": 1,
     "max_players": 4,
     "playing_time": 120,
     "weight": 2.5,
-    "avg_rating": 7.65727,
-    "bayes_rating": 5.54407,
+    "avg_rating": 7.62578,
+    "bayes_rating": 5.55399,
     "my_rating": null,
     "mechanics": [
       "Cooperative Game",
@@ -2129,7 +2254,8 @@
     ],
     "publishers": [
       "IV Studio"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 446497,
@@ -2138,17 +2264,19 @@
     "image": "https://cf.geekdo-images.com/co36SqyPYlM1QwVW6XSwyQ__original/img/ErbrDNguZzKtnCCAUiQCh1xwldc=/0x0/filters:format(jpeg)/pic8933083.jpg",
     "thumbnail": "https://cf.geekdo-images.com/co36SqyPYlM1QwVW6XSwyQ__small/img/dur_aXLM90CAW7CE_Tt5wjADaJk=/fit-in/200x150/filters:strip_icc()/pic8933083.jpg",
     "min_players": 2,
-    "max_players": 8,
+    "max_players": 99,
     "playing_time": 20,
-    "weight": 1.1963,
-    "avg_rating": 7.83689,
-    "bayes_rating": 7.15841,
+    "weight": 1.2171,
+    "avg_rating": 7.74388,
+    "bayes_rating": 7.23267,
     "my_rating": null,
     "mechanics": [
       "Betting and Bluffing",
+      "Moving Multiple Units",
       "Open Drafting"
     ],
     "categories": [
+      "Humor",
       "Party Game",
       "Racing"
     ],
@@ -2160,11 +2288,17 @@
     ],
     "publishers": [
       "CMYK",
+      "asmodee",
+      "Buró",
       "Choo Choo Games",
+      "Da Vinci Board Game",
+      "Galápagos Jogos",
+      "Geekach LLC",
       "Korea Boardgames",
       "Strohmann Games",
       "数寄ゲームズ (Suki Games)"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 28,
@@ -2176,8 +2310,8 @@
     "max_players": 6,
     "playing_time": 180,
     "weight": 2.6538,
-    "avg_rating": 6.46399,
-    "bayes_rating": 6.09434,
+    "avg_rating": 6.4651,
+    "bayes_rating": 6.0905,
     "my_rating": null,
     "mechanics": [
       "Dice Rolling",
@@ -2221,7 +2355,8 @@
       "Queen Games",
       "Raven Distribution",
       "Ubik"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 374595,
@@ -2232,15 +2367,17 @@
     "min_players": 2,
     "max_players": 2,
     "playing_time": 60,
-    "weight": 2.4592,
-    "avg_rating": 7.49297,
-    "bayes_rating": 6.62636,
+    "weight": 2.4872,
+    "avg_rating": 7.44274,
+    "bayes_rating": 6.6524,
     "my_rating": 7.0,
     "mechanics": [
       "Area Movement",
       "Deck, Bag, and Pool Building",
       "Dice Rolling",
       "Hidden Movement",
+      "Memory",
+      "Secret Unit Deployment",
       "Variable Player Powers"
     ],
     "categories": [
@@ -2262,7 +2399,8 @@
       "Galakta",
       "Galápagos Jogos",
       "Ігромаг"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 1219,
@@ -2273,9 +2411,9 @@
     "min_players": 2,
     "max_players": 4,
     "playing_time": 20,
-    "weight": 1.3435,
-    "avg_rating": 6.40952,
-    "bayes_rating": 6.23367,
+    "weight": 1.3421,
+    "avg_rating": 6.40542,
+    "bayes_rating": 6.23274,
     "my_rating": null,
     "mechanics": [
       "Map Deformation",
@@ -2321,20 +2459,21 @@
       "Ronda",
       "VAKKO",
       "Το Καλό Παιχνίδι Α.Ε."
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 440371,
     "name": "Landfall: A Cozy Volcano Island-Building Game",
     "year": 2026,
-    "image": "https://cf.geekdo-images.com/sfeaNaGV-74SjdVMoQYfDQ__original/img/OoqsQKhOpvShbdfHpS9wt-Ze8LY=/0x0/filters:format(png)/pic8744701.png",
-    "thumbnail": "https://cf.geekdo-images.com/sfeaNaGV-74SjdVMoQYfDQ__small/img/eDhhq8XIOcHRFuj-9jkRWmm92vQ=/fit-in/200x150/filters:strip_icc()/pic8744701.png",
+    "image": "https://cf.geekdo-images.com/CftnlUsFz8tYK3eFHpCZXQ__original/img/32VDxEAexcJ65Zay1wzIG50v9uY=/0x0/filters:format(jpeg)/pic9712203.jpg",
+    "thumbnail": "https://cf.geekdo-images.com/CftnlUsFz8tYK3eFHpCZXQ__small/img/N9LlbShstwdrVvmg9hfSvpsRdrc=/fit-in/200x150/filters:strip_icc()/pic9712203.jpg",
     "min_players": 2,
-    "max_players": 4,
+    "max_players": 2,
     "playing_time": 90,
-    "weight": null,
-    "avg_rating": 6.75,
-    "bayes_rating": null,
+    "weight": 1.5,
+    "avg_rating": 7.81442,
+    "bayes_rating": 5.52341,
     "my_rating": null,
     "mechanics": [
       "Three Dimensional Movement"
@@ -2354,23 +2493,28 @@
     ],
     "publishers": [
       "Evan and Josh's Very Special Games Company (Very Special Games)"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 440454,
-    "name": "Landfall: Unstable Elements Expansion Pack",
+    "name": "Landfall: Shaky Ground Expansion",
     "year": 2026,
-    "image": "https://cf.geekdo-images.com/zxVVmggfpHJpmnJY9j-k1w__itemrep/img/Py7CTY0tSBSwKQ0sgVjRFfsVUZU=/fit-in/246x300/filters:strip_icc()/pic1657689.jpg",
-    "thumbnail": "https://cf.geekdo-images.com/zxVVmggfpHJpmnJY9j-k1w__small/img/Tse35rOD2Z8Pv9EOUj4TfeMuNew=/fit-in/200x150/filters:strip_icc()/pic1657689.jpg",
+    "image": "https://cf.geekdo-images.com/IuNJ0iVoWXcdiXVmCvtcLw__original/img/JJEWmdOaFT_vDydMJvtNFoK6zCY=/0x0/filters:format(jpeg)/pic9708629.jpg",
+    "thumbnail": "https://cf.geekdo-images.com/IuNJ0iVoWXcdiXVmCvtcLw__small/img/MhHgMo0l7LCKBZe0WqfwA2UnciA=/fit-in/200x150/filters:strip_icc()/pic9708629.jpg",
     "min_players": 2,
     "max_players": 4,
     "playing_time": 30,
     "weight": null,
-    "avg_rating": null,
+    "avg_rating": 8.23846,
     "bayes_rating": null,
     "my_rating": null,
     "mechanics": [
-      "Three Dimensional Movement"
+      "Hexagon Grid",
+      "Pattern Building",
+      "Pieces as Map",
+      "Three Dimensional Movement",
+      "Tile Placement"
     ],
     "categories": [
       "Expansion for Base-game",
@@ -2384,6 +2528,9 @@
     "artists": [],
     "publishers": [
       "Evan and Josh's Very Special Games Company (Very Special Games)"
+    ],
+    "expands": [
+      440371
     ]
   },
   {
@@ -2395,9 +2542,9 @@
     "min_players": 2,
     "max_players": 6,
     "playing_time": 20,
-    "weight": 1.1199,
-    "avg_rating": 7.50068,
-    "bayes_rating": 7.18704,
+    "weight": 1.1326,
+    "avg_rating": 7.49588,
+    "bayes_rating": 7.19383,
     "my_rating": null,
     "mechanics": [
       "Deduction",
@@ -2435,8 +2582,10 @@
       "Ludicus Games",
       "Popcorn Games",
       "Rebel Sp. z o.o.",
-      "Siam Board Games"
-    ]
+      "Siam Board Games",
+      "Sirius Dice"
+    ],
+    "expands": []
   },
   {
     "id": 205059,
@@ -2447,11 +2596,12 @@
     "min_players": 1,
     "max_players": 5,
     "playing_time": 180,
-    "weight": 2.6929,
-    "avg_rating": 7.9144,
-    "bayes_rating": 7.67589,
+    "weight": 2.6867,
+    "avg_rating": 7.90997,
+    "bayes_rating": 7.67121,
     "my_rating": null,
     "mechanics": [
+      "Action Points",
       "Area Movement",
       "Cooperative Game",
       "Dice Rolling",
@@ -2504,7 +2654,8 @@
       "Korea Boardgames",
       "Meanbook Games",
       "Siam Board Games"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 229987,
@@ -2516,8 +2667,8 @@
     "max_players": 5,
     "playing_time": 180,
     "weight": 2.7097,
-    "avg_rating": 8.55478,
-    "bayes_rating": 7.10413,
+    "avg_rating": 8.55018,
+    "bayes_rating": 7.09851,
     "my_rating": null,
     "mechanics": [
       "Area Movement",
@@ -2568,6 +2719,9 @@
       "Korea Boardgames",
       "Meanbook Games",
       "Siam Board Games"
+    ],
+    "expands": [
+      205059
     ]
   },
   {
@@ -2579,9 +2733,9 @@
     "min_players": 2,
     "max_players": 5,
     "playing_time": 75,
-    "weight": 2.2036,
-    "avg_rating": 6.74246,
-    "bayes_rating": 6.35266,
+    "weight": 2.2035,
+    "avg_rating": 6.73166,
+    "bayes_rating": 6.34567,
     "my_rating": null,
     "mechanics": [
       "Grid Movement",
@@ -2615,7 +2769,8 @@
       "Tower Tactic Games",
       "White Goblin Games",
       "Yayoi The Dreamer"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 242529,
@@ -2627,8 +2782,8 @@
     "max_players": 8,
     "playing_time": 45,
     "weight": 1.0833,
-    "avg_rating": 6.82858,
-    "bayes_rating": 6.17169,
+    "avg_rating": 6.81477,
+    "bayes_rating": 6.17173,
     "my_rating": null,
     "mechanics": [
       "Communication Limits",
@@ -2655,8 +2810,10 @@
       "Conclave Editora",
       "Ghenos Games",
       "Perdix Spiele",
+      "Rexhry",
       "Storm Chaser Games"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 425549,
@@ -2667,9 +2824,9 @@
     "min_players": 1,
     "max_players": 5,
     "playing_time": 90,
-    "weight": 2.1217,
-    "avg_rating": 7.64096,
-    "bayes_rating": 6.95708,
+    "weight": 2.1742,
+    "avg_rating": 7.6204,
+    "bayes_rating": 7.10775,
     "my_rating": null,
     "mechanics": [
       "Deck, Bag, and Pool Building",
@@ -2691,10 +2848,14 @@
     "publishers": [
       "Rio Grande Games",
       "alea",
+      "asmodee",
+      "Game Harbor",
+      "Hobby Japan",
       "Ravensburger AG",
       "Rebel Sp. z o.o.",
-      "Transludis"
-    ]
+      "Yellowstar Games"
+    ],
+    "expands": []
   },
   {
     "id": 270239,
@@ -2705,9 +2866,9 @@
     "min_players": 1,
     "max_players": 5,
     "playing_time": 120,
-    "weight": 2.4725,
-    "avg_rating": 7.69251,
-    "bayes_rating": 6.77829,
+    "weight": 2.4796,
+    "avg_rating": 7.66948,
+    "bayes_rating": 6.77659,
     "my_rating": null,
     "mechanics": [
       "Action Points",
@@ -2716,6 +2877,7 @@
       "Hand Management",
       "Negotiation",
       "Open Drafting",
+      "Push Your Luck",
       "Trading"
     ],
     "categories": [
@@ -2732,7 +2894,8 @@
     ],
     "publishers": [
       "IV Studio"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 367893,
@@ -2743,9 +2906,9 @@
     "min_players": 1,
     "max_players": 5,
     "playing_time": 120,
-    "weight": 2.7333,
-    "avg_rating": 8.44374,
-    "bayes_rating": 6.16141,
+    "weight": 2.75,
+    "avg_rating": 8.44619,
+    "bayes_rating": 6.15409,
     "my_rating": null,
     "mechanics": [
       "Deck, Bag, and Pool Building",
@@ -2765,6 +2928,9 @@
     ],
     "publishers": [
       "IV Studio"
+    ],
+    "expands": [
+      270239
     ]
   },
   {
@@ -2777,8 +2943,8 @@
     "max_players": 6,
     "playing_time": 120,
     "weight": 1.818,
-    "avg_rating": 5.87418,
-    "bayes_rating": 5.69276,
+    "avg_rating": 5.87368,
+    "bayes_rating": 5.69107,
     "my_rating": 5.0,
     "mechanics": [
       "Hand Management",
@@ -2835,7 +3001,8 @@
       "Ubik",
       "Wargames Club Publishing",
       "ТРЕТЯ ПЛАНЕТА"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 231567,
@@ -2847,8 +3014,8 @@
     "max_players": 5,
     "playing_time": 60,
     "weight": 2.1724,
-    "avg_rating": 6.98405,
-    "bayes_rating": 6.10706,
+    "avg_rating": 6.98199,
+    "bayes_rating": 6.10414,
     "my_rating": null,
     "mechanics": [
       "Cooperative Game",
@@ -2870,7 +3037,8 @@
     ],
     "publishers": [
       "Fowers Games"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 432351,
@@ -2882,7 +3050,7 @@
     "max_players": 8,
     "playing_time": 60,
     "weight": null,
-    "avg_rating": 6.77778,
+    "avg_rating": 6.84091,
     "bayes_rating": null,
     "my_rating": null,
     "mechanics": [
@@ -2904,7 +3072,8 @@
     ],
     "publishers": [
       "Twisted Branch Games"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 30549,
@@ -2915,9 +3084,9 @@
     "min_players": 2,
     "max_players": 4,
     "playing_time": 45,
-    "weight": 2.3941,
-    "avg_rating": 7.51294,
-    "bayes_rating": 7.40339,
+    "weight": 2.3923,
+    "avg_rating": 7.50836,
+    "bayes_rating": 7.39834,
     "my_rating": 6.0,
     "mechanics": [
       "Action Points",
@@ -2987,7 +3156,8 @@
       "Zhiyanjia",
       "Взрослые дети",
       "Ігромаг"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 260180,
@@ -2998,16 +3168,15 @@
     "min_players": 1,
     "max_players": 4,
     "playing_time": 40,
-    "weight": 1.5618,
-    "avg_rating": 7.44531,
-    "bayes_rating": 7.10889,
+    "weight": 1.5571,
+    "avg_rating": 7.43455,
+    "bayes_rating": 7.10645,
     "my_rating": 7.0,
     "mechanics": [
       "Action Points",
       "Contracts",
       "Open Drafting",
       "Pattern Building",
-      "Resource Queue",
       "Solo / Solitaire Game",
       "Tile Placement"
     ],
@@ -3038,7 +3207,8 @@
       "Lord of Boards",
       "Rebel Sp. z o.o.",
       "Siam Board Games"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 284988,
@@ -3050,8 +3220,8 @@
     "max_players": 6,
     "playing_time": 40,
     "weight": 1.5,
-    "avg_rating": 7.82803,
-    "bayes_rating": 6.09894,
+    "avg_rating": 7.81216,
+    "bayes_rating": 6.11038,
     "my_rating": null,
     "mechanics": [
       "Action Points",
@@ -3076,6 +3246,10 @@
     ],
     "publishers": [
       "Boardcubator"
+    ],
+    "expands": [
+      260180,
+      319031
     ]
   },
   {
@@ -3087,9 +3261,9 @@
     "min_players": 1,
     "max_players": 5,
     "playing_time": 120,
-    "weight": 3.0179,
-    "avg_rating": 8.67087,
-    "bayes_rating": 6.91785,
+    "weight": 2.971,
+    "avg_rating": 8.64008,
+    "bayes_rating": 7.08009,
     "my_rating": null,
     "mechanics": [
       "Action Drafting",
@@ -3116,8 +3290,10 @@
       "Ravensburger AG",
       "alea",
       "GoKids 玩樂小子",
-      "Korea Boardgames"
-    ]
+      "Korea Boardgames",
+      "MeepleBR"
+    ],
+    "expands": []
   },
   {
     "id": 245654,
@@ -3128,9 +3304,9 @@
     "min_players": 1,
     "max_players": 6,
     "playing_time": 30,
-    "weight": 1.4669,
-    "avg_rating": 7.14214,
-    "bayes_rating": 6.88835,
+    "weight": 1.4674,
+    "avg_rating": 7.13726,
+    "bayes_rating": 6.88367,
     "my_rating": null,
     "mechanics": [
       "Bingo",
@@ -3172,7 +3348,8 @@
       "Kilogames",
       "White Goblin Games",
       "Zito! Ώρα για παιχνίδι"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 429717,
@@ -3182,10 +3359,10 @@
     "thumbnail": "https://cf.geekdo-images.com/aHolSdwsmDQPLQrlTdu1kw__small/img/1kg_9teNOnYHHN0S5aB1zofb4KA=/fit-in/200x150/filters:strip_icc()/pic8963651.jpg",
     "min_players": 1,
     "max_players": 5,
-    "playing_time": 30,
+    "playing_time": 45,
     "weight": 1.6667,
-    "avg_rating": 7.97798,
-    "bayes_rating": 5.70971,
+    "avg_rating": 7.97048,
+    "bayes_rating": 5.73524,
     "my_rating": null,
     "mechanics": [
       "Connections",
@@ -3210,7 +3387,8 @@
     ],
     "publishers": [
       "Horrible Guild"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 446893,
@@ -3221,9 +3399,9 @@
     "min_players": 2,
     "max_players": 5,
     "playing_time": 120,
-    "weight": 3.0,
-    "avg_rating": 8.23064,
-    "bayes_rating": 5.6806,
+    "weight": 3.1667,
+    "avg_rating": 8.13081,
+    "bayes_rating": 5.97567,
     "my_rating": null,
     "mechanics": [
       "Area Majority / Influence",
@@ -3244,7 +3422,8 @@
     ],
     "publishers": [
       "IV Studio"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 192153,
@@ -3255,9 +3434,9 @@
     "min_players": 2,
     "max_players": 4,
     "playing_time": 40,
-    "weight": 2.1681,
-    "avg_rating": 7.35711,
-    "bayes_rating": 6.95383,
+    "weight": 2.183,
+    "avg_rating": 7.3535,
+    "bayes_rating": 6.94676,
     "my_rating": 7.0,
     "mechanics": [
       "Action Points",
@@ -3292,7 +3471,8 @@
       "Kaissa Chess & Games",
       "Lacerta",
       "Rebel Sp. z o.o."
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 37198,
@@ -3303,9 +3483,9 @@
     "min_players": 3,
     "max_players": 5,
     "playing_time": 90,
-    "weight": 2.1602,
-    "avg_rating": 5.96648,
-    "bayes_rating": 5.71553,
+    "weight": 2.1593,
+    "avg_rating": 5.96057,
+    "bayes_rating": 5.71124,
     "my_rating": null,
     "mechanics": [
       "Area Majority / Influence",
@@ -3325,7 +3505,8 @@
     "publishers": [
       "Hasbro",
       "Parker Brothers"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 203219,
@@ -3336,9 +3517,9 @@
     "min_players": 2,
     "max_players": 2,
     "playing_time": 60,
-    "weight": 2.3125,
-    "avg_rating": 7.12303,
-    "bayes_rating": 5.87502,
+    "weight": 2.2941,
+    "avg_rating": 7.1076,
+    "bayes_rating": 5.86955,
     "my_rating": null,
     "mechanics": [
       "Dice Rolling",
@@ -3364,7 +3545,8 @@
       "Galakta",
       "Ideal Board Games",
       "KOSMOS"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 305682,
@@ -3376,8 +3558,8 @@
     "max_players": 6,
     "playing_time": 30,
     "weight": 2.0,
-    "avg_rating": 7.10805,
-    "bayes_rating": 6.58276,
+    "avg_rating": 7.10328,
+    "bayes_rating": 6.58359,
     "my_rating": null,
     "mechanics": [
       "Bingo",
@@ -3408,7 +3590,8 @@
       "Lavka Games",
       "Maldito Games",
       "Matagot"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 393892,
@@ -3420,8 +3603,8 @@
     "max_players": 6,
     "playing_time": 45,
     "weight": 2.6364,
-    "avg_rating": 7.7506,
-    "bayes_rating": 5.98818,
+    "avg_rating": 7.72383,
+    "bayes_rating": 6.02308,
     "my_rating": null,
     "mechanics": [
       "Dice Rolling",
@@ -3443,7 +3626,8 @@
       "Automa Factory",
       "Maldito Games",
       "Matagot"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 237182,
@@ -3454,11 +3638,12 @@
     "min_players": 2,
     "max_players": 4,
     "playing_time": 90,
-    "weight": 3.8397,
-    "avg_rating": 8.07145,
-    "bayes_rating": 7.88147,
+    "weight": 3.8457,
+    "avg_rating": 8.06786,
+    "bayes_rating": 7.87969,
     "my_rating": null,
     "mechanics": [
+      "Action / Event",
       "Action Points",
       "Action Queue",
       "Action Retrieval",
@@ -3505,7 +3690,8 @@
       "Spielworxx",
       "Tower Tactic Games",
       "YOKA Games"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 368028,
@@ -3517,8 +3703,8 @@
     "max_players": 2,
     "playing_time": 30,
     "weight": 2.1429,
-    "avg_rating": 7.44857,
-    "bayes_rating": 5.77696,
+    "avg_rating": 7.46148,
+    "bayes_rating": 5.78863,
     "my_rating": null,
     "mechanics": [
       "Deduction",
@@ -3539,7 +3725,8 @@
     ],
     "publishers": [
       "Fowers Games"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 177965,
@@ -3550,9 +3737,9 @@
     "min_players": 2,
     "max_players": 6,
     "playing_time": 30,
-    "weight": 1.449,
-    "avg_rating": 6.7413,
-    "bayes_rating": 5.91618,
+    "weight": 1.4706,
+    "avg_rating": 6.73908,
+    "bayes_rating": 5.91315,
     "my_rating": null,
     "mechanics": [
       "Hand Management",
@@ -3576,19 +3763,20 @@
       "Quick Simple Fun Games",
       "Red Glove",
       "SD Games"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 438975,
     "name": "Sail Legacy",
-    "year": 2026,
+    "year": 2027,
     "image": "https://cf.geekdo-images.com/lRNcxndptSAF_-_pULQl5w__original/img/GF-ON0XJNb_XaXoEWUTGO-cLbC8=/0x0/filters:format(jpeg)/pic8694781.jpg",
     "thumbnail": "https://cf.geekdo-images.com/lRNcxndptSAF_-_pULQl5w__small/img/6br3btDYug0h3q868AZVQp78xdc=/fit-in/200x150/filters:strip_icc()/pic8694781.jpg",
     "min_players": 2,
     "max_players": 2,
     "playing_time": 45,
     "weight": null,
-    "avg_rating": 5.925,
+    "avg_rating": 5.79091,
     "bayes_rating": null,
     "my_rating": null,
     "mechanics": [
@@ -3601,7 +3789,7 @@
     ],
     "categories": [
       "Adventure",
-      "Dice",
+      "Card Game",
       "Nautical",
       "Pirates"
     ],
@@ -3613,7 +3801,8 @@
     ],
     "publishers": [
       "Allplay"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 166669,
@@ -3624,9 +3813,9 @@
     "min_players": 2,
     "max_players": 4,
     "playing_time": 60,
-    "weight": 2.0962,
-    "avg_rating": 7.43744,
-    "bayes_rating": 6.98229,
+    "weight": 2.0957,
+    "avg_rating": 7.43443,
+    "bayes_rating": 6.97515,
     "my_rating": 9.0,
     "mechanics": [
       "Action Drafting",
@@ -3657,7 +3846,8 @@
       "Lacerta",
       "Möbius Games",
       "Swan Panasia Co., Ltd."
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 367220,
@@ -3668,9 +3858,9 @@
     "min_players": 2,
     "max_players": 4,
     "playing_time": 45,
-    "weight": 1.477,
-    "avg_rating": 7.50849,
-    "bayes_rating": 7.26846,
+    "weight": 1.4982,
+    "avg_rating": 7.5077,
+    "bayes_rating": 7.28159,
     "my_rating": null,
     "mechanics": [
       "Hand Management",
@@ -3717,7 +3907,8 @@
       "Tower Tactic Games",
       "Tranjis Games",
       "狗吠火車"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 442250,
@@ -3728,9 +3919,9 @@
     "min_players": 2,
     "max_players": 4,
     "playing_time": 45,
-    "weight": 1.45,
-    "avg_rating": 8.03987,
-    "bayes_rating": 6.27695,
+    "weight": 1.4,
+    "avg_rating": 7.99077,
+    "bayes_rating": 6.42629,
     "my_rating": null,
     "mechanics": [
       "Catch the Leader",
@@ -3766,6 +3957,9 @@
       "MM-Spiele",
       "Pandasaurus Games",
       "Tranjis Games"
+    ],
+    "expands": [
+      367220
     ]
   },
   {
@@ -3777,11 +3971,16 @@
     "min_players": 1,
     "max_players": 4,
     "playing_time": 120,
-    "weight": 3.9224,
-    "avg_rating": 8.01252,
-    "bayes_rating": 7.08097,
+    "weight": 3.9427,
+    "avg_rating": 8.00774,
+    "bayes_rating": 7.16728,
     "my_rating": null,
     "mechanics": [
+      "Area Majority / Influence",
+      "Contracts",
+      "Income",
+      "Solo / Solitaire Game",
+      "Variable Player Powers",
       "Variable Set-up",
       "Worker Placement, Different Worker Types"
     ],
@@ -3804,11 +4003,14 @@
       "Galakta",
       "Ghenos Games",
       "Giant Roc",
+      "Grok Games",
       "Hachette Boardgames UK",
       "Happy Baobab",
       "Pandasaurus Games",
+      "Vagabund",
       "YOKA Games"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 442522,
@@ -3820,8 +4022,8 @@
     "max_players": 4,
     "playing_time": 60,
     "weight": 2.0,
-    "avg_rating": 7.96977,
-    "bayes_rating": 5.62751,
+    "avg_rating": 7.96812,
+    "bayes_rating": 5.65666,
     "my_rating": null,
     "mechanics": [
       "Area Majority / Influence",
@@ -3841,7 +4043,8 @@
     ],
     "publishers": [
       "Red Raven Games"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 373106,
@@ -3852,9 +4055,9 @@
     "min_players": 2,
     "max_players": 2,
     "playing_time": 20,
-    "weight": 2.0419,
-    "avg_rating": 8.11847,
-    "bayes_rating": 7.88945,
+    "weight": 2.0438,
+    "avg_rating": 8.10387,
+    "bayes_rating": 7.88932,
     "my_rating": 8.0,
     "mechanics": [
       "Communication Limits",
@@ -3886,6 +4089,7 @@
       "Galápagos Jogos",
       "Games4you",
       "Geekach LLC",
+      "GoKids 玩樂小子",
       "Hachette Boardgames USA",
       "Kaissa Chess & Games",
       "KOSMOS",
@@ -3900,7 +4104,8 @@
       "Sugorokuya",
       "Tabletop KZ",
       "YOKA Games"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 242302,
@@ -3911,9 +4116,9 @@
     "min_players": 2,
     "max_players": 5,
     "playing_time": 60,
-    "weight": 2.1312,
-    "avg_rating": 7.53911,
-    "bayes_rating": 7.32205,
+    "weight": 2.1407,
+    "avg_rating": 7.53769,
+    "bayes_rating": 7.32309,
     "my_rating": null,
     "mechanics": [
       "Dice Rolling",
@@ -3938,20 +4143,21 @@
       "Edge Entertainment",
       "Lavka Games",
       "Maldito Games"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 372559,
     "name": "Spots",
     "year": 2022,
-    "image": "https://cf.geekdo-images.com/TCBUzmSNUYw_yqJAXGWnNQ__original/img/GklWmrbqMips7ref85Pa-X5eNQQ=/0x0/filters:format(png)/pic7592453.png",
-    "thumbnail": "https://cf.geekdo-images.com/TCBUzmSNUYw_yqJAXGWnNQ__small/img/BgniZvPRJVenqn7XHd4TQtsSuwI=/fit-in/200x150/filters:strip_icc()/pic7592453.png",
+    "image": "https://cf.geekdo-images.com/_vpGz_tMPCU6Cw2DLTR0gA__original/img/ihTidF_iEJdhdz9MonqmpqT4udo=/0x0/filters:format(png)/pic9730092.png",
+    "thumbnail": "https://cf.geekdo-images.com/_vpGz_tMPCU6Cw2DLTR0gA__small/img/68cCtiiTykY7BcqNUVe1eq10sSA=/fit-in/200x150/filters:strip_icc()/pic9730092.png",
     "min_players": 1,
     "max_players": 4,
     "playing_time": 30,
-    "weight": 1.2745,
-    "avg_rating": 7.12659,
-    "bayes_rating": 6.71206,
+    "weight": 1.284,
+    "avg_rating": 7.11757,
+    "bayes_rating": 6.72213,
     "my_rating": null,
     "mechanics": [
       "Action Drafting",
@@ -3961,12 +4167,10 @@
       "Push Your Luck",
       "Race",
       "Re-rolling and Locking",
-      "Set Collection",
       "Variable Set-up"
     ],
     "categories": [
       "Animals",
-      "Card Game",
       "Dice"
     ],
     "designers": [
@@ -3991,7 +4195,8 @@
       "Pegasus Spiele",
       "Rebel Sp. z o.o.",
       "Ігромаг"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 268276,
@@ -4003,8 +4208,8 @@
     "max_players": 6,
     "playing_time": 45,
     "weight": 2.3333,
-    "avg_rating": 6.51842,
-    "bayes_rating": 5.57391,
+    "avg_rating": 6.50163,
+    "bayes_rating": 5.5737,
     "my_rating": null,
     "mechanics": [
       "Hand Management",
@@ -4025,7 +4230,8 @@
     ],
     "publishers": [
       "Looney Labs"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 246531,
@@ -4037,8 +4243,8 @@
     "max_players": 6,
     "playing_time": 40,
     "weight": 1.1667,
-    "avg_rating": 6.74342,
-    "bayes_rating": 5.65895,
+    "avg_rating": 6.7257,
+    "bayes_rating": 5.65813,
     "my_rating": null,
     "mechanics": [
       "Hand Management",
@@ -4056,7 +4262,8 @@
     "publishers": [
       "Gale Force Nine, LLC",
       "Looney Labs"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 268274,
@@ -4068,8 +4275,8 @@
     "max_players": 6,
     "playing_time": 40,
     "weight": 1.25,
-    "avg_rating": 6.9622,
-    "bayes_rating": 5.60981,
+    "avg_rating": 6.93716,
+    "bayes_rating": 5.60789,
     "my_rating": null,
     "mechanics": [
       "Hand Management",
@@ -4088,7 +4295,8 @@
     ],
     "publishers": [
       "Looney Labs"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 246530,
@@ -4100,15 +4308,17 @@
     "max_players": 6,
     "playing_time": 30,
     "weight": 1.5,
-    "avg_rating": 6.77647,
-    "bayes_rating": 5.67832,
+    "avg_rating": 6.79782,
+    "bayes_rating": 5.6806,
     "my_rating": null,
     "mechanics": [
       "Hand Management",
       "Set Collection"
     ],
     "categories": [
-      "Card Game"
+      "Card Game",
+      "Movies / TV / Radio theme",
+      "Science Fiction"
     ],
     "designers": [
       "Andrew Looney"
@@ -4117,7 +4327,8 @@
     "publishers": [
       "Gale Force Nine, LLC",
       "Looney Labs"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 318392,
@@ -4129,8 +4340,8 @@
     "max_players": 6,
     "playing_time": 40,
     "weight": 1.5,
-    "avg_rating": 7.32527,
-    "bayes_rating": 5.57047,
+    "avg_rating": 7.36552,
+    "bayes_rating": 5.57248,
     "my_rating": null,
     "mechanics": [
       "Hand Management",
@@ -4149,7 +4360,8 @@
     ],
     "publishers": [
       "Looney Labs"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 364393,
@@ -4161,8 +4373,8 @@
     "max_players": 4,
     "playing_time": 100,
     "weight": 2.8571,
-    "avg_rating": 7.27152,
-    "bayes_rating": 5.71361,
+    "avg_rating": 7.24229,
+    "bayes_rating": 5.72215,
     "my_rating": 8.0,
     "mechanics": [
       "Commodity Speculation",
@@ -4190,7 +4402,8 @@
     "publishers": [
       "Warp Core Games",
       "Good Games Publishing"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 103885,
@@ -4201,9 +4414,9 @@
     "min_players": 2,
     "max_players": 2,
     "playing_time": 45,
-    "weight": 2.4953,
-    "avg_rating": 7.62447,
-    "bayes_rating": 7.3597,
+    "weight": 2.4948,
+    "avg_rating": 7.62263,
+    "bayes_rating": 7.35542,
     "my_rating": null,
     "mechanics": [
       "Action Queue",
@@ -4259,7 +4472,8 @@
       "Peliko Oy",
       "Stratelibri",
       "Wargames Club Publishing"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 8804,
@@ -4271,8 +4485,8 @@
     "max_players": 6,
     "playing_time": 15,
     "weight": 1.3182,
-    "avg_rating": 5.70666,
-    "bayes_rating": 5.5274,
+    "avg_rating": 5.70891,
+    "bayes_rating": 5.52709,
     "my_rating": null,
     "mechanics": [
       "Hand Management",
@@ -4292,7 +4506,8 @@
     "publishers": [
       "Fully Baked Ideas",
       "Looney Labs"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 249816,
@@ -4303,9 +4518,9 @@
     "min_players": 2,
     "max_players": 4,
     "playing_time": 45,
-    "weight": 1.0,
-    "avg_rating": 5.03572,
-    "bayes_rating": 5.37257,
+    "weight": 1.1,
+    "avg_rating": 5.02879,
+    "bayes_rating": 5.36968,
     "my_rating": null,
     "mechanics": [
       "Take That"
@@ -4323,7 +4538,8 @@
     ],
     "publishers": [
       "Hot Taco Inc"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 118048,
@@ -4334,9 +4550,9 @@
     "min_players": 2,
     "max_players": 2,
     "playing_time": 60,
-    "weight": 2.3428,
-    "avg_rating": 7.58739,
-    "bayes_rating": 7.40091,
+    "weight": 2.3443,
+    "avg_rating": 7.58455,
+    "bayes_rating": 7.39781,
     "my_rating": null,
     "mechanics": [
       "End Game Bonuses",
@@ -4369,13 +4585,15 @@
       "Giochi Uniti",
       "Group SNE",
       "IELLO",
+      "Insight Editions",
       "Kaissa Chess & Games",
       "Korea Boardgames",
       "Stupor Mundi",
       "Thames & Kosmos",
       "White Goblin Games",
       "Z-Man Games"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 167791,
@@ -4386,15 +4604,17 @@
     "min_players": 1,
     "max_players": 5,
     "playing_time": 120,
-    "weight": 3.2728,
-    "avg_rating": 8.33405,
-    "bayes_rating": 8.18302,
+    "weight": 3.2736,
+    "avg_rating": 8.32766,
+    "bayes_rating": 8.17659,
     "my_rating": 8.0,
     "mechanics": [
       "Closed Drafting",
       "Contracts",
       "End Game Bonuses",
+      "Expiring Actions",
       "Hand Management",
+      "Handicaps",
       "Hexagon Grid",
       "Income",
       "Solo / Solitaire Game",
@@ -4448,7 +4668,8 @@
       "Siam Board Games",
       "Stronghold Games",
       "Surfin' Meeple China"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 218127,
@@ -4459,9 +4680,9 @@
     "min_players": 1,
     "max_players": 5,
     "playing_time": 120,
-    "weight": 2.7722,
-    "avg_rating": 8.37641,
-    "bayes_rating": 7.85299,
+    "weight": 2.7772,
+    "avg_rating": 8.37394,
+    "bayes_rating": 7.8456,
     "my_rating": 7.0,
     "mechanics": [
       "Closed Drafting",
@@ -4505,6 +4726,9 @@
       "Spilbræt.dk",
       "Stronghold Games",
       "Surfin' Meeple China"
+    ],
+    "expands": [
+      167791
     ]
   },
   {
@@ -4517,8 +4741,8 @@
     "max_players": 5,
     "playing_time": null,
     "weight": 3.0,
-    "avg_rating": 8.40889,
-    "bayes_rating": 6.05285,
+    "avg_rating": 8.4074,
+    "bayes_rating": 6.0926,
     "my_rating": null,
     "mechanics": [],
     "categories": [
@@ -4541,8 +4765,12 @@
       "MeepleBR",
       "MINDOK",
       "Rebel Sp. z o.o.",
+      "Reflexshop",
       "Schwerkraft-Verlag",
       "Stronghold Games"
+    ],
+    "expands": [
+      167791
     ]
   },
   {
@@ -4554,9 +4782,9 @@
     "min_players": 1,
     "max_players": 5,
     "playing_time": 120,
-    "weight": 2.5592,
-    "avg_rating": 8.84824,
-    "bayes_rating": 8.41438,
+    "weight": 2.5582,
+    "avg_rating": 8.84632,
+    "bayes_rating": 8.41095,
     "my_rating": 9.0,
     "mechanics": [
       "Hand Management",
@@ -4598,6 +4826,9 @@
       "Siam Board Games",
       "Spilbræt.dk",
       "Surfin' Meeple China"
+    ],
+    "expands": [
+      167791
     ]
   },
   {
@@ -4609,9 +4840,9 @@
     "min_players": 1,
     "max_players": 5,
     "playing_time": 120,
-    "weight": 2.8699,
-    "avg_rating": 7.57156,
-    "bayes_rating": 7.09202,
+    "weight": 2.871,
+    "avg_rating": 7.57556,
+    "bayes_rating": 7.09248,
     "my_rating": 5.0,
     "mechanics": [
       "Hand Management",
@@ -4652,6 +4883,9 @@
       "Siam Board Games",
       "Stronghold Games",
       "Surfin' Meeple China"
+    ],
+    "expands": [
+      167791
     ]
   },
   {
@@ -4663,9 +4897,9 @@
     "min_players": 1,
     "max_players": 4,
     "playing_time": 80,
-    "weight": null,
-    "avg_rating": 8.35714,
-    "bayes_rating": null,
+    "weight": 2.4444,
+    "avg_rating": 7.57927,
+    "bayes_rating": 5.54946,
     "my_rating": null,
     "mechanics": [
       "Area Majority / Influence",
@@ -4686,7 +4920,8 @@
     ],
     "publishers": [
       "Treecer (Treeceratops)"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 265026,
@@ -4698,8 +4933,8 @@
     "max_players": 6,
     "playing_time": null,
     "weight": 1.0,
-    "avg_rating": 4.72066,
-    "bayes_rating": 5.45449,
+    "avg_rating": 4.6175,
+    "bayes_rating": 5.44802,
     "my_rating": null,
     "mechanics": [],
     "categories": [
@@ -4711,7 +4946,8 @@
     "publishers": [
       "Endless Games (I)",
       "Goliath Games"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 221965,
@@ -4722,9 +4958,9 @@
     "min_players": 2,
     "max_players": 2,
     "playing_time": 30,
-    "weight": 1.6136,
-    "avg_rating": 7.05231,
-    "bayes_rating": 6.85253,
+    "weight": 1.6185,
+    "avg_rating": 7.0438,
+    "bayes_rating": 6.84519,
     "my_rating": 8.0,
     "mechanics": [
       "Hand Management",
@@ -4758,7 +4994,8 @@
       "SUNNY BIRD",
       "White Goblin Games",
       "WoodCat"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 41916,
@@ -4769,9 +5006,9 @@
     "min_players": 2,
     "max_players": 4,
     "playing_time": 30,
-    "weight": 1.2127,
-    "avg_rating": 6.80589,
-    "bayes_rating": 6.4242,
+    "weight": 1.2108,
+    "avg_rating": 6.80636,
+    "bayes_rating": 6.42158,
     "my_rating": null,
     "mechanics": [
       "Dice Rolling",
@@ -4814,7 +5051,8 @@
       "YellowBOX",
       "Ґавіал",
       "Нескучные игры"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 14996,
@@ -4825,9 +5063,9 @@
     "min_players": 2,
     "max_players": 5,
     "playing_time": 60,
-    "weight": 1.9148,
-    "avg_rating": 7.52308,
-    "bayes_rating": 7.39431,
+    "weight": 1.9151,
+    "avg_rating": 7.52207,
+    "bayes_rating": 7.39236,
     "my_rating": 5.0,
     "mechanics": [
       "Connections",
@@ -4847,7 +5085,8 @@
     ],
     "artists": [
       "Cyrille Daujean",
-      "Julien Delval"
+      "Julien Delval",
+      "Fajareka Setiawan"
     ],
     "publishers": [
       "Days of Wonder",
@@ -4876,7 +5115,8 @@
       "Runadrake",
       "Smart Ltd",
       "Well Designed Game"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 205125,
@@ -4887,9 +5127,9 @@
     "min_players": 2,
     "max_players": 4,
     "playing_time": 30,
-    "weight": 1.3846,
-    "avg_rating": 6.84924,
-    "bayes_rating": 6.19074,
+    "weight": 1.3704,
+    "avg_rating": 6.83542,
+    "bayes_rating": 6.18377,
     "my_rating": null,
     "mechanics": [
       "Hand Management",
@@ -4909,7 +5149,8 @@
     ],
     "publishers": [
       "Days of Wonder"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 329500,
@@ -4920,9 +5161,9 @@
     "min_players": 1,
     "max_players": 4,
     "playing_time": 120,
-    "weight": 4.0174,
-    "avg_rating": 7.88119,
-    "bayes_rating": 7.19484,
+    "weight": 4.0342,
+    "avg_rating": 7.86114,
+    "bayes_rating": 7.21937,
     "my_rating": 9.0,
     "mechanics": [
       "Contracts",
@@ -4964,7 +5205,8 @@
       "Mosaico Jogos",
       "Regatul Jocurilor",
       "TLAMA games"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 290484,
@@ -4975,16 +5217,29 @@
     "min_players": 2,
     "max_players": 4,
     "playing_time": 90,
-    "weight": 3.2846,
-    "avg_rating": 8.05409,
-    "bayes_rating": 7.02769,
+    "weight": 3.2714,
+    "avg_rating": 8.03783,
+    "bayes_rating": 7.03533,
     "my_rating": 7.0,
     "mechanics": [
+      "Action Points",
       "Action Retrieval",
       "Cooperative Game",
+      "Dice Rolling",
+      "Events",
+      "Grid Movement",
+      "Interrupts",
+      "Map Addition",
       "Modular Board",
+      "Pick-up and Deliver",
       "Scenario / Mission / Campaign Game",
+      "Solo / Solitaire Game",
+      "Square Grid",
+      "Sudden Death Ending",
+      "Tags",
       "Tech Trees / Tech Tracks",
+      "Trading",
+      "Variable Player Powers",
       "Variable Set-up"
     ],
     "categories": [
@@ -5002,8 +5257,11 @@
     "publishers": [
       "Orange Nebula, LLC",
       "Choo Choo Games",
-      "Lucky Duck Games"
-    ]
+      "Game Harbor",
+      "Lucky Duck Games",
+      "Schwerkraft-Verlag"
+    ],
+    "expands": []
   },
   {
     "id": 358003,
@@ -5015,8 +5273,8 @@
     "max_players": 4,
     "playing_time": 90,
     "weight": 3.0,
-    "avg_rating": 8.41139,
-    "bayes_rating": 5.58911,
+    "avg_rating": 8.40659,
+    "bayes_rating": 5.60105,
     "my_rating": null,
     "mechanics": [
       "Cooperative Game",
@@ -5036,6 +5294,9 @@
     "publishers": [
       "Orange Nebula, LLC",
       "Choo Choo Games"
+    ],
+    "expands": [
+      290484
     ]
   },
   {
@@ -5048,8 +5309,8 @@
     "max_players": 4,
     "playing_time": 90,
     "weight": 3.0,
-    "avg_rating": 8.46437,
-    "bayes_rating": 5.62076,
+    "avg_rating": 8.41882,
+    "bayes_rating": 5.63021,
     "my_rating": null,
     "mechanics": [
       "Cooperative Game",
@@ -5069,6 +5330,9 @@
     "publishers": [
       "Orange Nebula, LLC",
       "Choo Choo Games"
+    ],
+    "expands": [
+      290484
     ]
   },
   {
@@ -5081,8 +5345,8 @@
     "max_players": 4,
     "playing_time": 90,
     "weight": 3.0,
-    "avg_rating": 8.08227,
-    "bayes_rating": 5.63907,
+    "avg_rating": 8.06275,
+    "bayes_rating": 5.64536,
     "my_rating": null,
     "mechanics": [
       "Cooperative Game",
@@ -5103,7 +5367,11 @@
     "publishers": [
       "Orange Nebula, LLC",
       "Choo Choo Games",
+      "Game Harbor",
       "Lucky Duck Games"
+    ],
+    "expands": [
+      290484
     ]
   },
   {
@@ -5116,8 +5384,8 @@
     "max_players": 4,
     "playing_time": 90,
     "weight": 3.0,
-    "avg_rating": 8.44056,
-    "bayes_rating": 5.62396,
+    "avg_rating": 8.3917,
+    "bayes_rating": 5.63609,
     "my_rating": null,
     "mechanics": [
       "Cooperative Game",
@@ -5137,20 +5405,23 @@
     "publishers": [
       "Orange Nebula, LLC",
       "Choo Choo Games"
+    ],
+    "expands": [
+      290484
     ]
   },
   {
     "id": 405580,
     "name": "Unsettled: Luna's Synthesizer",
     "year": 2024,
-    "image": "https://cf.geekdo-images.com/dlyelwpFTbL7k5zXIwAIxQ__original/img/auozrjuiRIHYkyZ8fiBx4tpzH8g=/0x0/filters:format(jpeg)/pic7838997.jpg",
-    "thumbnail": "https://cf.geekdo-images.com/dlyelwpFTbL7k5zXIwAIxQ__small/img/-D7v0N6DZiRT6WRfYYweG8VULpc=/fit-in/200x150/filters:strip_icc()/pic7838997.jpg",
+    "image": "https://cf.geekdo-images.com/oIWIPhTelJpxrtjqMLWs2Q__original/img/KJ9VAN2yfOxNGGeQBgNhz-8GSSs=/0x0/filters:format(jpeg)/pic8516505.jpg",
+    "thumbnail": "https://cf.geekdo-images.com/oIWIPhTelJpxrtjqMLWs2Q__small/img/IX-CmVzVMl9SyN4d1D7dVpdvIcc=/fit-in/200x150/filters:strip_icc()/pic8516505.jpg",
     "min_players": 2,
     "max_players": 4,
     "playing_time": 90,
     "weight": null,
-    "avg_rating": 7.708,
-    "bayes_rating": 5.58435,
+    "avg_rating": 7.6386,
+    "bayes_rating": 5.59049,
     "my_rating": null,
     "mechanics": [
       "Cooperative Game",
@@ -5166,7 +5437,11 @@
     "designers": [],
     "artists": [],
     "publishers": [
-      "Orange Nebula, LLC"
+      "Orange Nebula, LLC",
+      "Choo Choo Games"
+    ],
+    "expands": [
+      290484
     ]
   },
   {
@@ -5179,8 +5454,8 @@
     "max_players": 4,
     "playing_time": 90,
     "weight": 3.0,
-    "avg_rating": 8.31675,
-    "bayes_rating": 5.61647,
+    "avg_rating": 8.28967,
+    "bayes_rating": 5.62232,
     "my_rating": null,
     "mechanics": [
       "Cooperative Game",
@@ -5198,6 +5473,9 @@
     "publishers": [
       "Orange Nebula, LLC",
       "Choo Choo Games"
+    ],
+    "expands": [
+      290484
     ]
   },
   {
@@ -5210,8 +5488,8 @@
     "max_players": 4,
     "playing_time": 90,
     "weight": 3.0,
-    "avg_rating": 8.28125,
-    "bayes_rating": 5.61458,
+    "avg_rating": 8.23569,
+    "bayes_rating": 5.62161,
     "my_rating": null,
     "mechanics": [
       "Cooperative Game",
@@ -5229,6 +5507,9 @@
     "publishers": [
       "Orange Nebula, LLC",
       "Choo Choo Games"
+    ],
+    "expands": [
+      290484
     ]
   },
   {
@@ -5241,8 +5522,8 @@
     "max_players": 4,
     "playing_time": 90,
     "weight": 3.0,
-    "avg_rating": 8.43837,
-    "bayes_rating": 5.6448,
+    "avg_rating": 8.425,
+    "bayes_rating": 5.65163,
     "my_rating": null,
     "mechanics": [
       "Cooperative Game",
@@ -5263,7 +5544,11 @@
     "publishers": [
       "Orange Nebula, LLC",
       "Choo Choo Games",
+      "Game Harbor",
       "Lucky Duck Games"
+    ],
+    "expands": [
+      290484
     ]
   },
   {
@@ -5276,8 +5561,8 @@
     "max_players": 4,
     "playing_time": 90,
     "weight": null,
-    "avg_rating": 8.02333,
-    "bayes_rating": 5.55967,
+    "avg_rating": 7.93881,
+    "bayes_rating": 5.56319,
     "my_rating": null,
     "mechanics": [
       "Cooperative Game",
@@ -5293,7 +5578,13 @@
     "designers": [],
     "artists": [],
     "publishers": [
-      "Orange Nebula, LLC"
+      "Orange Nebula, LLC",
+      "Choo Choo Games",
+      "Game Harbor"
+    ],
+    "expands": [
+      290484,
+      341022
     ]
   },
   {
@@ -5306,8 +5597,8 @@
     "max_players": 4,
     "playing_time": 90,
     "weight": 3.0,
-    "avg_rating": 8.25337,
-    "bayes_rating": 5.6699,
+    "avg_rating": 8.21525,
+    "bayes_rating": 5.67806,
     "my_rating": null,
     "mechanics": [
       "Cooperative Game",
@@ -5328,7 +5619,11 @@
     "publishers": [
       "Orange Nebula, LLC",
       "Choo Choo Games",
+      "Game Harbor",
       "Lucky Duck Games"
+    ],
+    "expands": [
+      290484
     ]
   },
   {
@@ -5341,8 +5636,8 @@
     "max_players": 4,
     "playing_time": 90,
     "weight": 3.0,
-    "avg_rating": 8.17344,
-    "bayes_rating": 5.67114,
+    "avg_rating": 8.15973,
+    "bayes_rating": 5.67716,
     "my_rating": null,
     "mechanics": [
       "Cooperative Game",
@@ -5363,7 +5658,11 @@
     "publishers": [
       "Orange Nebula, LLC",
       "Choo Choo Games",
+      "Game Harbor",
       "Lucky Duck Games"
+    ],
+    "expands": [
+      290484
     ]
   },
   {
@@ -5375,9 +5674,9 @@
     "min_players": 2,
     "max_players": 12,
     "playing_time": 45,
-    "weight": 1.1065,
-    "avg_rating": 7.19464,
-    "bayes_rating": 6.97204,
+    "weight": 1.099,
+    "avg_rating": 7.17844,
+    "bayes_rating": 6.96635,
     "my_rating": 7.0,
     "mechanics": [
       "Race",
@@ -5402,6 +5701,7 @@
       "Brain Games",
       "Buró",
       "CMYK",
+      "CoolPlay",
       "GaGa Games",
       "Galápagos Jogos",
       "Geekach LLC",
@@ -5410,11 +5710,16 @@
       "Hid Konem (Хід Конем)",
       "Hobby Japan",
       "Korea Boardgames",
+      "Laguna",
       "Lord of Boards",
+      "Ludopolis",
       "Rebel Sp. z o.o.",
+      "Rexhry",
       "Schmidt Spiele",
+      "UpDown Juegos",
       "Zito! Ώρα για παιχνίδι"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 266192,
@@ -5425,16 +5730,15 @@
     "min_players": 1,
     "max_players": 5,
     "playing_time": 70,
-    "weight": 2.4812,
-    "avg_rating": 7.99769,
-    "bayes_rating": 7.84465,
+    "weight": 2.4808,
+    "avg_rating": 7.9885,
+    "bayes_rating": 7.83431,
     "my_rating": 10.0,
     "mechanics": [
       "Action Queue",
       "Dice Rolling",
       "End Game Bonuses",
       "Hand Management",
-      "Once-Per-Game Abilities",
       "Open Drafting",
       "Set Collection",
       "Solo / Solitaire Game",
@@ -5443,7 +5747,8 @@
     "categories": [
       "Animals",
       "Card Game",
-      "Educational"
+      "Educational",
+      "Environmental"
     ],
     "designers": [
       "Elizabeth Hargrave"
@@ -5451,7 +5756,7 @@
     "artists": [
       "Ana Maria Martinez Jaramillo",
       "Natalia Rojas",
-      "Greg May",
+      "Greg May (II)",
       "Beth Sobel"
     ],
     "publishers": [
@@ -5483,7 +5788,8 @@
       "Siam Board Games",
       "Surfin' Meeple China",
       "Ігромаг"
-    ]
+    ],
+    "expands": []
   },
   {
     "id": 290448,
@@ -5494,9 +5800,9 @@
     "min_players": 1,
     "max_players": 5,
     "playing_time": 70,
-    "weight": 2.4297,
-    "avg_rating": 8.32613,
-    "bayes_rating": 7.92437,
+    "weight": 2.428,
+    "avg_rating": 8.32115,
+    "bayes_rating": 7.92007,
     "my_rating": 9.0,
     "mechanics": [
       "Dice Rolling",
@@ -5544,6 +5850,10 @@
       "sternenschimmermeer",
       "Surfin' Meeple China",
       "Ігромаг"
+    ],
+    "expands": [
+      266192,
+      366161
     ]
   },
   {
@@ -5555,12 +5865,11 @@
     "min_players": 1,
     "max_players": 5,
     "playing_time": 70,
-    "weight": 2.6684,
-    "avg_rating": 8.44878,
-    "bayes_rating": 7.92182,
+    "weight": 2.6732,
+    "avg_rating": 8.44721,
+    "bayes_rating": 7.92535,
     "my_rating": 8.0,
     "mechanics": [
-      "Cooperative Game",
       "Dice Rolling",
       "Hand Management",
       "Open Drafting",
@@ -5602,6 +5911,10 @@
       "Siam Board Games",
       "Surfin' Meeple China",
       "Ігромаг"
+    ],
+    "expands": [
+      266192,
+      366161
     ]
   },
   {
@@ -5613,9 +5926,9 @@
     "min_players": 2,
     "max_players": 6,
     "playing_time": 90,
-    "weight": 1.6117,
-    "avg_rating": 5.79455,
-    "bayes_rating": 5.60913,
+    "weight": 1.6115,
+    "avg_rating": 5.79554,
+    "bayes_rating": 5.61007,
     "my_rating": null,
     "mechanics": [
       "Cooperative Game",
@@ -5648,6 +5961,7 @@
       "Pegasus Spiele",
       "Raven Distribution",
       "ToyCo"
-    ]
+    ],
+    "expands": []
   }
 ]

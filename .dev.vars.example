@@ -1,0 +1,8 @@
+# Copy to .dev.vars for local development only.
+# Stands in for Cloudflare Access sign-in; ignored on any host but localhost.
+DEV_IDENTITY_EMAIL=you@example.com
+
+# The BoardGameGeek account whose collection "Refresh from BGG" reads.
+# BGG_PASSWORD is only needed if the collection is private.
+BGG_USERNAME=
+BGG_PASSWORD=

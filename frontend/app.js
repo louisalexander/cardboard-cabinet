@@ -300,6 +300,7 @@ function renderResults(games, total, filtered) {
     } else {
       stats.textContent = `${total} ${gameWord}`;
     }
+    updateFilterBar(hasFilters ? `${filtered} of ${total} ${gameWord}` : `${total} ${gameWord}`, hasFilters, filtered);
   }
 
   const container = qs("results");
@@ -341,6 +342,59 @@ function renderResults(games, total, filtered) {
   }
 }
 
+// ── Filter bar (phones and tablets) ─────────────────────────────────────────
+// The sidebar is collapsed on narrow screens; this bar stays in view with the
+// result count, a Clear button and the toggle that opens the filters.
+
+const narrowScreen = () => window.matchMedia("(max-width: 1024px)").matches;
+
+function updateFilterBar(countText, hasFilters, shown) {
+  const count = qs("filter-bar-count");
+  if (count) count.textContent = countText;
+  const clear = qs("filter-bar-clear");
+  if (clear) clear.hidden = !hasFilters;
+  state.shownCount = shown;
+  paintFiltersToggle();
+}
+
+function paintFiltersToggle() {
+  const toggle = qs("filters-toggle");
+  if (!toggle) return;
+  const open = document.body.classList.contains("filters-open");
+  toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  const n = state.shownCount;
+  toggle.textContent = open ? `Show ${n == null ? "" : n + " "}${n === 1 ? "game" : "games"}` : "Filters";
+  toggle.classList.toggle("primary", open);
+}
+
+function toggleFilters() {
+  const open = document.body.classList.toggle("filters-open");
+  paintFiltersToggle();
+  const target = open ? qs("sidebar") : qs("filter-bar");
+  if (target && narrowScreen()) target.scrollIntoView({ block: "start" });
+}
+
+// ── Overlays ────────────────────────────────────────────────────────────────
+// While the showdown or the play log is open, the page behind is inert (no
+// focus, no screen-reader access) and does not scroll.
+function syncModalState() {
+  const open = ["showdown-overlay", "plays-overlay"].some(id => {
+    const el = qs(id);
+    return el && !el.hidden;
+  });
+  document.body.classList.toggle("modal-open", open);
+  document.querySelectorAll("body > header, body > main, body > footer").forEach(el => { el.inert = open; });
+}
+window.syncModalState = syncModalState;
+
+// Play-log additions for one game: its record line and a "Log play" button.
+// Empty when the play log is not available (see plays-ui.js).
+function playExtras(g) {
+  if (!window.PlaysUI) return "";
+  const html = window.PlaysUI.recordHtml(g) + window.PlaysUI.logButtonHtml(g);
+  return html ? `<div class="play-extras">${html}</div>` : "";
+}
+
 function renderTileView(games, container) {
   for (const g of games) {
     const el = document.createElement("div");
@@ -367,6 +421,7 @@ function renderTileView(games, container) {
               aria-label="Filter by mechanic: ${escapeHtml(m)}">${escapeHtml(m)}</button>`
           ).join("")}
         </div>
+        ${playExtras(g)}
       </div>
     `;
     el.querySelectorAll(".badge").forEach(badge => {
@@ -374,6 +429,12 @@ function renderTileView(games, container) {
     });
     container.appendChild(el);
   }
+}
+
+// List rows show three badges; the rest are counted ("+7 more").
+function moreCount(list) {
+  const extra = (list?.length || 0) - 3;
+  return extra > 0 ? ` <span class="more" title="${escapeHtml(list.slice(3).join(", "))}">+${extra} more</span>` : "";
 }
 
 function renderListView(games, container) {
@@ -426,6 +487,7 @@ function renderListView(games, container) {
       <td class="game-name">
         <a href="https://boardgamegeek.com/boardgame/${escapeHtml(String(g.id))}"
            target="_blank" rel="noopener noreferrer">${escapeHtml(g.name)}</a>
+        ${playExtras(g)}
       </td>
       <td>${escapeHtml(String(g.year || "—"))}</td>
       <td>${escapeHtml(String(g.min_players || "?"))}–${escapeHtml(String(g.max_players || "?"))}</td>
@@ -434,14 +496,14 @@ function renderListView(games, container) {
       <td>${escapeHtml(String(g.avg_rating?.toFixed ? g.avg_rating.toFixed(2) : (g.avg_rating ?? "—")))}</td>
       <td>${escapeHtml(String(g.bayes_rating?.toFixed ? g.bayes_rating.toFixed(2) : (g.bayes_rating ?? "—")))}</td>
       <td>${escapeHtml(String(g.my_rating ?? "—"))}</td>
-      <td>${g.mechanics?.map(m =>
+      <td>${g.mechanics?.slice(0, 3).map(m =>
         `<button type="button" class="badge" data-type="mechanics" data-value="${escapeHtml(m)}"
           aria-label="Filter by mechanic: ${escapeHtml(m)}">${escapeHtml(m)}</button>`
-      ).join(" ") || "—"}</td>
-      <td>${g.categories?.map(c =>
+      ).join(" ") || "—"}${moreCount(g.mechanics)}</td>
+      <td>${g.categories?.slice(0, 3).map(c =>
         `<button type="button" class="badge" data-type="categories" data-value="${escapeHtml(c)}"
           aria-label="Filter by category: ${escapeHtml(c)}">${escapeHtml(c)}</button>`
-      ).join(" ") || "—"}</td>
+      ).join(" ") || "—"}${moreCount(g.categories)}</td>
     `;
     row.querySelectorAll(".badge").forEach(badge => {
       badge.addEventListener("click", () => filterByValue(badge.dataset.type, badge.dataset.value));
@@ -507,7 +569,7 @@ function toggleView() {
   state.viewMode = state.viewMode === "tile" ? "list" : "tile";
   const button = qs("view-toggle");
   if (state.viewMode === "list") {
-    button.textContent = "List view";
+    button.textContent = "Tile view";
     button.setAttribute("aria-label", "Switch to tile view");
     button.classList.add("active");
     // Apply default sort on first entry to list view
@@ -516,7 +578,7 @@ function toggleView() {
       state.sortDirection = "desc";
     }
   } else {
-    button.textContent = "Tile view";
+    button.textContent = "List view";
     button.setAttribute("aria-label", "Switch to list view");
     button.classList.remove("active");
   }
@@ -543,108 +605,123 @@ function clearAll() {
   if (search) search.value = "";
   updateSummary();
   applyFilters();
-  if (search) search.focus();
+  // On a phone, focusing search would jump to the top and open the keyboard.
+  if (search && !narrowScreen()) search.focus();
 }
 
 // ── Refresh ────────────────────────────────────────────────────────────────
 
-async function doRefresh() {
-  const refreshBtn = qs("refresh");
-  const originalText = refreshBtn ? refreshBtn.textContent : "";
-  if (refreshBtn) {
-    refreshBtn.disabled = true;
-    refreshBtn.innerHTML = '<span class="rolling-dice" aria-hidden="true">🎲</span> Syncing…';
-  }
+const REFRESH_GROUP = 15; // games per details request; the server's limit
+const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-  // Progress block
+// Reads the collection again from BoardGameGeek: the server lists the games,
+// fetches their details in groups, then swaps the new collection in.
+async function doRefresh() {
+  const Api = window.PlaysApi;
+  const refreshBtn = qs("refresh");
+  if (!Api || !refreshBtn || refreshBtn.disabled) return;
+  const originalText = refreshBtn.textContent;
+  refreshBtn.disabled = true;
+  refreshBtn.innerHTML = '<span class="rolling-dice" aria-hidden="true">🎲</span> Refreshing…';
+
+  document.querySelectorAll(".refresh-progress").forEach((el) => el.remove());
   const progressDiv = document.createElement("div");
   progressDiv.className = "refresh-progress";
+  progressDiv.setAttribute("role", "status");
   progressDiv.innerHTML = `
     <div class="progress-bar"><div class="progress-fill indeterminate"></div></div>
-    <div class="progress-text">Syncing with BoardGameGeek…</div>
+    <div class="progress-text">Reading your collection from BoardGameGeek…</div>
   `;
   const toolbar = document.querySelector(".toolbar");
   if (toolbar) toolbar.after(progressDiv);
+  const fill = progressDiv.querySelector(".progress-fill");
+  const text = progressDiv.querySelector(".progress-text");
 
-  const preRefreshTotal = state.totalGames;
+  const need = (res) => {
+    if (res.ok) return res.data;
+    throw new Error(res.status === 401 ? "Your sign-in has expired. Reload the page and sign in again." : res.error);
+  };
 
   try {
-    const r = await fetch("/api/refresh", { method: "POST" });
-    if (!r.ok) {
-      const err = await r.json().catch(() => ({}));
-      throw new Error(err.detail || `HTTP ${r.status}`);
-    }
-    const data = await r.json();
-
-    // Store last synced timestamp
-    try { localStorage.setItem("bgg_last_synced", new Date().toISOString()); } catch {}
-
-    // Complete progress
-    const fill = progressDiv.querySelector(".progress-fill");
+    const ids = need(await Api.refreshStart()).ids;
     fill.classList.remove("indeterminate");
+
+    let fetched = 0;
+    const fetchGroup = async (group) => {
+      const out = need(await Api.refreshDetails(group));
+      fetched += out.done.length;
+      fill.style.width = Math.round((fetched / ids.length) * 100) + "%";
+      text.textContent = `Fetching game details: ${fetched} of ${ids.length}`;
+      return out.failed;
+    };
+
+    let failed = [];
+    for (let i = 0; i < ids.length; i += REFRESH_GROUP) {
+      failed = failed.concat(await fetchGroup(ids.slice(i, i + REFRESH_GROUP)));
+    }
+    // BoardGameGeek sometimes drops a request; one more try usually gets it.
+    if (failed.length) {
+      await pause(2000);
+      const again = failed;
+      for (let i = 0; i < again.length; i += REFRESH_GROUP) await fetchGroup(again.slice(i, i + REFRESH_GROUP));
+    }
+
+    const result = need(await Api.refreshFinish());
     fill.style.width = "100%";
 
-    const newCount = data.total_hydrated;
-    const diff = newCount - preRefreshTotal;
-    const diffText = preRefreshTotal > 0 && diff !== 0
-      ? ` (${diff > 0 ? "+" : ""}${diff} since last sync)`
-      : "";
-
-    if (newCount === 0) {
-      progressDiv.querySelector(".progress-text").innerHTML =
-        `<span style="color:var(--accent-3)">⚠</span> Sync completed but no games were found. Check that your BGG collection is public.`;
-    } else {
-      progressDiv.querySelector(".progress-text").innerHTML =
-        `<span style="color:var(--accent-2)" aria-hidden="true">✓</span> Synced successfully — ${newCount} games imported${escapeHtml(diffText)}.`;
+    // Compare with what this page was showing, which on the first refresh
+    // is the collection the site was deployed with.
+    const oldIds = new Set((state.allGames || []).map((g) => g.id));
+    const newIds = new Set(ids);
+    const added = ids.filter((id) => !oldIds.has(id)).length;
+    const removed = [...oldIds].filter((id) => !newIds.has(id)).length;
+    const changes = [];
+    if (added) changes.push(`${added} added`);
+    if (removed) changes.push(`${removed} removed`);
+    let summary = `Refreshed: ${result.total} games` + (changes.length ? ` (${changes.join(", ")})` : ", nothing added or removed") + ".";
+    if (result.incomplete) {
+      summary += ` BoardGameGeek did not answer for ${result.incomplete} of them, so their details are as they were.`;
     }
+    text.textContent = summary;
 
-    // Invalidate cache, reload
+    // Show the new collection without a page reload.
+    loadCollection._cache = null;
+    state.allGames = null;
     state.lastGames = null;
     await loadFacets();
     await applyFilters();
+    if (window.PlaysUI) window.PlaysUI.state.games = state.allGames || [];
     updateLastSynced();
 
-    setTimeout(() => progressDiv.remove(), 4000);
+    setTimeout(() => progressDiv.remove(), result.incomplete ? 12000 : 6000);
   } catch (err) {
-    const fill = progressDiv.querySelector(".progress-fill");
     fill.classList.remove("indeterminate");
     fill.style.width = "100%";
     fill.style.background = "var(--accent-4)";
-    progressDiv.querySelector(".progress-text").textContent = `Failed: ${err.message}`;
-    const hint = document.createElement("p");
-    hint.className = "progress-hint";
-    hint.textContent = "If this keeps happening, check server logs or contact the administrator.";
-    progressDiv.appendChild(hint);
-    setTimeout(() => progressDiv.remove(), 8000);
+    text.textContent = `Refresh failed: ${err.message} Your collection is unchanged.`;
+    setTimeout(() => progressDiv.remove(), 12000);
   } finally {
-    if (refreshBtn) {
-      refreshBtn.disabled = false;
-      refreshBtn.textContent = originalText;
-    }
+    refreshBtn.disabled = false;
+    refreshBtn.textContent = originalText;
   }
 }
 
 function updateLastSynced() {
   const footer = document.querySelector("footer small");
   if (!footer) return;
-  try {
-    const raw = localStorage.getItem("bgg_last_synced");
-    if (!raw) {
-      footer.textContent = "Never synced — use the Refresh button to import your collection.";
-      return;
-    }
-    const date = new Date(raw);
-    if (isNaN(date)) { footer.textContent = "Last synced: unknown via BoardGameGeek"; return; }
-    const secs = Math.floor((Date.now() - date) / 1000);
-    let rel;
-    if (secs < 60) rel = "just now";
-    else if (secs < 3600) rel = `${Math.floor(secs / 60)} minutes ago`;
-    else if (secs < 86400) rel = `${Math.floor(secs / 3600)} hours ago`;
-    else rel = `${Math.floor(secs / 86400)} days ago`;
-    footer.textContent = `Last synced: ${rel} via BoardGameGeek`;
-  } catch {
-    footer.textContent = "Last synced: unknown via BoardGameGeek";
+  const date = loadCollection.refreshedAt ? new Date(loadCollection.refreshedAt) : null;
+  if (!date || isNaN(date)) {
+    footer.textContent = "Collection data from BoardGameGeek";
+    return;
   }
+  const secs = Math.max(0, Math.floor((Date.now() - date) / 1000));
+  const count = (n, unit) => `${n} ${unit}${n === 1 ? "" : "s"} ago`;
+  let rel;
+  if (secs < 60) rel = "just now";
+  else if (secs < 3600) rel = count(Math.floor(secs / 60), "minute");
+  else if (secs < 86400) rel = count(Math.floor(secs / 3600), "hour");
+  else rel = count(Math.floor(secs / 86400), "day");
+  footer.textContent = `Refreshed from BoardGameGeek ${rel}`;
 }
 
 // ── Event binding ──────────────────────────────────────────────────────────
@@ -680,6 +757,9 @@ window.addEventListener("DOMContentLoaded", async () => {
 
   qs("refresh").addEventListener("click", doRefresh);
   qs("view-toggle").addEventListener("click", toggleView);
+  qs("filters-toggle")?.addEventListener("click", toggleFilters);
+  qs("filter-bar-clear")?.addEventListener("click", clearAll);
+  qs("play-picker").addEventListener("click", () => window.Showdown.open(state.allGames || []));
 
   // Debounced search (M5.3)
   qs("search").addEventListener("input", () => {
@@ -708,5 +788,19 @@ window.addEventListener("DOMContentLoaded", async () => {
   `).join("");
 
   await loadFacets();
+  updateLastSynced();
   await applyFilters();
+
+  // The play log loads after the collection and never blocks it.
+  if (window.PlaysUI) {
+    window.PlaysUI.init({
+      games: state.allGames || [],
+      rerender: () => {
+        if (state.lastGames) renderResults(state.lastGames, state.totalGames, state.lastGames.length);
+      },
+    }).then(() => {
+      // Refreshing changes the collection for everyone, so it needs sign-in.
+      qs("refresh").hidden = !window.PlaysUI.state.email;
+    });
+  }
 });

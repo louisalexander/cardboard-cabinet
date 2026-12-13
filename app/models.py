@@ -19,6 +19,8 @@ class Game(BaseModel):
     designers: List[str] = Field(default_factory=list)
     artists: List[str] = Field(default_factory=list)
     publishers: List[str] = Field(default_factory=list)
+    # BGG ids of the base games this item expands; empty for base games.
+    expands: List[int] = Field(default_factory=list)
 
 class Facets(BaseModel):
     mechanics: Dict[str, int]
