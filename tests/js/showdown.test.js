@@ -1,7 +1,7 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const {
-  setupToFilters, dealBracket, currentMatchup, chooseWinner, champion, roundLabel,
+  setupToFilters, dealBracket, currentMatchup, chooseWinner, champion, roundLabel, mainTitles,
 } = require("../../frontend/showdown.js");
 
 const games = (n) => Array.from({ length: n }, (_, i) => ({ id: i + 1, name: "G" + (i + 1) }));
@@ -87,4 +87,15 @@ test("roundLabel", () => {
   assert.equal(roundLabel(4), "Semifinal");
   assert.equal(roundLabel(2), "Final");
   assert.equal(roundLabel(6), "Round of 6");
+});
+
+test("mainTitles drops expansions, by link or by BGG category", () => {
+  const list = [
+    { id: 1, name: "Base", expands: [], categories: ["Animals"] },
+    { id: 2, name: "Linked expansion", expands: [1], categories: [] },
+    { id: 3, name: "Unlinked expansion", expands: [], categories: ["Expansion for Base-game"] },
+    { id: 4, name: "Bare" },
+  ];
+  assert.deepEqual(mainTitles(list).map((g) => g.id), [1, 4]);
+  assert.deepEqual(mainTitles(null), []);
 });
