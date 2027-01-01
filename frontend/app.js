@@ -437,36 +437,72 @@ function moreCount(list) {
   return extra > 0 ? ` <span class="more" title="${escapeHtml(list.slice(3).join(", "))}">+${extra} more</span>` : "";
 }
 
+const SORT_LABELS = { name:"Name", year:"Year", players:"Players", playing_time:"Time (min)",
+  weight:"Weight", avg_rating:"Avg Rating", bayes_rating:"Bayes Rating", my_rating:"My Rating" };
+const SORT_COLUMNS = Object.keys(SORT_LABELS);
+
+// The "Sort by" control above the list: what to sort on, and which way.
+function renderSortBar(container) {
+  const bar = document.createElement("div");
+  bar.className = "sort-bar";
+  const asc = state.sortDirection === "asc";
+  bar.innerHTML = `
+    <label for="sort-by">Sort by</label>
+    <select id="sort-by">
+      ${SORT_COLUMNS.map(col =>
+        `<option value="${col}"${state.sortColumn === col ? " selected" : ""}>${SORT_LABELS[col]}</option>`
+      ).join("")}
+    </select>
+    <button type="button" id="sort-direction" class="ghost-btn-sm"
+      aria-label="${asc ? "Ascending. Switch to descending" : "Descending. Switch to ascending"}">
+      ${state.sortColumn === "name" ? (asc ? "↑ A to Z" : "↓ Z to A") : (asc ? "↑ Low to high" : "↓ High to low")}
+    </button>
+  `;
+  bar.querySelector("#sort-by").addEventListener("change", e => {
+    state.sortColumn = e.target.value;
+    rerenderSorted("sort-by");
+  });
+  bar.querySelector("#sort-direction").addEventListener("click", () => {
+    state.sortDirection = asc ? "desc" : "asc";
+    rerenderSorted("sort-direction");
+  });
+  container.appendChild(bar);
+}
+
 function renderListView(games, container) {
   if (state.sortColumn) {
+    // Games with no value for the chosen attribute go last, either way.
     games = [...games].sort((a, b) => {
       const aVal = getSortValue(a, state.sortColumn);
       const bVal = getSortValue(b, state.sortColumn);
-      if (aVal == null) return 1;
-      if (bVal == null) return -1;
+      if (aVal == null || bVal == null) return (aVal == null) - (bVal == null);
       const cmp = typeof aVal === "string" ? aVal.localeCompare(bVal) : aVal - bVal;
       return state.sortDirection === "asc" ? cmp : -cmp;
     });
   }
 
+  renderSortBar(container);
+
   const wrapper = document.createElement("div");
   wrapper.className = "table-scroll";
 
   const table = document.createElement("table");
-  table.className = "list-table";
+  // On a phone the sorted column takes the place of Time when it is one the
+  // narrow layout hides.
+  const narrowCols = ["name", "players", "playing_time"];
+  table.className = "list-table" + (state.sortColumn && !narrowCols.includes(state.sortColumn) ? " sorted-extra" : "");
 
   const thead = document.createElement("thead");
   thead.innerHTML = `
     <tr>
       <th>Image</th>
-      ${["name","year","players","playing_time","weight","avg_rating","bayes_rating","my_rating"]
+      ${SORT_COLUMNS
         .map(col => {
-          const labels = { name:"Name", year:"Year", players:"Players", playing_time:"Time (min)",
-            weight:"Weight", avg_rating:"Avg Rating", bayes_rating:"Bayes Rating", my_rating:"My Rating" };
+          const labels = SORT_LABELS;
           const ariaSort = state.sortColumn === col
             ? (state.sortDirection === "asc" ? "ascending" : "descending")
             : "none";
-          return `<th class="sortable" data-column="${col}" role="columnheader" aria-sort="${ariaSort}">
+          return `<th class="sortable${state.sortColumn === col ? " sorted-col" : ""}" data-column="${col}" role="columnheader" aria-sort="${ariaSort}">
             ${labels[col]} <span class="sort-indicator" aria-hidden="true">${getSortIndicator(col)}</span>
           </th>`;
         }).join("")}
@@ -489,13 +525,13 @@ function renderListView(games, container) {
            target="_blank" rel="noopener noreferrer">${escapeHtml(g.name)}</a>
         ${playExtras(g)}
       </td>
-      <td>${escapeHtml(String(g.year || "—"))}</td>
-      <td>${escapeHtml(String(g.min_players || "?"))}–${escapeHtml(String(g.max_players || "?"))}</td>
-      <td>${escapeHtml(String(g.playing_time || "?"))}</td>
-      <td>${escapeHtml(String(g.weight?.toFixed ? g.weight.toFixed(2) : (g.weight ?? "—")))}</td>
-      <td>${escapeHtml(String(g.avg_rating?.toFixed ? g.avg_rating.toFixed(2) : (g.avg_rating ?? "—")))}</td>
-      <td>${escapeHtml(String(g.bayes_rating?.toFixed ? g.bayes_rating.toFixed(2) : (g.bayes_rating ?? "—")))}</td>
-      <td>${escapeHtml(String(g.my_rating ?? "—"))}</td>
+      <td${sortedAttr("year")}>${escapeHtml(String(g.year || "—"))}</td>
+      <td${sortedAttr("players")}>${escapeHtml(String(g.min_players || "?"))}–${escapeHtml(String(g.max_players || "?"))}</td>
+      <td${sortedAttr("playing_time")}>${escapeHtml(String(g.playing_time || "?"))}</td>
+      <td${sortedAttr("weight")}>${escapeHtml(String(g.weight?.toFixed ? g.weight.toFixed(2) : (g.weight ?? "—")))}</td>
+      <td${sortedAttr("avg_rating")}>${escapeHtml(String(g.avg_rating?.toFixed ? g.avg_rating.toFixed(2) : (g.avg_rating ?? "—")))}</td>
+      <td${sortedAttr("bayes_rating")}>${escapeHtml(String(g.bayes_rating?.toFixed ? g.bayes_rating.toFixed(2) : (g.bayes_rating ?? "—")))}</td>
+      <td${sortedAttr("my_rating")}>${escapeHtml(String(g.my_rating ?? "—"))}</td>
       <td>${g.mechanics?.slice(0, 3).map(m =>
         `<button type="button" class="badge" data-type="mechanics" data-value="${escapeHtml(m)}"
           aria-label="Filter by mechanic: ${escapeHtml(m)}">${escapeHtml(m)}</button>`
@@ -515,18 +551,25 @@ function renderListView(games, container) {
   container.appendChild(wrapper);
 }
 
+// The value to sort on, or null when the game has none (0 means unknown).
 function getSortValue(game, column) {
-  const map = {
-    name: game.name,
-    year: game.year || 0,
-    players: game.min_players || 0,
-    playing_time: game.playing_time || 0,
-    weight: game.weight || 0,
-    avg_rating: game.avg_rating || 0,
-    bayes_rating: game.bayes_rating || 0,
-    my_rating: game.my_rating || 0,
-  };
-  return map[column] ?? null;
+  const value = column === "players" ? game.min_players : game[column];
+  return SORT_COLUMNS.includes(column) && value ? value : null;
+}
+
+// Marks the cells of the sorted column, so a phone can show a column it hides.
+function sortedAttr(column) {
+  return state.sortColumn === column ? ' class="sorted-col"' : "";
+}
+
+// Draws the list again after a sort change, keeping focus on the control used.
+function rerenderSorted(focusId) {
+  if (state.lastGames) {
+    renderResults(state.lastGames, state.totalGames, state.lastGames.length);
+  } else {
+    applyFilters();
+  }
+  if (focusId) qs(focusId)?.focus({ preventScroll: true });
 }
 
 function getSortIndicator(column) {
@@ -541,12 +584,7 @@ function handleSort(column) {
     state.sortColumn = column;
     state.sortDirection = "asc";
   }
-  if (state.lastGames) {
-    renderResults(state.lastGames, state.totalGames,
-      state.lastGames.length); // re-render from cache
-  } else {
-    applyFilters();
-  }
+  rerenderSorted();
 }
 
 function filterByValue(type, value) {

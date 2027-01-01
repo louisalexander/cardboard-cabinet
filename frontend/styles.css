@@ -1114,6 +1114,31 @@ html {
 
 /* ── Table scroll wrapper ─────────────────────────────────────────────── */
 
+.sort-bar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: -8px;
+}
+.sort-bar label { color: var(--text-secondary); font-size: 14px; font-weight: 600; }
+.sort-bar select {
+  min-width: 160px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  background: var(--card-glass);
+  color: var(--text);
+  color-scheme: dark;
+  font-size: 16px;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 500;
+}
+.sort-bar select:focus-visible { outline: none; border-color: var(--accent); }
+.sort-bar .ghost-btn-sm { min-height: 44px; }
+
 .table-scroll {
   grid-column: 1 / -1; /* #results is a card grid; the table takes the full row */
   overflow-x: auto;
@@ -1568,6 +1593,9 @@ body.modal-open { overflow: hidden; }
   .list-table th:nth-child(4), .list-table td:nth-child(4) { width: 62px; }
   .list-table th:nth-child(5), .list-table td:nth-child(5) { width: 58px; }
   .list-table th, .list-table td { padding: 8px 6px; }
+  /* Whatever the list is sorted by stays visible. */
+  .list-table.sorted-extra th.sorted-col, .list-table.sorted-extra td.sorted-col { display: table-cell; width: 64px; }
+  .list-table.sorted-extra th:nth-child(5), .list-table.sorted-extra td:nth-child(5) { display: none; }
   .list-thumbnail { height: 48px; max-width: 48px; }
   .list-table tr:hover { transform: none; }
 }

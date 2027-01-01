@@ -15,6 +15,16 @@
     return f;
   }
 
+  const Core = typeof module !== "undefined" && module.exports
+    ? require("./plays-core.js")
+    : window.PlaysCore;
+
+  // The games that can be picked for tonight: base games only. An expansion
+  // is never played on its own, so it never enters the bracket.
+  function mainTitles(games) {
+    return (games || []).filter((g) => !Core.isExpansion(g));
+  }
+
   function largestPow2AtMost(n, cap) {
     let p = 1;
     while (p * 2 <= n && p * 2 <= cap) p *= 2;
@@ -226,7 +236,7 @@
   }
 
   function open(allGames) {
-    ctrl.allGames = allGames || [];
+    ctrl.allGames = mainTitles(allGames);
     ctrl.setup = { players: 2, time: null, brainpower: null };
     ctrl.candidates = [];
     ctrl.state = null;
@@ -250,7 +260,7 @@
     opener = null;
   }
 
-  const api = { setupToFilters, dealBracket, currentMatchup, chooseWinner, champion, roundLabel, open };
+  const api = { setupToFilters, dealBracket, currentMatchup, chooseWinner, champion, roundLabel, mainTitles, open };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (typeof window !== "undefined") window.Showdown = Object.assign(window.Showdown || {}, api);
 })();
